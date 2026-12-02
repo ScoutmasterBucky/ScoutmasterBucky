@@ -128,7 +128,7 @@ const otherAwardRequirements = defineCollection({
 const otherAwards = defineCollection({
     loader: fileLoader('./src/data/other-awards.yaml'),
     schema: z.strictObject({
-        bucky: z.string(),
+        bucky: z.string().optional(),
         image: z.string(),
         name: z.string(),
     }),

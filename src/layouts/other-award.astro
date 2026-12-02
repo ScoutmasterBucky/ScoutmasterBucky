@@ -11,6 +11,8 @@ interface Props {
 
 const { award } = Astro.props.frontmatter || Astro.props;
 const awardInfo = (await getEntry('otherAwards', award))?.data;
+// Some awards (such as discontinued ones) have no requirements file
+const hasRequirements = !!(await getEntry('otherAwardRequirements', award));
 ---
 
 <DefaultLayout title={awardInfo.name}>
@@ -22,7 +24,11 @@ const awardInfo = (await getEntry('otherAwards', award))?.data;
 
     <slot />
 
-    <h2>Requirements</h2>
+    {hasRequirements && (
+        <>
+            <h2>Requirements</h2>
 
-    <Requirements type="otherAwardRequirements" entry={award} />
+            <Requirements type="otherAwardRequirements" entry={award} />
+        </>
+    )}
 </DefaultLayout>

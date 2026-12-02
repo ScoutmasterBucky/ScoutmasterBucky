@@ -9,8 +9,9 @@ const { award } = Astro.props as Props;
 const awardInfo = ((await getEntry('otherAwards', award)))?.data;
 ---
 
+<!-- Awards without a Bucky graphic yet show their patch instead -->
 <div>
-    <img src={awardInfo.bucky} class="wide" />
+    <img src={awardInfo.bucky ?? awardInfo.image} class="wide" alt={awardInfo.name} />
 </div>
 
 <style>
