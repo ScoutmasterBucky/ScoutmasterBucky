@@ -378,15 +378,23 @@
             "
             sizes="(max-width: 640px) 100vw, 640px" /></noscript
         ><img
-          src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20640%20429%22%3E%3C/svg%3E"
+          src="https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-1024x686.jpg"
           decoding="async"
           width="640"
           height="429"
           data-src="https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-1024x686.jpg"
-          class="lazyload attachment-large size-large wp-image-231948"
+          class="attachment-large size-large wp-image-231948 lazyloading"
           alt=""
           data-srcset="https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-1024x686.jpg 1024w, https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-300x201.jpg 300w, https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-768x515.jpg 768w, https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-74x50.jpg 74w, https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x.jpg 1482w"
           data-sizes="(max-width: 640px) 100vw, 640px"
+          sizes="(max-width: 640px) 100vw, 640px"
+          srcset="
+            https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-1024x686.jpg 1024w,
+            https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-300x201.jpg   300w,
+            https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-768x515.jpg   768w,
+            https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x-74x50.jpg      74w,
+            https://www.scouting.org/wp-content/uploads/2025/01/image-7@3x.jpg          1482w
+          "
         />
       </div>
     </div>
@@ -1221,7 +1229,7 @@
     <div
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-element elementor-element-4050536 e-con-full e-ecs-flex e-flex e-con e-child"
+      class="elementor-element elementor-element-4050536 e-con-full elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-ecs-flex e-flex e-con e-child"
       data-id="4050536"
       data-element_type="container"
       data-e-type="container"

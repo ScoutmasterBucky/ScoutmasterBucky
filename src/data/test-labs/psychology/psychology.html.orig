@@ -379,15 +379,24 @@
             "
             sizes="(max-width: 640px) 100vw, 640px" /></noscript
         ><img
-          src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%20640%20427%22%3E%3C/svg%3E"
+          src="https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1024x683.jpg"
           decoding="async"
           width="640"
           height="427"
           data-src="https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1024x683.jpg"
-          class="lazyload attachment-large size-large wp-image-256921"
+          class="attachment-large size-large wp-image-256921 lazyloading"
           alt=""
           data-srcset="https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1024x683.jpg 1024w, https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-300x200.jpg 300w, https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-768x512.jpg 768w, https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1536x1024.jpg 1536w, https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-74x49.jpg 74w, https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850.jpg 1752w"
           data-sizes="(max-width: 640px) 100vw, 640px"
+          sizes="(max-width: 640px) 100vw, 640px"
+          srcset="
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1024x683.jpg  1024w,
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-300x200.jpg    300w,
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-768x512.jpg    768w,
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-1536x1024.jpg 1536w,
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850-74x49.jpg       74w,
+            https://www.scouting.org/wp-content/uploads/2025/12/GettyImages-1397657850.jpg           1752w
+          "
         />
       </div>
     </div>
@@ -1222,7 +1231,7 @@
     <div
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-element elementor-element-b1756dd e-con-full e-ecs-flex e-flex e-con e-child"
+      class="elementor-element elementor-element-b1756dd e-con-full elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-ecs-flex e-flex e-con e-child"
       data-id="b1756dd"
       data-element_type="container"
       data-e-type="container"
