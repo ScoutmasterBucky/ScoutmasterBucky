@@ -15,6 +15,14 @@ Live server.
 
     npm run start
 
+The live server shows the merit badge history photos from this computer's copy
+of the filestore (the shared folder served as filestore.scoutmasterbucky.com). It
+looks for `C:/filestore`, then `~/filestore`. If the copy is somewhere else, set
+`FILESTORE_DIR` to its folder, either in the shell or in a `.env` file at the top
+of the repository (it is not committed).
+
+    FILESTORE_DIR=/mnt/shared/filestore
+
 
 ## Events
 
