@@ -71,7 +71,7 @@
             <div
               data-particle_enable="false"
               data-particle-mobile-disabled="false"
-              class="elementor-element elementor-element-4c30b61 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              class="elementor-element elementor-element-4c30b61 e-ecs-flex e-flex e-con-boxed e-con e-parent e-lazyloaded"
               data-id="4c30b61"
               data-element_type="container"
               data-e-type="container"
@@ -527,7 +527,7 @@
             >
               <div class="elementor-widget-container">
                 <h5 class="elementor-heading-title elementor-size-default">
-                  Environmental Science
+                  Electricity
                 </h5>
               </div>
             </div>
@@ -550,6 +550,192 @@
                 >
                   <div class="elementor-widget-container">
                     <p>
+                      Guidance for Electricity merit badge counselors, including
+                      safety considerations for circuits, household wiring, and
+                      electrical emergencies, plus teaching tips and resources
+                      to help Scouts understand and use electricity safely.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-cc22419 e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="cc22419"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-6665cc4 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="6665cc4"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Electricity%20merit%20badge%20Counselor%20Page.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-2eb4ba8 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      data-id="2eb4ba8"
+      data-element_type="section"
+      data-e-type="section"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-ee0f7ee"
+          data-id="ee0f7ee"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-7e76ee3 elementor-widget elementor-widget-heading"
+              data-id="7e76ee3"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Emergency Preparedness
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-1ed4406 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="1ed4406"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-47c6bc5 elementor-widget elementor-widget-text-editor"
+                  data-id="47c6bc5"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      Guidance for Emergency Preparedness counselors, including
+                      safety considerations for simulated rescues and
+                      dangerous-situation practice, teaching tips for each part
+                      of the badge, and helpful resources.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-6349b63 e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="6349b63"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-e947112 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="e947112"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Emergency%20Preparedness%20Counselor%20Page.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-ccf92a5 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      data-id="ccf92a5"
+      data-element_type="section"
+      data-e-type="section"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-87c2bea"
+          data-id="87c2bea"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-6d9d62e elementor-widget elementor-widget-heading"
+              data-id="6d9d62e"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Environmental Science
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-78de979 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="78de979"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-8a77e0b elementor-widget elementor-widget-text-editor"
+                  data-id="8a77e0b"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
                       The Environmental Science merit badge counselor guidelines
                       include how to guide the Scout in choosing between the
                       Environmental Science and Sustainability merit badges for
@@ -564,15 +750,15 @@
                 <div
                   data-particle_enable="false"
                   data-particle-mobile-disabled="false"
-                  class="elementor-element elementor-element-cc22419 e-con-full e-ecs-flex e-flex e-con e-child"
-                  data-id="cc22419"
+                  class="elementor-element elementor-element-262dd80 e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="262dd80"
                   data-element_type="container"
                   data-e-type="container"
                   data-settings='{"ecs_container_type":"flex"}'
                 >
                   <div
-                    class="elementor-element elementor-element-cffd4cf elementor-widget__width-auto elementor-widget elementor-widget-button"
-                    data-id="cffd4cf"
+                    class="elementor-element elementor-element-f8e800d elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="f8e800d"
                     data-element_type="widget"
                     data-e-type="widget"
                     data-widget_type="button.default"
@@ -593,8 +779,8 @@
                     </div>
                   </div>
                   <div
-                    class="elementor-element elementor-element-d6e33b5 elementor-widget__width-auto elementor-widget elementor-widget-button"
-                    data-id="d6e33b5"
+                    class="elementor-element elementor-element-d4e2c08 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="d4e2c08"
                     data-element_type="widget"
                     data-e-type="widget"
                     data-widget_type="button.default"
@@ -647,7 +833,7 @@
             >
               <div class="elementor-widget-container">
                 <h5 class="elementor-heading-title elementor-size-default">
-                  Gardening
+                  Fire Safety
                 </h5>
               </div>
             </div>
@@ -664,6 +850,99 @@
                 <div
                   class="elementor-element elementor-element-60e841b elementor-widget elementor-widget-text-editor"
                   data-id="60e841b"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      Guidance for Fire Safety merit badge counselors, including
+                      safety considerations for open flame, fuels, stoves, and
+                      extinguisher practice, plus teaching tips and resources to
+                      help Scouts prevent and survive fires and burns.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-a97bfeb e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="a97bfeb"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-e6c9db3 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="e6c9db3"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Fire%20Safety%20Counselor%20Page.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-810054c linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      data-id="810054c"
+      data-element_type="section"
+      data-e-type="section"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-23e6c02"
+          data-id="23e6c02"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-0224d96 elementor-widget elementor-widget-heading"
+              data-id="0224d96"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Gardening
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-c88ae41 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="c88ae41"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-805830a elementor-widget elementor-widget-text-editor"
+                  data-id="805830a"
                   data-element_type="widget"
                   data-e-type="widget"
                   data-widget_type="text-editor.default"
@@ -688,15 +967,15 @@
                 <div
                   data-particle_enable="false"
                   data-particle-mobile-disabled="false"
-                  class="elementor-element elementor-element-a97bfeb e-con-full e-ecs-flex e-flex e-con e-child"
-                  data-id="a97bfeb"
+                  class="elementor-element elementor-element-aeb8c4d e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="aeb8c4d"
                   data-element_type="container"
                   data-e-type="container"
                   data-settings='{"ecs_container_type":"flex"}'
                 >
                   <div
-                    class="elementor-element elementor-element-e6c9db3 elementor-widget__width-auto elementor-widget elementor-widget-button"
-                    data-id="e6c9db3"
+                    class="elementor-element elementor-element-7903ada elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="7903ada"
                     data-element_type="widget"
                     data-e-type="widget"
                     data-widget_type="button.default"
@@ -997,6 +1276,100 @@
                         <a
                           class="elementor-button elementor-button-link elementor-size-sm"
                           href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Painting%20Counselor%20Notes.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-96a75e0 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      data-id="96a75e0"
+      data-element_type="section"
+      data-e-type="section"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-ddeb8ce"
+          data-id="ddeb8ce"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-7fdfc9a elementor-widget elementor-widget-heading"
+              data-id="7fdfc9a"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Plumbing
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-2e4be49 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="2e4be49"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-8309400 elementor-widget elementor-widget-text-editor"
+                  data-id="8309400"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      Guidance for Plumbing merit badge counselors, including
+                      safety considerations for soldering, tools, and
+                      wastewater, plus teaching tips and resources to help
+                      Scouts understand home plumbing systems and know when to
+                      call a professional.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-09adc3e e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="09adc3e"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-87b25d1 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="87b25d1"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Plumbing%20merit%20badge%20Counselor%20Page.pdf"
                         >
                           <span class="elementor-button-content-wrapper">
                             <span class="elementor-button-text"

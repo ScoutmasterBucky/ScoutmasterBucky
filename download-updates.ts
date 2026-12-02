@@ -337,22 +337,40 @@ async function downloadCounselorInformation(updated: UpdatedSingle) {
             selector: '[data-id="09c2081"] a',
         },
         {
+            key: 'electricity-counselor-guide',
+            url: indexUrl,
+            dest: 'download/electricity-counselor-guide.pdf',
+            selector: '[data-id="6665cc4"] a',
+        },
+        {
+            key: 'emergency-preparedness-counselor-guide',
+            url: indexUrl,
+            dest: 'download/emergency-preparedness-counselor-guide.pdf',
+            selector: '[data-id="e947112"] a',
+        },
+        {
             key: 'environmental-science-counselor-guidelines',
             url: indexUrl,
             dest: 'download/environmental-science-counselor-guidelines.pdf',
-            selector: '[data-id="cffd4cf"] a',
+            selector: '[data-id="f8e800d"] a',
         },
         {
             key: 'environmental-science-resources',
             url: indexUrl,
             dest: 'download/environmental-science-resources.pdf',
-            selector: '[data-id="d6e33b5"] a',
+            selector: '[data-id="d4e2c08"] a',
+        },
+        {
+            key: 'fire-safety-counselor-guide',
+            url: indexUrl,
+            dest: 'download/fire-safety-counselor-guide.pdf',
+            selector: '[data-id="e6c9db3"] a',
         },
         {
             key: 'gardening-counselor-guide',
             url: indexUrl,
             dest: 'download/gardening-counselor-guide.pdf',
-            selector: '[data-id="e6c9db3"] a',
+            selector: '[data-id="7903ada"] a',
         },
         {
             key: 'geocaching-counselor-guide',
@@ -371,6 +389,12 @@ async function downloadCounselorInformation(updated: UpdatedSingle) {
             url: indexUrl,
             dest: 'download/painting-counselor-guide.pdf',
             selector: '[data-id="5cbf722"] a',
+        },
+        {
+            key: 'plumbing-counselor-guide',
+            url: indexUrl,
+            dest: 'download/plumbing-counselor-guide.pdf',
+            selector: '[data-id="87b25d1"] a',
         },
         {
             key: 'swimming-counselor-guidelines',
