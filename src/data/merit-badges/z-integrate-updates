@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+
+debug() {
+    if [[ -n "${DEBUG-}" ]]; then
+        echo "$*"
+    fi
+}
+
+isUnchanged() {
+    [[ -z "$(git status --porcelain $1)" ]]
+}
+
+processBadge() {
+    local BADGE=$1
+
+    debug "$BADGE: Starting work"
+
+    if [[ ! -f "$BADGE.html.orig" ]]; then
+        echo "$BADGE: ERROR - HTML file missing" >&2
+        return
+    fi
+
+    if isUnchanged "$BADGE.html.orig"; then
+        debug "$BADGE: No changes - HTML matches"
+        return
+    fi
+
+    debug "$BADGE: HTML has changed, building YAML"
+    OUTPUT=$(bun ../../../../html-to-requirements-yaml.ts -w "$BADGE.html.orig" 2>&1)
+
+    if isUnchanged requirements.yaml; then
+        debug "$BADGE: YAML unchanged"
+        return
+    fi
+
+    echo "$BADGE: YAML changed"
+    echo "$OUTPUT"
+
+    git difftool requirements.yaml
+}
+
+cd "${0%/*}" || exit 1
+
+for BADGE in */; do
+    BADGE=${BADGE%/}
+    (
+        cd "$BADGE"
+        processBadge "$BADGE"
+    )
+done
