@@ -1,0 +1,63 @@
+- requirement: 1
+  text: 'Prerequisites - age, physical fitness, and training:'
+  children:
+      - requirement: a
+        text: Be 15 years old or older prior to training.
+      - requirement: b
+        text: Submit written evidence of physical fitness.
+      - requirement: c
+        text: Complete Safety Afloat training.
+- requirement: 2
+  text: 'Prerequisites - swimming ability: Complete the 100 yard Scouting America swimmer test.'
+- requirement: 3
+  text: 'Personal safety skills:'
+  children:
+      - requirement: a
+        text: Select a life jacket of appropriate size and demonstrate proper fit.
+      - requirement: b
+        text: Demonstrate the feet-up floating position used if caught in a current.
+      - requirement: c
+        text: Demonstrate H.E.L.P. and Huddle positions.
+      - requirement: d
+        text: Capsize and swim a boat to shore.
+- requirement: 4
+  text: |-
+      Basic boating skills: Demonstrate the following maneuvers on calm water
+      using standard stroke techniques. Skills may be demonstrated either
+      tandem in a canoe or solo in a kayak. If a tandem canoe is used, each
+      participant must demonstrate the maneuvers from both bow and stern
+      positions.
+  children:
+      - requirement: a
+        text: Transport boat from rack or trailer to water's edge.
+      - requirement: b
+        text: Safely board and launch the craft.
+      - requirement: c
+        text: Travel in a straight line for 50 yards.
+      - requirement: d
+        text: Stop the craft.
+      - requirement: e
+        text: From the stop, move the boat sideways, first to the right, then to the left.
+      - requirement: f
+        text: From the stop, pivot the boat to the right, then to the left.
+      - requirement: g
+        text: |-
+            Return to shore along a curved course demonstrating both left and
+            right turns while under way.
+      - requirement: h
+        text: Land, safely exit, and store the craft.
+- requirement: 5
+  text: 'Group safety skills:'
+  children:
+      - requirement: a
+        text: Throw a rescue bag, laying the line within 3 feet of an object 30 feet away.
+      - requirement: b
+        text: Demonstrate a boat rescue of a swimmer.
+      - requirement: c
+        text: Demonstrate an on-water boat-over-boat assist.
+- requirement: 6
+  text: |-
+      Correctly answer 80 percent of the questions on the Paddle Craft Safety
+      written exam covering Safety Afloat, trip preparation, emergency action
+      plans, and basic boating knowledge. Review any incomplete or incorrect
+      answers.
