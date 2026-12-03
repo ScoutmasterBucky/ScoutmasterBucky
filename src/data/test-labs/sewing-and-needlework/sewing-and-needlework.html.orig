@@ -373,15 +373,23 @@
             "
             sizes="(max-width: 1460px) 100vw, 1460px" /></noscript
         ><img
-          src="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%201460%20973%22%3E%3C/svg%3E"
+          src="https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework.jpg"
           decoding="async"
           width="1460"
           height="973"
           data-src="https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework.jpg"
-          class="lazyload attachment-1536x1536 size-1536x1536 wp-image-247766"
+          class="attachment-1536x1536 size-1536x1536 wp-image-247766 lazyloading"
           alt=""
           data-srcset="https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework.jpg 1460w, https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-300x200.jpg 300w, https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-1024x682.jpg 1024w, https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-768x512.jpg 768w, https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-74x49.jpg 74w"
           data-sizes="(max-width: 1460px) 100vw, 1460px"
+          sizes="(max-width: 1460px) 100vw, 1460px"
+          srcset="
+            https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework.jpg          1460w,
+            https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-300x200.jpg   300w,
+            https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-1024x682.jpg 1024w,
+            https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-768x512.jpg   768w,
+            https://www.scouting.org/wp-content/uploads/2025/08/Sewing-Needlework-74x49.jpg      74w
+          "
         />
       </div>
     </div>
@@ -2066,7 +2074,7 @@
     <div
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-element elementor-element-0e25d52 e-con-full e-ecs-flex e-flex e-con e-child"
+      class="elementor-element elementor-element-0e25d52 e-con-full elementor-hidden-desktop elementor-hidden-tablet elementor-hidden-mobile e-ecs-flex e-flex e-con e-child"
       data-id="0e25d52"
       data-element_type="container"
       data-e-type="container"

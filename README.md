@@ -161,3 +161,16 @@ Programmers start counting at 0. Sorry. That's just the way it is, but it is an 
 That requirement has children, and the first item (number 0) in that list has a problem. In my example it turned out that I had a typo in a property name.
 
 This doesn't tell you how to fix it, but does help find and locate the errors.
+
+
+Merit Badges from the Scouting America API
+------------------------------------------
+
+`./download-merit-badge-api.ts` (run with Bun) downloads every merit badge from api.scouting.org, every version of its requirements, and its 200px image. No login is needed. Files go to `download/scouting-api/`, which git ignores:
+
+* `merit-badges-all.json` - the full badge list, <https://api.scouting.org/advancements/v2/meritBadges?status=all>
+* `merit-badges/<id>/` - `badge.json`, one `<year>-v<versionId>.json` per requirements version, and `<id>_200.png`
+* `versions.json` - every known version ID and the badge it belongs to
+* `report.md` - a table of every badge and version, plus anything odd the scan found
+
+After downloading, it looks for things the API will serve but does not list: badge IDs missing from the list, and version IDs missing from the sequence (plus a few past the highest one). Version IDs are one sequence for all merit badges, so no two badges share one, and the only way to find where a missing ID belongs is to try it against every badge. The first scan makes about 11,000 small requests (around 10 minutes). Gaps below the highest known ID that no badge accepts are remembered in `scan-cache.json`, so later runs only retry the IDs past the highest one (`--lookahead`, about 3,750 requests); `--rescan` checks everything again. Run with `--help` for the other options.

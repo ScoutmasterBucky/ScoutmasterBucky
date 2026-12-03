@@ -21,14 +21,14 @@ jobs:
         # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
         # If you're using actions/checkout@v2 you must set persist-credentials to false
         # in most cases for the deployment to work correctly.
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: false
 
       - name: Use Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '22.x'
+          node-version: '26.x'
 
       - name: Release lyric videos
         if: github.event_name != 'push'
