@@ -7,7 +7,7 @@ Any youth or adult who is registered with a troop, crew, or ship and completes
 the requirements is eligible for a patch and recognition card, available from
 the local council service center. The completed award application should be
 handled as directed by the council Training, Aquatics, or other committee.
-Instruction for Kayaking Scouting America is to be conducted under safe
+Instruction for the Kayaking award is to be conducted under safe
 conditions on calm water. Two to four hours in one or more sessions should
 suffice for instruction and practice. Paddle lengths and life jacket sizes
 should be adequate to fit all participants. Feathered blades are preferred, but
@@ -23,18 +23,18 @@ Supervision: Paddle Craft Safety kayak instructor or as a kayak instructor by
 the American Canoe Association may serve as a counselor for this award with the
 approval of the local council. A person with similar experience in kayaking
 skills, safety, and instruction may also serve as a counselor with council
-approval.  Kayaking Scouting Americais intended to provide Scouts and their
+approval. The Kayaking award is intended to provide Scouts and their
 leaders with an introductory experience to kayaking on lakes, ponds,
 slow-moving water, or calm ocean areas. Additional preparation is needed before
 a unit does extended kayak touring or takes trips on class I or above white
 water.
 
-_Swimsuit / swim trunks emblem - The Kayaking Scouting America patch is NOT
+_Swimsuit / swim trunks emblem - The Kayaking award patch is NOT
 worn on the uniform or the sash; it is worn on the left side of the swimsuit /
 swim trunks._
 
-Upon successful completion, participants earn the Kayaking Scouting
-Americapatch along with their achievement card. Completion indicates the
+Upon successful completion, participants earn the Kayaking award patch
+along with their achievement card. Completion indicates the
 individual has experienced a valuable introduction to kayaking.
 
 For more information and the award application, read [Aquatics Supervision -
