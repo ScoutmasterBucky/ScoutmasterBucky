@@ -1,0 +1,95 @@
+- text: 'Camping segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: Complete the Camping merit badge requirements.
+      - requirement: 3
+        text: 'Complete the requirements for two of the following three: Cooking merit badge or Ranger Cooking core; First Aid merit badge or Ranger First Aid core; Pioneering merit badge.'
+      - requirement: 4
+        text: Complete 25 days and nights of camping, including six consecutive days (five nights) of camping (Sea Scouts may be on a boat), approved and under the auspices and standards of Scouting America, including nights camped as part of requirements 1 through 3 above. Scouts must complete six consecutive days (five nights) of the 25 nights at a Scouting America accredited resident camp.
+      - text: A gold device may be earned for each additional 25 nights of camping. A silver device is earned for each additional 100 nights of camping.
+- text: 'Hiking segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: 'Complete the requirements for one of the following: Hiking merit badge, Backpacking merit badge, or Venturing Ranger Backpacking elective.'
+      - requirement: 3
+        text: 'Complete the requirements for one of the following: Orienteering merit badge, Geocaching merit badge, or Venturing Ranger Land Navigation core requirement.'
+      - requirement: 4
+        text: Complete 100 miles of hiking, backpacking, snowshoeing, or cross country skiing under the auspices of Scouting America, including miles hiked as part of requirements 2 and 3.
+      - text: A gold device may be earned for each additional 50 miles. A silver device is earned for each additional 200 miles.
+- text: 'Aquatics segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: Complete the requirements for the Swimming merit badge and either the Lifesaving merit badge or Venturing Ranger Lifesaver elective. (For Sea Scouts, Swimming merit badge requirements are an Ordinary rank requirement, and Lifesaving merit badge requirements are an Able rank requirement.)
+      - requirement: 3
+        text: Complete the requirements for the Mile Swim award.
+      - requirement: 4
+        text: 'Complete the requirements for at least one of the following: Canoeing, Fishing, Fly-Fishing, Kayaking, Rowing, Scuba Diving, Small-Boat Sailing, Water Sports, or Whitewater merit badges or Ranger Award Fishing, Scuba or Watercraft electives. Complete at least 25 hours of on-the-water time, applying the skills that you learned in the merit badge or Ranger elective.'
+      - requirement: 5
+        text: Complete at least 50 hours of any combination of swimming, canoeing, fishing, fly-fishing, kayaking, rowing, scuba, small-boat sailing, stand up paddleboarding, water sports, or whitewater activity under the auspices of Scouting America, including time spent in requirements 2 through 4.
+      - text: A gold device may be earned for each additional 25 hours of aquatics activity. A silver device is earned for each additional 100 hours.
+- text: 'Conservation segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: 'Demonstrate the safe use of five of the following conservation tools: pick or pickax; shovel or spade; ax; bow saw; cross-cut saw; pry bar; sledge hammer; loppers or shears; fire rake or McLeod; and/or Pulaski. Discuss the ethical use of the tools you chose.'
+      - requirement: 3
+        text: 'Complete the requirements for the following:'
+        children:
+            - requirement: a
+              text: Environmental Science merit badge or Sustainability merit badge, or both the Venturing Ranger Conservation core and Ecology elective.
+            - requirement: b
+              text: Soil and Water Conservation merit badge.
+            - requirement: c
+              text: 'One of the following merit badges: Fish and Wildlife Management, Forestry, or Mammals.'
+      - requirement: 4
+        text: Complete 25 hours of conservation work under the auspices and standards of Scouting America, including hours worked as part of requirements 1 through 3.
+      - text: A gold device may be earned for each additional 25 hours of conservation work. A silver device is earned for each additional 100 hours.
+- text: 'Riding segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: 'Complete the requirements for at least one of the following:'
+        children:
+            - requirement: a
+              text: Cycling merit badge or Ranger Cycling/Mountain Biking elective and 100 miles of cycling.
+            - requirement: b
+              text: Horsemanship merit badge or Ranger Equestrian elective and 20 miles of horseback riding.
+            - requirement: c
+              text: Motorboating merit badge or Ranger Watercraft elective and 100 miles of motor boating.
+            - requirement: d
+              text: Skating merit badge or Ranger Winter Sports elective and 20 miles of skating.
+      - requirement: 3
+        text: Complete 200 miles of riding activities, including cycling, stock riding, skating, motor boating, and mountain boarding (including ATV or PWC riding at an approved council program), under the auspices of Scouting America, including the miles in requirement 2.
+      - text: A gold device may be earned for each additional 100 miles of riding. A silver device is earned for each additional 400 miles.
+- text: 'Adventure segment:'
+  children:
+      - requirement: 1
+        text: Earn the First Class rank, Sea Scout Apprentice rank, or complete Venturing Ranger Award requirements 1-6.
+      - requirement: 2
+        text: 'Complete the requirements for one of the following: Wilderness Survival, Search and Rescue, or Emergency Preparedness merit badges or Ranger Wilderness Survival core, Ranger Emergency Preparedness core, or Ranger First Aid elective.'
+      - requirement: 3
+        text: 'Complete 10 of any combination or repetition of the following adventure activities under the auspices of Scouting America:'
+        children:
+            - requirement: a
+              text: A backpacking trip lasting three or more days and covering more than 20 miles without food resupply.
+            - requirement: b
+              text: A canoeing, rowing, or sailing trip lasting three or more days and covering more than 50 miles without food resupply.
+            - requirement: c
+              text: A whitewater trip lasting two or more days and covering more than 20 miles without food resupply.
+            - requirement: d
+              text: A climbing activity on open rock, following Climb On Safely principles, that includes camping overnight.
+            - requirement: e
+              text: Earn the National Historic Trails Award.
+            - requirement: f
+              text: Earn the 50-Miler Award.
+            - requirement: g
+              text: Attend any national high-adventure base or any nationally recognized local high-adventure or specialty-adventure program.
+      - text: Items 3a-g may be repeated as desired. A single activity that satisfies multiple items in 3a-g may be counted as separate activities at the discretion of the unit leader. Similarly, a single activity that doubles an item in 3a-d may be counted as two activities at the discretion of the unit leader. A gold device may be earned for each additional five activities. A silver device is earned for each additional 20 activities.

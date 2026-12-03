@@ -1,0 +1,29 @@
+- requirement: 1
+  text: 'Section One - Aids to Navigation: Aids to navigation; the buoyage system; use of various buoys; storm warnings (publications and charts); other storm warnings; daymarks on vessels; dredges, moored vessels, and towing; daymarks, beacons, minor lights, and ranges; Intracoastal Waterway markings, buoys, and aids; lightships and lighthouses; government publications (tide tables, Notice to Mariners, etc.).'
+- requirement: 2
+  text: 'Section Two - Rules of the Road: Purpose of rules of the road; danger zone and right of way; sound signals; lights; orders to the helmsman.'
+- requirement: 3
+  text: 'Section Three - Seamanship: Lookout; bearings and reporting; taking soundings; marlinspike seamanship; types and use of anchors.'
+- requirement: 4
+  text: 'Section Four - Safety: Necessary equipment; hazards; hull inspection; firefighting; proper fueling; life jackets; charts; weather; man overboard drill (class project); grounding; first aid.'
+- requirement: 5
+  text: 'Section Five - Piloting: The compass (description and use); operating by visual aids; working a course.'
+- requirement: 6
+  text: 'Section Six - Charts: Definition of charts; orientation and dividers; chart symbols; speed, distance, and time.'
+- requirement: 7
+  text: 'Section Seven - Safe Boating: Operation; principles of sailing; powerboat operation.'
+- requirement: 8
+  text: 'Section Eight - Operating a Boat. Demonstrate proper operation of a sailboat or a powerboat:'
+  children:
+      - requirement: a
+        text: Safety checklist
+      - requirement: b
+        text: Emergency procedure
+      - requirement: c
+        text: Handling lines
+      - requirement: d
+        text: Correct anchoring
+      - requirement: e
+        text: Use a chart - lay out a course
+      - requirement: f
+        text: Operate the boat in a proper manner and make a correct landing.
