@@ -14,6 +14,10 @@ Extra nights, miles, hours, or activities beyond a segment's requirements earn
 gold devices, and larger totals earn silver devices, which are pinned to that
 segment.
 
+The National Medal for Outdoor Achievement is the highest recognition a Scout
+can earn for outdoor achievement. It builds on the segments with merit badges,
+Wilderness First Aid, Leave No Trace training, and leading outings for the unit.
+
 Several of our other awards count toward the segments, including the [Mile
 Swim](/other-awards/mile-swim/) (Aquatics), and the [50-Miler](/other-awards/50-miler/)
 and [Historic Trails Award](/other-awards/historic-trails-award/) (Adventure).

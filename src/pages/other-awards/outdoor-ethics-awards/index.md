@@ -9,7 +9,8 @@ skills to leave no trace on the land.
 
 Start with the Outdoor Ethics Awareness Award. The Outdoor Ethics Action Award
 then challenges Scouts to take real steps to improve their outdoor skills and
-teach others. The requirements below are for Scouts BSA members; Venturers and
-adult leaders have their own versions.
+teach others. Scouts BSA members and their adult leaders each have their own
+version of the Action Award, and both are below. Venturers have a separate
+version.
 
 The Cub Scout versions of these awards were retired in June 2016.
