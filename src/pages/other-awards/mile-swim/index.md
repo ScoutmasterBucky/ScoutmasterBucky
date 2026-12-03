@@ -32,11 +32,11 @@ the risk of damage to joints and other parts of the body that may result from
 activity such as running. The extensive use of swimming therapy for the injured
 and impaired is further evidence of its value as a body conditioner.
 
-The Mile Swim BSA recognition provides a sense of accomplishment and supports
+The Mile Swim recognition provides a sense of accomplishment and supports
 confidence, safety, skill, and physical fitness. The ability to swim long
 distances in warm water in time of need provides a margin of safety for all
 aquatics activities. Swimming skills and physical stamina are also needed to
-assist others. In addition to safety, Mile Swim BSA should encourage the
+assist others. In addition to safety, Mile Swim should encourage the
 development of physical fitness by introducing youth to swimming as regular
 exercise. However, it is not a competitive training program limited to specific
 strokes that emphasize speed over efficiency. Swimming skills, including
@@ -47,7 +47,7 @@ alternative to jogging or sprinting, restful swimming strokes used over long
 distances in place of a fast crawl can also play a positive role in physical
 conditioning.
 
-Counselors for Mile Swim BSA must be approved by the council. Adults trained as
+Counselors for Mile Swim must be approved by the council. Adults trained as
 a Scouting America Aquatics Instructor, a Red Cross Water Safety Instructor, or
 a YMCA Swim Instructor are good candidates. Swim coaches with a Scouting
 background are also appropriate. All counselors must have current Safe Swim
@@ -98,11 +98,11 @@ buddy, and the number and spacing of those in the water should not exceed the
 capacity of the watchers to easily count the swimmers as they move from one
 zone to another.
 
-_Swimsuit / swim trunks emblem - The Mile Swim BSA patch is NOT worn on the
+_Swimsuit / swim trunks emblem - The Mile Swim patch is NOT worn on the
 uniform or the sash; it is worn on the left side of the swimsuit / swim
 trunks._
 
-Upon successful completion, participants earn the Mile Swim BSA patch along
+Upon successful completion, participants earn the Mile Swim patch along
 with their achievement card. Completion indicates the individual has
 experienced a valuable introduction to distance swimming.
 

@@ -3,7 +3,7 @@ award: boardsailing
 layout: ~/layouts/other-award.astro
 ---
 
-Boardsailing BSA has been developed to introduce basic boardsailing
+Boardsailing has been developed to introduce basic boardsailing
 skills, equipment, and safety precautions; to encourage the development
 of skills that promote fitness and safe aquatic recreation; and to lay a
 foundation for more advanced and demanding boardsailing activities. Any
@@ -33,11 +33,11 @@ Additional resources may be found online at
 [www.uswindsurfing.org](https://www.uswindsurfing.org) and
 [www.ussailing.org](https://www.ussailing.org).
 
-_Swimsuit / swim trunks emblem - The Boardsailing BSA patch is NOT worn on the
+_Swimsuit / swim trunks emblem - The Boardsailing patch is NOT worn on the
 uniform or the sash; it is worn on the left side of the swimsuit / swim
 trunks._
 
-Upon successful completion, participants earn the Boardsailing BSA patch along
+Upon successful completion, participants earn the Boardsailing patch along
 with their achievement card. Completion indicates the individual has
 experienced a valuable introduction to boardsailing.
 

@@ -3,7 +3,7 @@ award: snorkeling
 layout: ~/layouts/other-award.astro
 ---
 
-The Snorkeling BSA requirements introduce the special skills, equipment, and
+The Snorkeling requirements introduce the special skills, equipment, and
 safety precautions associated with snorkeling; encourage the development of
 aquatics skills that promote fitness and recreation; and provide a foundation
 for those who later will participate in more advanced underwater activity.
@@ -16,7 +16,7 @@ Aquatics, or other committee.
 All counselors must have current Safe Swim Defense training and council
 approval. Anyone currently trained as a Scouting America Aquatics Instructor or
 certified as a snorkeling instructor by a Scouting America recognized scuba
-training agency may serve as a counselor for the Snorkeling BSA award. Councils may
+training agency may serve as a counselor for the Snorkeling award. Councils may
 also approve counselors who have been trained and are supervised by those with
 the previously listed credentials.
 
@@ -33,7 +33,7 @@ Snorkeling requirements.
 [Aquatics Supervision: A Leader's Guide to Youth Swimming and Boating
 Activities, No.
 34346](https://filestore.scoutmasterbucky.com/other-awards/aquatics-guide.pdf),
-provides reference material for Snorkeling BSA instruction. Scuba training
+provides reference material for Snorkeling instruction. Scuba training
 agencies, equipment manufacturers, and others occasionally publish references
 available online and through bookstores and dive shops. Although few dedicated
 snorkeling texts are available, instruction manuals for scuba diving contain
@@ -52,11 +52,11 @@ other. Each buddy must constantly be aware of the condition and circumstances
 of their buddy, and must always be prepared to call for aid or give immediate
 assistance if needed.
 
-_Swimsuit / swim trunks emblem - The Snorkeling BSA patch is NOT worn on the
+_Swimsuit / swim trunks emblem - The Snorkeling patch is NOT worn on the
 uniform or the sash; it is worn on the left side of the swimsuit / swim
 trunks._
 
-Upon successful completion, participants earn the Snorkeling BSA patch along
+Upon successful completion, participants earn the Snorkeling patch along
 with their achievement card. Completion indicates the individual has
 experienced a valuable introduction to snorkeling.
 

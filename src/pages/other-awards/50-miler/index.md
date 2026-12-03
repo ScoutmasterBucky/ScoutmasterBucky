@@ -5,7 +5,7 @@ layout: ~/layouts/other-award.astro
 
 The primary objective of this program is to stimulate Scouts BSA, Sea Scout, and Venturer interest in the ideals of the movement and to promote activity that will result in personal fitness, self-reliance, know-ledge of wood lore, water trek, and/or outdoor experience.
 
-Chartered unit participation is most desirable; however, provisional Scouting units are eligible. This award does not apply if any other BSA award is available for a trip.
+Chartered unit participation is most desirable; however, provisional Scouting units are eligible. This award does not apply if any other Scouting America award is available for a trip.
 
 _The 50-Miler award is available as a decal or in either a cloth or leather patch. It is NOT worn on the uniform or sash, but may be attached to equipment, jackets, backpacks, patch vests, or blankets._
 

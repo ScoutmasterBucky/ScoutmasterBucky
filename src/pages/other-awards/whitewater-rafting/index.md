@@ -12,11 +12,11 @@ guides may be employed by council high-adventure programs or commercial
 outfitters. Guidance for selecting a reputable rafting service is provided in
 the *Aquatics Supervision* publication, No. 34346.
 
-_Swimsuit / swim trunks emblem - The Whitewater Rafting BSA patch is NOT worn
+_Swimsuit / swim trunks emblem - The Whitewater Rafting patch is NOT worn
 on the uniform or the sash; it is worn on the left side of the swimsuit / swim
 trunks._
 
-Upon successful completion, participants earn the Whitewater Rafting BSA patch
+Upon successful completion, participants earn the Whitewater Rafting patch
 along with their achievement card. Completion indicates the individual has
 experienced a valuable introduction to whitewater rafting.
 
