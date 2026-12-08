@@ -8,6 +8,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="bar">
         © {year} Brian Reiners (Scoutmaster Bucky) &middot; All Rights Reserved
+        &middot; <a href="/privacy/">Privacy</a>
     </div>
 </footer>
 
@@ -41,5 +42,9 @@ const year = new Date().getFullYear();
         background: var(--footer-bar-background);
         padding: 6px 10px;
         text-transform: uppercase;
+    }
+
+    .bar a {
+        color: inherit;
     }
 </style>
