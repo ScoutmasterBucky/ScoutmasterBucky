@@ -6,7 +6,7 @@ import neodoc from 'neodoc';
 import path from 'node:path';
 import * as prettier from 'prettier';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { glob, readFile, writeFile, unlink } from 'node:fs/promises';
+import { access, glob, readFile, writeFile, unlink } from 'node:fs/promises';
 import { Driver, Element } from 'cloud-one';
 import debug from 'debug';
 
@@ -28,6 +28,21 @@ interface Args {
     ['--help']?: boolean;
     ['--filter']?: string;
     TARGET: string[];
+}
+// Response headers recorded when a file was downloaded. Only Last-Modified and
+// Content-Length are used because they are readable on cross-origin responses;
+// the file server does not expose ETag to scripts.
+interface HttpCacheEntry {
+    url: string;
+    lastModified: string;
+    contentLength: string | null;
+}
+type HttpCache = Record<string, HttpCacheEntry>;
+interface ResponseInfo {
+    status: number;
+    lastModified?: string | null;
+    contentLength?: string | null;
+    size?: number;
 }
 
 const driver = new Driver();
@@ -177,16 +192,113 @@ async function getPdfText(body: NonSharedBuffer) {
     return textArray.join('\n\n\n');
 }
 
+// Kept beside the downloaded files, which are not in git either
+const httpCacheFile = 'download/http-cache.json';
+let httpCache: HttpCache | null = null;
+
+async function loadHttpCache(): Promise<HttpCache> {
+    if (!httpCache) {
+        try {
+            httpCache = (await readJson(httpCacheFile)) as HttpCache;
+        } catch (err) {
+            if ((err as NodeJS.ErrnoException).code !== 'ENOENT') {
+                throw err;
+            }
+
+            httpCache = {};
+        }
+    }
+
+    return httpCache;
+}
+
+async function fileExists(fn: string) {
+    try {
+        await access(fn);
+
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+// The PDF's text version is committed, so a skipped download must still have
+// both files on disk.
+async function localCopyExists(destPath: string) {
+    if (!(await fileExists(destPath))) {
+        return false;
+    }
+
+    if (destPath.match(/\.pdf$/)) {
+        return fileExists(destPath.replace(/\.pdf$/, '.txt'));
+    }
+
+    return true;
+}
+
+const debugIsUnchanged = debug('isUnchanged');
+async function isUnchanged(url: string, destPath: string) {
+    const cached = (await loadHttpCache())[destPath];
+
+    if (!cached || cached.url !== url) {
+        debugIsUnchanged('No recorded headers for %s from %s', destPath, url);
+        return false;
+    }
+
+    if (!(await localCopyExists(destPath))) {
+        debugIsUnchanged('Local copy of %s is missing', destPath);
+        return false;
+    }
+
+    // A HEAD request with no custom headers needs no CORS preflight, which
+    // filestore.scouting.org rejects. That's why If-None-Match and
+    // If-Modified-Since can't be sent from the page.
+    const head = await driver.tab.evaluate<ResponseInfo>(
+        `async (url) => {
+            try {
+                const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+
+                return {
+                    status: response.status,
+                    lastModified: response.headers.get('last-modified'),
+                    contentLength: response.headers.get('content-length'),
+                };
+            } catch (err) {
+                return { status: 0 };
+            }
+        }`,
+        [url]
+    );
+    debugIsUnchanged(
+        'HEAD %s: status %d, Last-Modified %s, Content-Length %s',
+        url,
+        head.status,
+        head.lastModified,
+        head.contentLength
+    );
+
+    return (
+        head.status === 200 &&
+        head.lastModified === cached.lastModified &&
+        head.contentLength === cached.contentLength
+    );
+}
+
 const debugSaveBinaryFile = debug('saveBinaryFile');
 async function saveBinaryFile(url: string, destPath: string) {
+    if (await isUnchanged(url, destPath)) {
+        console.log(chalk.dim(`    Not modified, kept ${destPath}`));
+        return;
+    }
+
     // Fetch from inside the current page so the request uses the browser
     // session that already passed Cloudflare. This avoids Chrome's PDF viewer
     // and download manager entirely. Files are either same-origin or on
     // filestore.scouting.org, which allows CORS.
     debugSaveBinaryFile('Fetching %s from within %s', url, driver.url);
-    const info = await driver.tab.evaluate<{ status: number; size?: number }>(
+    const info = await driver.tab.evaluate<ResponseInfo>(
         `async (url) => {
-            const response = await fetch(url);
+            const response = await fetch(url, { cache: 'no-store' });
 
             if (!response.ok) {
                 return { status: response.status };
@@ -194,7 +306,12 @@ async function saveBinaryFile(url: string, destPath: string) {
 
             window.__download = new Uint8Array(await response.arrayBuffer());
 
-            return { status: response.status, size: window.__download.length };
+            return {
+                status: response.status,
+                lastModified: response.headers.get('last-modified'),
+                contentLength: response.headers.get('content-length'),
+                size: window.__download.length,
+            };
         }`,
         [url]
     );
@@ -234,6 +351,22 @@ async function saveBinaryFile(url: string, destPath: string) {
         debugSaveBinaryFile('Writing extracted text to %s', destTextPath);
         await writeFile(destTextPath, text);
     }
+
+    // Record the headers only after every file is written, so an interrupted
+    // run downloads this file again next time
+    const cache = await loadHttpCache();
+
+    if (info.lastModified) {
+        cache[destPath] = {
+            url,
+            lastModified: info.lastModified,
+            contentLength: info.contentLength ?? null,
+        };
+    } else {
+        delete cache[destPath];
+    }
+
+    await writeJson(httpCacheFile, cache);
 }
 
 const debugSaveHtml = debug('saveHtml');
