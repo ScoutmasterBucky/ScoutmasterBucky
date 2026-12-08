@@ -3,12 +3,17 @@ import '~/assets/base.css';
 import '~/assets/theme-smb.css';
 import SmbBannerMenu from '~/components/smb-banner-menu.astro';
 import SmbFooter from '~/components/smb-footer.astro';
+import Comments from '~/components/comments.astro';
 
 interface Props {
     title: string;
+    // Adds a comment thread at the bottom of the page. Set to text to use it
+    // as the heading instead of "Feedback". Markdown pages can set it in their
+    // frontmatter.
+    comments?: boolean | string;
 }
 
-const { title } = Astro.props.frontmatter || Astro.props;
+const { title, comments } = Astro.props.frontmatter || Astro.props;
 ---
 
 <html lang="en">
@@ -75,6 +80,17 @@ const { title } = Astro.props.frontmatter || Astro.props;
             </header>
             <main>
                 <slot />
+                {
+                    comments && (
+                        <Comments
+                            title={
+                                typeof comments === 'string'
+                                    ? comments
+                                    : undefined
+                            }
+                        />
+                    )
+                }
             </main>
             <SmbFooter />
         </div>

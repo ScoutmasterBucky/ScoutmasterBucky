@@ -1,0 +1,81 @@
+---
+// Comments from the Remark42 server on the filestore Pi, see
+// /opt/remark42/docker-compose.yml there. Each page gets its own thread, keyed
+// by its address on the live site, so www., index.html and missing trailing
+// slashes all land on the same thread. Every comment waits for an admin's
+// approval before others can see it.
+//
+// The server only lets scoutmasterbucky.com embed it, so the dev server shows
+// a placeholder instead.
+
+interface Props {
+    title?: string;
+}
+
+const { title = 'Feedback' } = Astro.props;
+
+const host = 'https://comments.scoutmasterbucky.com';
+let pathname = Astro.url.pathname.replace(/\/index\.html$/, '/');
+if (!pathname.endsWith('/') && !/\.[a-z]+$/i.test(pathname)) {
+    pathname += '/';
+}
+const remarkConfig = {
+    host,
+    site_id: 'scoutmasterbucky',
+    url: `https://scoutmasterbucky.com${pathname}`,
+    theme: 'light',
+    show_rss_subscription: false,
+    // Comma-separated r, g, b of the site's greens
+    custom_properties: {
+        '--primary-color': '51, 102, 0',
+        '--primary-brighter-color': '117, 163, 67',
+        '--link-color': '51, 102, 0',
+        '--link-hover-color': '15, 81, 13',
+    },
+};
+---
+
+<section class="comments unprintable">
+    <h2>{title}</h2>
+    <p class="note">
+        Comments appear after they are approved. Please leave out personal
+        information such as your full name, address, phone number or email.
+        See the <a href="/privacy/">privacy policy</a>.
+    </p>
+    {
+        import.meta.env.DEV ? (
+            <p class="placeholder">
+                Comments from {host} show here on the live site.
+            </p>
+        ) : (
+            <>
+                <script is:inline define:vars={{ remarkConfig }}>
+                    window.remark_config = remarkConfig;
+                </script>
+                <script
+                    is:inline
+                    type="module"
+                    src={`${host}/web/embed.mjs`}
+                    onerror="document.getElementById('remark42').textContent = 'Comments can\'t be loaded right now.'"
+                />
+                <div id="remark42">Comments loading…</div>
+            </>
+        )
+    }
+</section>
+
+<style>
+    .comments {
+        margin-top: 2em;
+    }
+
+    .note {
+        font-size: 0.9em;
+    }
+
+    .placeholder {
+        padding: 1em;
+        border: 1px dashed var(--palette-dark);
+        text-align: center;
+    }
+</style>
