@@ -49,9 +49,19 @@ Event files can have the following metadata.
 
 ## Merit Badge Requirements
 
-Merit badge requirements are stored in `src/data/merit-badges/*/requirements.yaml`.
+Merit badge requirements are stored in `src/data/merit-badges/*/requirements.yaml`. These are the requirements scouting.org shows, which are the official ones. `bun download-updates.ts merit-badges` saves each scouting.org page as `BADGE.html.orig`, and `src/data/merit-badges/z-integrate-updates` rebuilds `requirements.yaml` from any page that changed.
 
-The file is a list of these types of items - let's call them "Requirement List
+Every version Scoutbook has, from the Scouting America API, is stored beside it as `requirements-YEAR.yaml`, and the same download writes them. That includes the latest Scoutbook version, even though scouting.org shows the same version: the two are maintained separately and don't always match. `versions.yaml` lists each version's effective and expiration dates from the API. The page shows only years, such as "In effect from 2010 - 2024" or "In effect from 2025 - present", and a version always starts in its own year, because the API's effective date is often months earlier (October 2024 for most 2025 versions).
+
+The merit badge page shows `requirements.yaml` as "Current Scouts BSA requirements", and a drop-down switches to each "YEAR Scoutbook Version". Picking one puts it in the address as `?year=2025`, so a refresh or a shared link shows the same version.
+
+Each `requirements-YEAR.yaml` starts with a line like this:
+
+    # AUTO: Generated from Scouting America API version 464, hash 0123456789ab
+
+The hash is of the generated text. The next download leaves a file alone while the API's text still has the same hash, so hand edits stay until the requirements change upstream. When they do, the file is regenerated and the download says to review it with `git diff`. Comments at the top that don't start with `# AUTO:` are kept.
+
+Each requirements file is a list of these types of items - let's call them "Requirement List
 Items":
 
 * Detail

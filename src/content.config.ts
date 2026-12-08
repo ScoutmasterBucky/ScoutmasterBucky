@@ -76,6 +76,7 @@ const historicalMeritBadges = defineCollection({
     }),
 });
 
+// The requirements scouting.org shows, from the scraped page
 const meritBadgeRequirements = defineCollection({
     loader: globLoader({
         pattern: '**/requirements.yaml',
@@ -83,6 +84,35 @@ const meritBadgeRequirements = defineCollection({
         generateId: data => data.entry.split('/')[0],
     }),
     schema: z.array(RequirementSchema),
+});
+
+// Every version Scoutbook has, from the Scouting America API. One entry per
+// version, like "archery/2014" from archery/requirements-2014.yaml.
+const meritBadgeRequirementsByYear = defineCollection({
+    loader: globLoader({
+        pattern: '*/requirements-*.yaml',
+        base: './src/data/merit-badges',
+        generateId: data =>
+            data.entry.replace(/\/requirements-(\d+)\.yaml$/, '/$1'),
+    }),
+    schema: z.array(RequirementSchema),
+});
+
+// When each Scoutbook version of a merit badge's requirements is in effect
+const meritBadgeVersions = defineCollection({
+    loader: globLoader({
+        pattern: '*/versions.yaml',
+        base: './src/data/merit-badges',
+        generateId: data => data.entry.split('/')[0],
+    }),
+    schema: z.array(
+        z.strictObject({
+            effective: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+            expires: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+            versionId: z.number(),
+            year: z.number(),
+        })
+    ),
 });
 
 const meritBadgeResources = defineCollection({
@@ -199,7 +229,9 @@ export const collections = {
     events,
     historicalMeritBadges,
     meritBadgeRequirements,
+    meritBadgeRequirementsByYear,
     meritBadgeResources,
+    meritBadgeVersions,
     meritBadges,
     otherAwardRequirements,
     otherAwards,

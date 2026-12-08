@@ -68,8 +68,6 @@ Options:
 `);
 }
 
-main();
-
 async function main() {
     const { values, positionals } = parseArgs({
         options: {
@@ -116,7 +114,7 @@ async function main() {
     }
 }
 
-class ProcessingFile {
+export class ProcessingFile {
     comments: string[] = [];
 
     constructor(public filePath: string) {}
@@ -136,45 +134,49 @@ class ProcessingFile {
     }
 }
 
+// Keeps the hand-written comments at the top of an existing requirements file.
+// "# AUTO:" comments are generated, so those are dropped and made again.
+export function keepComments(processingFile: ProcessingFile, oldText: string) {
+    const lines = oldText.split('\n');
+
+    while (lines[0]?.startsWith('#') && !lines[0].startsWith('# AUTO:')) {
+        processingFile.comments.push(lines.shift()!);
+    }
+}
+
+export function requirementsYamlBody(result: any[]): string {
+    return dump(result, {
+        indent: 4,
+        noRefs: true,
+    });
+}
+
+// Cycling has a stray empty link. Remove empty links.
+export function removeEmptyLinks(root: ParentNode) {
+    for (const link of root.querySelectorAll('a')) {
+        if (!link.textContent?.trim()) {
+            link.remove();
+        }
+    }
+}
+
 async function processHtmlFile(filePath: string) {
     const processingFile = new ProcessingFile(filePath);
     const result: any[] = [];
     await readFile(join(dirname(filePath), 'requirements.yaml'), 'utf-8')
-        .then(oldText => {
-            const lines = oldText.split('\n');
-
-            while (
-                lines[0]?.startsWith('#') &&
-                !lines[0].startsWith('# AUTO:')
-            ) {
-                processingFile.comments.push(lines.shift()!);
-            }
-        })
+        .then(oldText => keepComments(processingFile, oldText))
         .catch(() => {});
 
     const htmlContent = await readFile(filePath, 'utf-8');
     const { document } = parseHTML(htmlContent);
-
-    // Cycling has a stray empty link. Remove empty links.
-    for (const link of document.querySelectorAll('a')) {
-        if (!link.textContent.trim()) {
-            link.remove();
-        }
-    }
+    removeEmptyLinks(document);
 
     for (const child of document.documentElement.children) {
         // Depth of 1 indicates the inside of the array
         processRequirement(processingFile, result, 1, child);
     }
 
-    let yaml = processingFile.getComments();
-
-    yaml += dump(result, {
-        indent: 4,
-        noRefs: true,
-    });
-
-    return yaml;
+    return processingFile.getComments() + requirementsYamlBody(result);
 }
 
 // Top level div.mb-requirement-item
@@ -263,7 +265,6 @@ function processSingleRequirement(
     parent: Element
 ) {
     let html = parent.innerHTML.trim();
-    let resources: any[] = [];
     let requirement;
     const num = parent.querySelector('span.mb-requirement-listnumber');
 
@@ -291,6 +292,19 @@ function processSingleRequirement(
         html = html.replace(matchNumber[0], '').trim();
     }
 
+    return addRequirement(processingFile, dest, depth, requirement, html);
+}
+
+// Adds one requirement whose number is already known. Splits off the
+// resources and cleans up the text. Returns null when there is no text.
+export function addRequirement(
+    processingFile: ProcessingFile,
+    dest: any[],
+    depth: number,
+    requirement: string | number | undefined,
+    html: string
+) {
+    let resources: any[] = [];
     const matchResources = html.match(/\s*(<i>)?\s*Resources?:\s*(<\/i>)?\s*/m);
 
     if (matchResources && !matchResources[1]) {
@@ -321,7 +335,7 @@ function processSingleRequirement(
 
     const result: any = {
         requirement,
-        text: rewrap(linkify(manageNotes(unwrap(html))), depth + 1),
+        text,
     };
 
     if (resources.length) {
@@ -605,4 +619,9 @@ function manageNotes(html: string): string {
         })
         .filter(line => !!line)
         .join('\n');
+}
+
+// Only run when called directly, so other scripts can import the converter
+if (import.meta.main) {
+    main();
 }

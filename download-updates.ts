@@ -6,9 +6,22 @@ import neodoc from 'neodoc';
 import path from 'node:path';
 import * as prettier from 'prettier';
 import { getDocument } from 'pdfjs-dist/legacy/build/pdf.mjs';
-import { access, glob, readFile, writeFile, unlink } from 'node:fs/promises';
+import {
+    access,
+    glob,
+    readFile,
+    readdir,
+    writeFile,
+    unlink,
+} from 'node:fs/promises';
 import { Driver, Element } from 'cloud-one';
 import debug from 'debug';
+import { dump } from 'js-yaml';
+import {
+    type ApiRequirementsVersion,
+    apiRequirementsToYaml,
+    existingHash,
+} from './requirements-from-api.ts';
 
 type DOM = Window & typeof globalThis & { requestUrl: string };
 type UpdatedSingle = Record<string, number>;
@@ -544,6 +557,229 @@ async function downloadCounselorInformation(updated: UpdatedSingle) {
     ]);
 }
 
+const API_BASE = 'https://api.scouting.org/advancements';
+
+interface ApiBadgeVersion {
+    versionId: string;
+    version: string;
+    versionEffectiveDt: string;
+    versionExpiryDt: string;
+}
+
+interface ApiBadge {
+    id: number;
+    name: string;
+    pageURL: string;
+    versions: ApiBadgeVersion[];
+}
+
+// What each src/data/merit-badges/*/versions.yaml lists
+interface RequirementsVersionInfo {
+    year: number;
+    versionId: number;
+    effective?: string;
+    expires?: string;
+}
+
+function sleep(ms: number) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+const debugFetchApiJson = debug('fetchApiJson');
+async function fetchApiJson<T>(url: string): Promise<T> {
+    for (let attempt = 1; ; attempt += 1) {
+        debugFetchApiJson('GET %s (attempt %d)', url, attempt);
+        let response: Response | undefined;
+        let problem: string;
+
+        try {
+            response = await fetch(url, {
+                headers: { Accept: 'application/json' },
+            });
+            problem = `HTTP ${response.status}`;
+        } catch (error) {
+            problem = String(error);
+        }
+
+        if (response?.ok) {
+            return (await response.json()) as T;
+        }
+
+        const retry =
+            !response || response.status === 429 || response.status >= 500;
+
+        if (!retry || attempt >= 4) {
+            const body = response ? await response.text() : '';
+            throw new Error(`${problem} for ${url} ${body}`.trim());
+        }
+
+        debugFetchApiJson('%s, retrying %s', problem, url);
+        await sleep(attempt * 2000);
+    }
+}
+
+// Finds the folder in src/data/merit-badges for a badge from the API. Most
+// match the badge's old page name ("archery-merit-badge-requirements.asp"),
+// the rest match the badge name. Discontinued badges without a page here
+// don't match anything.
+function apiBadgeFolder(badge: ApiBadge, folders: Set<string>) {
+    const candidates = [
+        badge.pageURL.replace(/(-merit-badge-requirements)?\.asp$/, ''),
+        safeName(badge.name),
+    ];
+
+    return candidates.find(candidate => folders.has(candidate));
+}
+
+async function readTextIfExists(file: string) {
+    try {
+        return await readFile(file, 'utf8');
+    } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === 'ENOENT') {
+            return null;
+        }
+
+        throw error;
+    }
+}
+
+// Writes the file only when the content differs. Returns true if it wrote.
+async function writeIfChanged(file: string, content: string) {
+    if ((await readTextIfExists(file)) === content) {
+        return false;
+    }
+
+    await writeFile(file, content);
+
+    return true;
+}
+
+// The scouting.org page is the official source for the requirements, so
+// requirements.yaml is built from it (see z-integrate-updates). This saves
+// every version from the Scouting America API, which is what Scoutbook shows,
+// as src/data/merit-badges/BADGE/requirements-YEAR.yaml, plus versions.yaml
+// with each version's dates. The two differ at times, so the latest Scoutbook
+// version is kept even though scouting.org shows the same version. A
+// requirements file is only rewritten when the generated text changes, which
+// keeps hand edits until the requirements change upstream. Review those
+// changes with git diff.
+const debugDownloadMeritBadgeRequirements = debug(
+    'downloadMeritBadgeRequirements'
+);
+async function downloadMeritBadgeRequirements(args: Args) {
+    subheading('Fetching requirements from the Scouting America API');
+    const folders = new Set(
+        (await readdir('src/data/merit-badges', { withFileTypes: true }))
+            .filter(entry => entry.isDirectory())
+            .map(entry => entry.name)
+    );
+    const { meritBadges } = await fetchApiJson<{ meritBadges: ApiBadge[] }>(
+        `${API_BASE}/v2/meritBadges?status=all`
+    );
+    let unchanged = 0;
+
+    for (const badge of meritBadges) {
+        const folder = apiBadgeFolder(badge, folders);
+
+        if (!folder) {
+            console.log(
+                chalk.yellow(
+                    `[Requirements] No folder for ${badge.name} (API ID ${badge.id}), skipping`
+                )
+            );
+            continue;
+        }
+
+        if (args['--filter'] && !folder.match(new RegExp(args['--filter']))) {
+            debugDownloadMeritBadgeRequirements(
+                'Skipping %s due to filter',
+                folder
+            );
+            continue;
+        }
+
+        const dir = `src/data/merit-badges/${folder}`;
+        const apiVersions: ApiRequirementsVersion[] = [];
+
+        try {
+            for (const version of badge.versions) {
+                const api = await fetchApiJson<ApiRequirementsVersion>(
+                    `${API_BASE}/meritBadges/${badge.id}/requirements?versionId=${version.versionId}`
+                );
+
+                if (!api.requirements?.length) {
+                    console.log(
+                        chalk.yellow(
+                            `[Requirements] ${folder} ${api.version}: no requirements, skipping`
+                        )
+                    );
+                    continue;
+                }
+
+                apiVersions.push(api);
+            }
+        } catch (error) {
+            console.log(chalk.red(`[Requirements] ${folder}: ${error}`));
+            errorsDetected = true;
+            continue;
+        }
+
+        const versions: RequirementsVersionInfo[] = [];
+
+        for (const api of apiVersions) {
+            const file = `${dir}/requirements-${api.version}.yaml`;
+            const existing = await readTextIfExists(file);
+            versions.push({
+                year: Number(api.version),
+                versionId: Number(api.versionId),
+                effective: api.versionEffectiveDt || undefined,
+                expires: api.versionExpiryDt || undefined,
+            });
+
+            const { yaml, hash } = apiRequirementsToYaml(api, existing, file);
+
+            if (existing && existingHash(existing) === hash) {
+                unchanged += 1;
+            } else {
+                await writeFile(file, yaml);
+                console.log(
+                    existing
+                        ? chalk.cyan(
+                              `[Requirements] ${folder} ${api.version}: changed upstream, review with git diff ${file}`
+                          )
+                        : chalk.green(
+                              `[Requirements] ${folder} ${api.version}: new`
+                          )
+                );
+            }
+        }
+
+        versions.sort((a, b) => b.year - a.year);
+        await writeIfChanged(
+            `${dir}/versions.yaml`,
+            '# AUTO: Generated by download-updates.ts from the Scouting America API\n' +
+                dump(versions, { indent: 4, noRefs: true })
+        );
+
+        // Files for versions the API no longer has are kept, but mentioned
+        const years = new Set(versions.map(version => String(version.year)));
+
+        for (const file of await readdir(dir)) {
+            const match = file.match(/^requirements-(\d+)\.yaml$/);
+
+            if (match && !years.has(match[1])) {
+                console.log(
+                    chalk.yellow(
+                        `[Requirements] ${folder}: ${file} is not in the API anymore`
+                    )
+                );
+            }
+        }
+    }
+
+    console.log(`[Requirements] ${unchanged} versions unchanged`);
+}
+
 const debugDownloadMeritBadges = debug('downloadMeritBadges');
 async function downloadMeritBadges(updated: UpdatedSingle, args: Args) {
     async function fetchMeritBadge(linkResolved: string, linkText: string) {
@@ -651,6 +887,8 @@ async function downloadMeritBadges(updated: UpdatedSingle, args: Args) {
     for (const link of resolvedLinks) {
         await fetchMeritBadge(link[0], link[1]);
     }
+
+    await downloadMeritBadgeRequirements(args);
 }
 
 const debugDownloadList = debug('downloadList');
@@ -961,4 +1199,9 @@ async function main() {
     driver.close();
 }
 
-main();
+// Only run when called directly, so the API download can be imported
+if (import.meta.main) {
+    main();
+}
+
+export { downloadMeritBadgeRequirements };

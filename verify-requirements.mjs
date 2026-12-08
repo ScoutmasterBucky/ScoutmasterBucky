@@ -64,7 +64,10 @@ async function verify(file) {
 
 let errors = false;
 
-for await (const file of glob('src/data/**/requirements.yaml')) {
+for await (const file of glob([
+    'src/data/**/requirements.yaml',
+    'src/data/merit-badges/*/requirements-*.yaml',
+])) {
     await verify(file);
 }
 

@@ -1,0 +1,23 @@
+# AUTO: Generated from Scouting America API version 36, hash 7b2314424e28
+-   requirement: 1
+    text: |-
+        Describe precautions you should take to safely use basketry tools and
+        materials.
+-   requirement: 2
+    text: 'Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Show your counselor that you are able to identify each of the
+                following types of baskets: plaited, coiled, ribbed, and wicker.
+        -   requirement: b
+            text: Describe three different types of weaves to your counselor.
+-   requirement: 3
+    text: 'Plan and weave each of the following projects:'
+    children:
+        -   requirement: a
+            text: a square basket
+        -   requirement: b
+            text: a round basket
+        -   requirement: c
+            text: a campstool seat

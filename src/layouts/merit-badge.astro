@@ -2,6 +2,7 @@
 import { getCollection, getEntry } from 'astro:content';
 import { updatedDateToString } from '~/utils/updated-date';
 import { hasPublicHistory } from '~/utils/merit-badge-history';
+import { describeVersions } from '~/utils/requirement-versions';
 import DefaultLayout from './default-layout.astro';
 import DiscontinuedMeritBadge from '~/components/discontinued-merit-badge.astro';
 import Requirements from '~/components/requirements.astro';
@@ -20,6 +21,82 @@ const resources =
 const info = (await getEntry('meritBadges', badge))?.data;
 const updatedDates = (await getEntry('updated', 'merit-badges'))?.data;
 const updatedDateStr = updatedDateToString(updatedDates[badge]);
+
+// Every version Scoutbook has, from requirements-YEAR.yaml, with the
+// expiration dates from versions.yaml. Each starts January 1 of its year.
+const versionDates =
+    (await getCollection('meritBadgeVersions', entry => entry.id === badge))[0]
+        ?.data ?? [];
+const scoutbookVersions = describeVersions(
+    (
+        await getCollection('meritBadgeRequirementsByYear', entry =>
+            entry.id.startsWith(`${badge}/`)
+        )
+    ).map(entry => {
+        const year = Number(entry.id.split('/')[1]);
+
+        return {
+            ...versionDates.find(dates => dates.year === year),
+            year,
+            entry: entry.id,
+            requirements: entry.data,
+        };
+    })
+);
+
+// One line that describes a Scoutbook version, shown below the drop-down,
+// such as "In effect from 2010 - 2024" or "In effect from 2025 - present"
+function scoutbookNote({ version, status }) {
+    if (status === 'upcoming') {
+        return `Takes effect in ${version.year}`;
+    }
+
+    if (version.expires) {
+        const ends = Number(version.expires.slice(0, 4));
+
+        return ends === version.year
+            ? `In effect in ${version.year}`
+            : `In effect from ${version.year} - ${ends}`;
+    }
+
+    return status === 'current'
+        ? `In effect from ${version.year} - present`
+        : `In effect from ${version.year}`;
+}
+
+// The drop-down's choices. First the requirements scouting.org shows, which
+// are the official ones, then each version from Scoutbook. The two differ at
+// times, even for the same version. A choice's value goes in the address as
+// ?year=, except for the one shown first.
+const choices = [
+    ...(requirements
+        ? [
+              {
+                  value: 'current',
+                  label: 'Current Scouts BSA requirements',
+                  isDefault: true,
+                  type: 'meritBadgeRequirements',
+                  entry: badge,
+                  requirements,
+                  note: scoutbookVersions.length
+                      ? [`As of ${updatedDateStr}`]
+                      : [
+                            'Current Scouts BSA requirements',
+                            `as of ${updatedDateStr}`,
+                        ],
+              },
+          ]
+        : []),
+    ...scoutbookVersions.map(described => ({
+        value: String(described.version.year),
+        label: `${described.version.year} Scoutbook Version`,
+        isDefault: !requirements && described.isDefault,
+        type: 'meritBadgeRequirementsByYear',
+        entry: described.version.entry,
+        requirements: described.version.requirements,
+        note: [scoutbookNote(described)],
+    })),
+];
 const related = [];
 
 for (const rankName of info.ranks) {
@@ -62,7 +139,9 @@ function checkRequirementsForResources(reqs) {
     return false;
 }
 
-let hasResources = checkRequirementsForResources(requirements);
+let hasResources = choices.some(choice =>
+    checkRequirementsForResources(choice.requirements)
+);
 ---
 
 <style>
@@ -84,6 +163,14 @@ let hasResources = checkRequirementsForResources(requirements);
         font-weight: normal;
         text-transform: none;
         font-style: italic;
+    }
+
+    /* Full size, so it's easy to tap and phones don't zoom in on it */
+    .requirements-version {
+        display: block;
+        margin-bottom: 0.3em;
+        font-size: 1rem;
+        font-style: normal;
     }
 
     @media (max-width: 480px) {
@@ -204,8 +291,33 @@ let hasResources = checkRequirementsForResources(requirements);
         <div>{info.name} Requirements</div>
 
         <div class="updated">
-            Current Scouts BSA requirements<br class="updated-break" />
-            as of {updatedDateStr}
+            {
+                choices.length > 1 && (
+                    <select
+                        class="requirements-version"
+                        aria-label="Requirements version"
+                        autocomplete="off"
+                    >
+                        {choices.map(choice => (
+                            <option
+                                value={choice.value}
+                                selected={choice.isDefault}
+                            >
+                                {choice.label}
+                            </option>
+                        ))}
+                    </select>
+                )
+            }
+            {
+                choices.map(({ value, isDefault, note: [first, second] }) => (
+                    <div data-requirements-year={value} hidden={!isDefault}>
+                        {first}
+                        {second && <br class="updated-break" />}
+                        {second && ` ${second}`}
+                    </div>
+                ))
+            }
         </div>
     </h2>
 
@@ -216,8 +328,15 @@ let hasResources = checkRequirementsForResources(requirements);
     }
 
     {hasResources && <resources-toggle class="gap-bottom" />}
-    <Requirements type="meritBadgeRequirements" entry={badge} />
+    {
+        choices.map(({ value, isDefault, type, entry }) => (
+            <div data-requirements-year={value} hidden={!isDefault}>
+                <Requirements type={type} entry={entry} />
+            </div>
+        ))
+    }
 </DefaultLayout>
 <script>
     import '~/assets/resources-toggle';
+    import '~/assets/requirement-versions';
 </script>
