@@ -1,0 +1,82 @@
+# Building tools on these APIs
+
+How a Scoutmaster Bucky tool could use the APIs described in this folder, and what to watch out for. This page is advice drawn from the research, not something Scouting America publishes.
+
+## The hard constraints
+
+1. **CORS blocks other sites.** `api.scouting.org` and `auth.scouting.org` only allow the origin `https://advancements.scouting.org` (verified; see [authentication.md](authentication.md#cors--verified)). JavaScript on `scoutmasterbucky.com` cannot read any response, public or not.
+2. **There is no API key or OAuth for third parties.** The only credential is the user's own session token, which acts with all of that person's rights.
+3. **Sign-in is protected.** The sign-in page has a reCAPTCHA, the my.scouting.org sign-in endpoint is broken, and repeated failed sign-ins can get an account flagged (see [authentication.md](authentication.md#what-other-community-projects-report-)).
+4. **The API is unofficial for outside use.** It is the private back end of Scouting America's own apps. It can change without notice, and the field names, versions and even paths have changed before (v1 to v2, the my.scouting.org sign-in). Read Scouting America's terms of use before publishing a tool, and tell users the tool is not endorsed.
+
+## Ways to run a tool
+
+| Approach | How it works | Good for | Drawbacks |
+|---|---|---|---|
+| **Generate a file to import** | The tool builds a file; the leader uploads it in Scoutbook Plus | Merit badge class sign-off (camp import), vendor-style advancement import | No API calls and no token at all. File layouts are only partly known (see [imports.md](imports.md)); processing is slow |
+| **Userscript or browser extension** on `advancements.scouting.org` | Code runs inside the official site's origin, so CORS allows it. It reads the token the app already stores (`localStorage.LOGIN_DATA`, as scouts-cli does) | Bulk sign-off, bulk den or patrol setup, bulk leadership positions | The user must install something. Breaks if the app changes how it stores the token |
+| **Bookmarklet** | Like a userscript, but run by clicking a bookmark while on the site | One-off bulk jobs | Size limits; harder to update; same breakage risk |
+| **Local command-line tool** | Runs on the leader's computer with a token they paste in, like scouts-cli | Power users | Not friendly for most leaders |
+| **Server-side proxy** on Scoutmaster Bucky | The browser sends the user's token to our server, which calls the API | Nothing that the other options can't do | Our server would hold people's tokens. A token is full access to the account, including youth records, so this carries real risk and responsibility. Not recommended |
+
+**Recommendation:** start with file generation where an import exists (merit badge class results → camp import), and use a userscript for the rest. Both keep the user's token inside their own browser and the official site.
+
+## Token handling
+
+- **Never ask for the password** if it can be avoided. A userscript uses the session the user already has; a CLI asks for a token copied from DevTools.
+- **Keep tokens in memory only.** Don't write them to disk, logs, analytics or error reports. The same goes for the `sessionToken` from the login response and the `SecurityToken` in the `toolkits` response.
+- **Read the IDs from the token.** Decode the JWT payload (base64url) for `uid` (userId), `mid` (memberId) and `pgu` (personGuid). No signature check is needed for that.
+- **Expiry:** check `exp` before a long job. If the token has less time left than the job needs, ask the user to refresh the page (or call the refresh endpoint) first. Stop at the first 401; don't retry.
+
+## Headers
+
+Send what the official app sends:
+
+```
+Authorization: bearer <token>
+Accept: application/json
+Content-Type: application/json      (for bodies)
+x-esb-url: <base64 of the page the action belongs to>
+```
+
+`x-esb-url` seems optional, but scouts-cli always sends it and pkaeding/scoutbook-xls reports that any reasonable value is accepted. Using the page the official app would be on (for example `btoa("https://advancements.scouting.org/roster")`) keeps tool traffic looking like normal app traffic in Scouting America's analytics, which is the honest choice: don't disguise the tool, but don't send odd values either.
+
+## Guardrails for bulk writes
+
+Bulk tools change many youth records at once. A mistake is easy to make and slow to undo. Build these in from the start:
+
+1. **Read first, then plan.** Load the roster and the current state (for example each youth's requirement status) before writing. Skip items that are already done, so running the tool twice is harmless.
+2. **Show a preview.** List every change: who, what, which date, and anything skipped and why. Let the leader remove rows.
+3. **Confirm deliberately.** scouts-cli makes the user type a random code before any write. A checkbox and a count ("Sign off 4 requirements for 12 Scouts") is the minimum.
+4. **Dry-run mode.** Let the tool build every request without sending it, and show or save the request bodies.
+5. **One request at a time,** with a pause between calls (hexapax uses about 800 ms). Never run writes in parallel.
+6. **Check each item, not just the status code.** Bulk requirement writes can return 200 while individual items failed; check `requirements[].status === "Success"` for each youth (see [youth-advancement.md](youth-advancement.md)).
+7. **Handle partial failure.** Keep going on item-level failures, then show a clear list of what worked and what didn't. Stop the whole run on 401, 403 or 5xx.
+8. **No blind retries of writes.** A write that timed out may have succeeded. Re-read the state, then decide.
+9. **Respect cool-downs.** Position Manager changes need about 120 s before the app re-reads them (see [organizations-and-rosters.md](organizations-and-rosters.md#adult-positions-position-manager)).
+10. **Keep a local log** of what was sent and the responses (without the token), and the `x-correlation-id` for failures, so a leader can see later what the tool did.
+11. **Use the official approval steps.** A counselor sign-off is not the same as unit leader approval or awarding. Don't have one tool silently do all three; make each a separate, visible step that the right person performs.
+
+## Youth protection and privacy
+
+- **Minimum data:** read only the fields the tool needs. Don't store rosters, birth dates, addresses or contact details beyond the session.
+- **Nothing leaves the browser** unless the user explicitly exports it.
+- **Messages to youth** must follow Scouting America's youth protection rules (another registered adult or parent copied). The unit email endpoint takes member IDs, and the official app adds a "Safeguarding Youth" notice in the browser, not on the server (see [calendar-activities-messages.md](calendar-activities-messages.md#unit-email)). A tool that sends email should do at least as much, and should never send automatically.
+- **Public feeds:** the unit iCal feed is readable by anyone with the unit ID. Don't build anything that collects or republishes other units' feeds.
+
+## Watching for changes
+
+- **The web app's build ID** changes with each release (see [sources.md](sources.md)). A userscript can read it from the page and warn when it differs from the version the tool was tested with.
+- **Shape checks:** validate the fields a tool relies on before writing. If a field is missing or has changed type, stop rather than guess.
+- **Public endpoints** (the catalog and lookups) can be checked by an automated job without any token, which gives early warning of API changes.
+
+## Mapping the planned tools
+
+| Tool | Best approach | Main calls | Page |
+|---|---|---|---|
+| Bulk sign-off for a merit badge class | Camp-format file import, or userscript running the counselor Bulk Entry calls | `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` | [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md) |
+| Bulk "add youth" | Membership is created only by the registration system (applications, transfers, council CSV upload), which moves money and changes council records; not recommended for automation. Bulk den/patrol placement and positions are possible | sub-unit youth adds, leadership positions | [workflows/bulk-roster-setup.md](workflows/bulk-roster-setup.md), [registration.md](registration.md) |
+| Counselor assignment for a class | Userscript | `assignToYouth` | [merit-badge-counselors.md](merit-badge-counselors.md) |
+| Activity log for a campout or service project | Userscript | `POST /advancements/v2/activities/add` | [calendar-activities-messages.md](calendar-activities-messages.md#activity-logs) |
+| Find a council by ZIP code | Can run anywhere through a small server-side fetch, since it is public | `GET /organizations/v2/zip/{zip}/council` | [organizations-and-rosters.md](organizations-and-rosters.md#finding-units-and-other-organizations) |
+| Merit badge requirement viewer | Already possible without a token (the site does this today) | catalog endpoints | [advancement-catalog.md](advancement-catalog.md) |
