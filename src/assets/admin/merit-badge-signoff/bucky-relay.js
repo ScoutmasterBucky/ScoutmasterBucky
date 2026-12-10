@@ -1,0 +1,336 @@
+/*
+ * Bucky <-> Scoutbook relay. This is the code inside the bookmarklet.
+ *
+ * It runs on https://advancements.scouting.org after the user signs in and
+ * clicks the bookmark. The Scoutmaster Bucky tool page sends it API requests
+ * with postMessage; the relay makes them with the token Scoutbook Plus already
+ * keeps in localStorage and posts the answers back. The token itself never
+ * leaves this tab.
+ *
+ * Rules for this file, because it is squashed onto one line for the
+ * bookmarklet:
+ *   - block comments only (no line comments),
+ *   - every statement ends with a semicolon,
+ *   - no newlines inside strings,
+ *   - plain ES2018, no imports, everything reached through `w`.
+ *
+ * Arguments:
+ *   w        the window (a fake one in unit tests)
+ *   toolUrl  the tool page to open when this tab was not opened by it
+ */
+function buckyRelay(w, toolUrl) {
+    'use strict';
+    var SCOUTBOOK = 'https://advancements.scouting.org';
+    var API = 'https://api.scouting.org';
+    var ORIGINS = [
+        'https://scoutmasterbucky.com',
+        'https://www.scoutmasterbucky.com',
+        'http://localhost:4321'
+    ];
+    var METHODS = ['GET', 'POST', 'PUT', 'DELETE'];
+    var VERSION = 1;
+    var TOOL_NAME = 'bucky-tool';
+
+    if (w.location.origin !== SCOUTBOOK) {
+        w.alert('Open Scoutbook Plus (advancements.scouting.org), sign in, then click this bookmark there.');
+        return null;
+    }
+
+    if (w.__buckyRelay) {
+        w.__buckyRelay.connect();
+        return w.__buckyRelay;
+    }
+
+    var target = null;
+    var banner = null;
+
+    function readLoginData() {
+        try {
+            return JSON.parse(w.localStorage.getItem('LOGIN_DATA') || 'null');
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function readToken() {
+        var data = readLoginData();
+        var token = data && (data.token || data.access_token || (data.account && data.account.token));
+
+        return typeof token === 'string' && token ? token : null;
+    }
+
+    function decodeClaims(token) {
+        try {
+            var part = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+
+            while (part.length % 4) {
+                part += '=';
+            }
+
+            var claims = JSON.parse(w.atob(part));
+
+            return {
+                uid: claims.uid,
+                mid: claims.mid,
+                pgu: claims.pgu,
+                exp: claims.exp
+            };
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function identity() {
+        var token = readToken();
+
+        return {
+            signedIn: !!token,
+            claims: token ? decodeClaims(token) : null
+        };
+    }
+
+    function post(win, origin, message) {
+        message.bucky = VERSION;
+
+        try {
+            win.postMessage(message, origin);
+        } catch (e) {
+            /* The window went away; nothing to tell. */
+        }
+    }
+
+    function sayHello(win) {
+        var who = identity();
+
+        /* postMessage drops a message whose origin does not match, so only the
+         * tool page actually receives this. */
+        for (var i = 0; i < ORIGINS.length; i += 1) {
+            post(win, ORIGINS[i], {
+                type: 'hello',
+                signedIn: who.signedIn,
+                claims: who.claims
+            });
+        }
+    }
+
+    function checkRequest(data) {
+        if (typeof data.id !== 'number' && typeof data.id !== 'string') {
+            return 'Missing request id';
+        }
+
+        if (METHODS.indexOf(data.method) === -1) {
+            return 'Method not allowed';
+        }
+
+        if (typeof data.path !== 'string' || !/^\/[^\/\\\s]/.test(data.path) || /\s/.test(data.path)) {
+            return 'Path must be a path on api.scouting.org';
+        }
+
+        return null;
+    }
+
+    function handleRequest(event, data) {
+        var problem = checkRequest(data);
+
+        if (problem) {
+            post(event.source, event.origin, {
+                type: 'response',
+                id: data.id,
+                ok: false,
+                status: 0,
+                error: problem
+            });
+
+            return Promise.resolve();
+        }
+
+        var token = readToken();
+
+        if (!token) {
+            post(event.source, event.origin, {
+                type: 'response',
+                id: data.id,
+                ok: false,
+                status: 401,
+                error: 'Not signed in to Scoutbook Plus'
+            });
+
+            return Promise.resolve();
+        }
+
+        var init = {
+            method: data.method,
+            headers: {
+                Accept: 'application/json',
+                Authorization: 'bearer ' + token,
+                'Content-Type': 'application/json',
+                'x-esb-url': w.btoa(w.location.href)
+            }
+        };
+
+        if (data.body !== undefined && data.method !== 'GET') {
+            init.body = JSON.stringify(data.body);
+        }
+
+        return w
+            .fetch(API + data.path, init)
+            .then(function (response) {
+                return response.text().then(function (text) {
+                    var body = text;
+
+                    try {
+                        body = text ? JSON.parse(text) : null;
+                    } catch (e) {
+                        /* Not JSON; pass the text along. */
+                    }
+
+                    post(event.source, event.origin, {
+                        type: 'response',
+                        id: data.id,
+                        ok: response.ok,
+                        status: response.status,
+                        body: body
+                    });
+                });
+            })
+            .catch(function (err) {
+                post(event.source, event.origin, {
+                    type: 'response',
+                    id: data.id,
+                    ok: false,
+                    status: 0,
+                    error: String((err && err.message) || err)
+                });
+            });
+    }
+
+    function onMessage(event) {
+        var data = event.data;
+
+        if (ORIGINS.indexOf(event.origin) === -1 || !data || data.bucky !== VERSION) {
+            return null;
+        }
+
+        if (data.type === 'ready') {
+            target = event.source;
+            sayHello(target);
+            showBanner();
+
+            return null;
+        }
+
+        if (event.source !== target) {
+            return null;
+        }
+
+        if (data.type === 'ping') {
+            var who = identity();
+
+            post(event.source, event.origin, {
+                type: 'pong',
+                signedIn: who.signedIn,
+                claims: who.claims
+            });
+
+            return null;
+        }
+
+        if (data.type === 'request') {
+            return handleRequest(event, data);
+        }
+
+        return null;
+    }
+
+    function findToolWindow() {
+        if (w.opener && !w.opener.closed) {
+            return w.opener;
+        }
+
+        if (!toolUrl) {
+            return null;
+        }
+
+        /* Reuse a tool tab this browser already knows by name; open one if
+         * there is none. An empty URL does not reload an existing tab. */
+        var win = w.open('', TOOL_NAME);
+        var blank = false;
+
+        if (!win) {
+            return null;
+        }
+
+        try {
+            blank = win.location.href === 'about:blank';
+        } catch (e) {
+            blank = false;
+        }
+
+        if (blank) {
+            win.location.href = toolUrl;
+        }
+
+        return win;
+    }
+
+    function showBanner() {
+        var doc = w.document;
+
+        if (!doc || !doc.body || banner) {
+            return;
+        }
+
+        banner = doc.createElement('div');
+        banner.setAttribute('style', 'position:fixed;right:16px;bottom:16px;z-index:2147483647;background:#00205b;color:#fff;font:14px/1.4 sans-serif;padding:12px 16px;border-radius:8px;box-shadow:0 2px 10px rgba(0,0,0,.4);max-width:320px;');
+        banner.appendChild(doc.createTextNode('Connected to Scoutmaster Bucky. Keep this tab open while you use the tool. '));
+
+        var button = doc.createElement('button');
+
+        button.textContent = 'Disconnect';
+        button.setAttribute('style', 'margin-left:4px;padding:2px 8px;cursor:pointer;');
+        button.addEventListener('click', disconnect);
+        banner.appendChild(button);
+        doc.body.appendChild(banner);
+    }
+
+    function connect() {
+        target = findToolWindow();
+
+        if (target) {
+            sayHello(target);
+            showBanner();
+        } else {
+            w.alert('Could not find the Scoutmaster Bucky tool. Open it from scoutmasterbucky.com/admin, then click this bookmark again.');
+        }
+    }
+
+    function disconnect() {
+        if (target) {
+            for (var i = 0; i < ORIGINS.length; i += 1) {
+                post(target, ORIGINS[i], { type: 'bye' });
+            }
+        }
+
+        w.removeEventListener('message', onMessage);
+
+        if (banner && banner.parentNode) {
+            banner.parentNode.removeChild(banner);
+        }
+
+        banner = null;
+        target = null;
+        w.__buckyRelay = null;
+    }
+
+    w.addEventListener('message', onMessage);
+    w.__buckyRelay = {
+        checkRequest: checkRequest,
+        connect: connect,
+        decodeClaims: decodeClaims,
+        disconnect: disconnect,
+        onMessage: onMessage
+    };
+    connect();
+
+    return w.__buckyRelay;
+}
