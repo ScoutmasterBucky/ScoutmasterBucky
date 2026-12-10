@@ -75,23 +75,21 @@ describe('setup data', () => {
         expect(dateOnly('soon')).toBe('');
     });
 
-    test('finds counselor registrations wherever the text is', () => {
+    test('counselor registrations: one per organization', () => {
+        // Modeled on a real roleTypes response, with made-up names
         const body = [
-            { organizationGuid: 'G1', organizationName: 'Troop 1', position: 'Scoutmaster' },
-            {
-                organizationGuid: 'G2',
-                organizationName: 'Example Council',
-                roleTypes: ['Internet Advancement', 'Merit Badge Counselor'],
-            },
-            { organizationGuid: 'G3', organizationName: 'Other Council', positionLong: 'merit badge counselor' },
+            { roleId: '398', sbRoleId: '76', role: 'Merit Badge Counselor', effectiveDate: '', expireDate: '', organizationGuid: 'G-COUNCIL', organizationName: 'Example Council', roleTypes: [] },
+            { roleId: '472', sbRoleId: '108', role: 'Committee Member', organizationGuid: 'G-TROOP', organizationName: 'Troop 1', roleTypes: [] },
+            { roleId: '798', role: 'MBC List', organizationGuid: 'G-TROOP', organizationName: 'Troop 1', roleTypes: [{ roleType: 'Merit Badge Counselor Search' }] },
+            { roleId: '398', role: 'Merit Badge Counselor', effectiveDate: '2026-09-01', expireDate: '2027-08-31', status: 'x', organizationGuid: 'G-COUNCIL', organizationName: 'Example Council 123', roleTypes: [{ roleType: 'Council Registered' }] },
+            { roleId: '398', role: 'Merit Badge Counselor', effectiveDate: '2024-09-01', expireDate: '2025-08-31', organizationGuid: 'G-OTHER', organizationName: 'Other Council 456', roleTypes: [] },
         ];
 
-        expect(counselorRegistrations(body)).toEqual([
-            { key: '1', label: 'Merit Badge Counselor, Example Council' },
-            { key: '2', label: 'merit badge counselor, Other Council' },
+        expect(counselorRegistrations(body, '2026-12-10')).toEqual([
+            { key: '0', label: 'Merit Badge Counselor, Example Council (through 2027-08-31)' },
+            { key: '4', label: 'Merit Badge Counselor, Other Council 456 (expired 2025-08-31)' },
         ]);
-        expect(counselorRegistrations({ roles: body })).toHaveLength(2);
-        expect(counselorRegistrations({})).toEqual([]);
+        expect(counselorRegistrations({}, '2026-12-10')).toEqual([]);
     });
 
     test('counselor badges: active by date, sorted, deduplicated', () => {

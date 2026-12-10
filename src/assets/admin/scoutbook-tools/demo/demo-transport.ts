@@ -17,28 +17,42 @@ export const DEMO_CLAIMS: Claims = {
     exp: Math.floor(Date.now() / 1000) + 8 * 60 * 60,
 };
 
+// Like the real response, Scoutbook copies (sbRoleId, no dates) come before
+// registration copies (dates, number added to the name)
+const role = (
+    role: string,
+    org: string,
+    name: string,
+    dates: [string, string] | null
+) =>
+    dates
+        ? {
+              roleId: '1',
+              role,
+              effectiveDate: dates[0],
+              expireDate: dates[1],
+              status: 'current',
+              organizationGuid: org,
+              organizationName: name,
+              roleTypes: [{ roleType: 'Council Registered' }],
+          }
+        : {
+              roleId: '1',
+              sbRoleId: '1',
+              role,
+              effectiveDate: '',
+              expireDate: '',
+              organizationGuid: org,
+              organizationName: name,
+              roleTypes: [],
+          };
+
 const ROLES = [
-    {
-        organizationGuid: 'DEMO-TROOP-GUID',
-        organizationName: 'Troop 1 (Demo)',
-        programType: 'Scouts BSA',
-        status: 'current',
-        roleTypes: ['Internet Advancement'],
-    },
-    {
-        organizationGuid: 'DEMO-COUNCIL-GUID',
-        organizationName: 'Example Council',
-        programType: 'Council',
-        status: 'current',
-        roleTypes: ['Merit Badge Counselor'],
-    },
-    {
-        organizationGuid: 'DEMO-OTHER-COUNCIL-GUID',
-        organizationName: 'Sample Council',
-        programType: 'Council',
-        status: 'current',
-        roleTypes: ['Merit Badge Counselor'],
-    },
+    role('Merit Badge Counselor', 'DEMO-COUNCIL-GUID', 'Example Council', null),
+    role('Committee Member', 'DEMO-TROOP-GUID', 'Troop 1', null),
+    role('Merit Badge Counselor', 'DEMO-COUNCIL-GUID', 'Example Council 123', ['2026-09-01', '2027-08-31']),
+    role('Merit Badge Counselor', 'DEMO-OTHER-GUID', 'Sample Council 456', ['2026-09-01', '2027-08-31']),
+    role('Committee Member', 'DEMO-TROOP-GUID', 'Troop 1', ['2026-09-01', '2027-08-31']),
 ];
 
 const COUNSELOR_PROFILE = {

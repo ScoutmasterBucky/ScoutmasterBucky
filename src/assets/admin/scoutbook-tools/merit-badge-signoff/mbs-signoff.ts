@@ -368,7 +368,7 @@ component(
                 return;
             }
 
-            this.registrations = counselorRegistrations(roles.body);
+            this.registrations = counselorRegistrations(roles.body, today());
 
             if (this.registrations.length === 1) {
                 this.registrationKey = this.registrations[0].key;

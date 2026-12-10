@@ -100,50 +100,60 @@ export function findArray(
     return null;
 }
 
-/** Every string inside a value, however deep. */
-function strings(value: unknown, depth = 0): string[] {
-    if (typeof value === 'string') {
-        return [value];
-    }
-
-    if (depth > 6 || !value || typeof value !== 'object') {
-        return [];
-    }
-
-    return Object.values(value).flatMap(item => strings(item, depth + 1));
-}
-
 /**
  * The person's Merit Badge Counselor registrations from the roleTypes
- * response. A role counts when any of its text mentions "Merit Badge
- * Counselor". Labels look like "Merit Badge Counselor, Example Council".
+ * response, one per organization. Labels look like "Merit Badge Counselor,
+ * Example Council (through 2027-08-31)".
+ *
+ * With includeScoutbookRoles=true each role comes twice for the same
+ * organizationGuid: a Scoutbook copy (sbRoleId, no dates, the plain
+ * organization name) and a registration copy (status, effectiveDate,
+ * expireDate, and the organization number added to the name). They are
+ * merged here, keeping the plain name and the registration's end date.
  */
-export function counselorRegistrations(body: unknown): Registration[] {
+export function counselorRegistrations(body: unknown, on: string): Registration[] {
     const roles =
         findArray(
             body,
             item => 'organizationGuid' in item || 'organizationName' in item
         ) || [];
-    const seen = new Set<string>();
-    const result: Registration[] = [];
+    const byOrg = new Map<
+        string,
+        { key: string; role: string; name: string; expires: string }
+    >();
 
     roles.forEach((role, index) => {
-        const title = strings(role).find(text => COUNSELOR.test(text));
+        const title = String(role.role ?? '').trim();
 
-        if (!title) {
+        if (!COUNSELOR.test(title)) {
             return;
         }
 
-        const org = String(role.organizationName || role.organizationGuid || '');
-        const label = [title.trim(), org.trim()].filter(Boolean).join(', ');
+        const name = String(role.organizationName ?? '').trim();
+        const org = String(role.organizationGuid || name || index);
+        const found = byOrg.get(org) || { key: String(index), role: title, name, expires: '' };
 
-        if (!seen.has(label)) {
-            seen.add(label);
-            result.push({ key: String(index), label });
+        // The shorter name is the Scoutbook copy, without the number
+        if (name && (!found.name || name.length < found.name.length)) {
+            found.name = name;
         }
+
+        found.expires = dateOnly(role.expireDate) || found.expires;
+        byOrg.set(org, found);
     });
 
-    return result;
+    return [...byOrg.values()].map(({ key, role, name, expires }) => {
+        let when = '';
+
+        if (expires) {
+            when = expires < on ? ` (expired ${expires})` : ` (through ${expires})`;
+        }
+
+        return {
+            key,
+            label: [role, name].filter(Boolean).join(', ') + when,
+        };
+    });
 }
 
 /**
