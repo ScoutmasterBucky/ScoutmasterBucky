@@ -16,10 +16,29 @@ How a Scoutmaster Bucky tool could use the APIs described in this folder, and wh
 | **Generate a file to import** | The tool builds a file; the leader uploads it in Scoutbook Plus | Merit badge class sign-off (camp import), vendor-style advancement import | No API calls and no token at all. File layouts are only partly known (see [imports.md](imports.md)); processing is slow |
 | **Userscript or browser extension** on `advancements.scouting.org` | Code runs inside the official site's origin, so CORS allows it. It reads the token the app already stores (`localStorage.LOGIN_DATA`, as scouts-cli does) | Bulk sign-off, bulk den or patrol setup, bulk leadership positions | The user must install something. Breaks if the app changes how it stores the token |
 | **Bookmarklet** | Like a userscript, but run by clicking a bookmark while on the site | One-off bulk jobs | Size limits; harder to update; same breakage risk |
+| **Bookmarklet bridge** ✔ (used by Scoutbook Tools) | The tool page lives on our site. A small bookmarklet on the signed-in advancements.scouting.org tab answers the page's `postMessage` requests by calling the API there, then posts the results back. See [The bookmarklet bridge](#the-bookmarklet-bridge) | Tools with a real UI that we want to update by deploying our site | The user drags a bookmark once and clicks it once per session; the Scoutbook tab must stay open; desktop browsers only |
 | **Local command-line tool** | Runs on the leader's computer with a token they paste in, like scouts-cli | Power users | Not friendly for most leaders |
 | **Server-side proxy** on Scoutmaster Bucky | The browser sends the user's token to our server, which calls the API | Nothing that the other options can't do | Our server would hold people's tokens. A token is full access to the account, including youth records, so this carries real risk and responsibility. Not recommended |
 
-**Recommendation:** start with file generation where an import exists (merit badge class results → camp import), and use a userscript for the rest. Both keep the user's token inside their own browser and the official site.
+**Recommendation:** use the bookmarklet bridge for tools on scoutmasterbucky.com, and file generation where an import exists (merit badge class results → camp import). Both keep the user's token inside their own browser and the official site.
+
+## The bookmarklet bridge
+
+Proven end to end on 2026-12-10 in Chrome, signed in to a real account. The code is `src/assets/admin/scoutbook-tools/` (`bucky-relay.js` is the bookmarklet; `bridge-client.ts` is the page side).
+
+What makes it work, checked on 2026-12-08 and 2026-12-10:
+
+- advancements.scouting.org's Content-Security-Policy allows inline script (`'unsafe-inline'`), so a bookmarklet's own code runs there. It blocks loading scripts from or fetching to other sites (`script-src`, `connect-src`), so the bookmarklet must carry all its code (about 5.7 KB).
+- Neither site sends `Cross-Origin-Opener-Policy`, so a tab opened by the other keeps its `window.opener` link and the two can `postMessage` each other. advancements.scouting.org sends `X-Frame-Options: DENY`, so an iframe is not an option.
+
+How it is kept safe:
+
+- The relay answers only messages whose origin is scoutmasterbucky.com (a bookmark made on the dev server also accepts `http://localhost:4321`) and only from the window it is connected to.
+- It only calls paths on `https://api.scouting.org` with GET, POST, PUT or DELETE.
+- It reads the token from `localStorage.LOGIN_DATA` for each request and never sends it to the page; the page gets the JWT's `uid`, `mid`, `pgu` and `exp` claims only.
+- The page sends a ping every 5 s and treats 15 s of silence as a closed or reloaded Scoutbook tab.
+
+Seen through the bridge: `GET /advancements/v2/meritBadges/counselors/{memberId}/profile` starts with top-level `memberId`, `personGuid`, `userId`, `firstName`, `middleName` and `lastName`, and `GET /persons/v2/{userId}/personprofile` has `profile`, `currentProgramsAndRanks`, `currentCouncils`, `parentsGuardiansInfo`, `advancementInfo` and `extendedProfile`.
 
 ## Token handling
 

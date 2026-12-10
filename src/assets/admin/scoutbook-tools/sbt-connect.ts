@@ -14,7 +14,7 @@ interface TestRow {
 }
 
 component(
-    'mbs-connect',
+    'sbt-connect',
     {
         style: css`
             .bookmarklet {

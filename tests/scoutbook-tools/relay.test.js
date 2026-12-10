@@ -3,18 +3,18 @@ import { readFileSync } from 'node:fs';
 import {
     buildBookmarklet,
     squashRelay,
-} from '../../src/assets/admin/merit-badge-signoff/bookmarklet.ts';
+} from '../../src/assets/admin/scoutbook-tools/bookmarklet.ts';
 
 const SOURCE = readFileSync(
     new URL(
-        '../../src/assets/admin/merit-badge-signoff/bucky-relay.js',
+        '../../src/assets/admin/scoutbook-tools/bucky-relay.js',
         import.meta.url
     ),
     'utf8'
 );
 const SCOUTBOOK = 'https://advancements.scouting.org';
 const TOOL_ORIGIN = 'https://scoutmasterbucky.com';
-const TOOL_URL = TOOL_ORIGIN + '/admin/merit-badge-signoff/';
+const TOOL_URL = TOOL_ORIGIN + '/admin/scoutbook-tools/';
 
 const base64url = obj =>
     Buffer.from(JSON.stringify(obj))
@@ -284,7 +284,7 @@ describe('relay requests', () => {
         };
 
         w.open = () => devTab;
-        loadRelay(SOURCE)(w, 'http://localhost:4321/admin/merit-badge-signoff/');
+        loadRelay(SOURCE)(w, 'http://localhost:4321/admin/scoutbook-tools/');
         await send(
             w,
             devTab,
