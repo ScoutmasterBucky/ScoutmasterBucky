@@ -17,19 +17,27 @@
  * Arguments:
  *   w        the window (a fake one in unit tests)
  *   toolUrl  the tool page to open when this tab was not opened by it
+ *
+ * Only the production site may talk to the relay. The local dev server
+ * (http://localhost:4321) is accepted only by a bookmark made on the dev
+ * server, so another project on that port can't use a real bookmark.
  */
 function buckyRelay(w, toolUrl) {
     'use strict';
     var SCOUTBOOK = 'https://advancements.scouting.org';
     var API = 'https://api.scouting.org';
+    var DEV_ORIGIN = 'http://localhost:4321';
     var ORIGINS = [
         'https://scoutmasterbucky.com',
-        'https://www.scoutmasterbucky.com',
-        'http://localhost:4321'
+        'https://www.scoutmasterbucky.com'
     ];
     var METHODS = ['GET', 'POST', 'PUT', 'DELETE'];
     var VERSION = 1;
     var TOOL_NAME = 'bucky-tool';
+
+    if (typeof toolUrl === 'string' && toolUrl.indexOf(DEV_ORIGIN + '/') === 0) {
+        ORIGINS.push(DEV_ORIGIN);
+    }
 
     if (w.location.origin !== SCOUTBOOK) {
         w.alert('Open Scoutbook Plus (advancements.scouting.org), sign in, then click this bookmark there.');

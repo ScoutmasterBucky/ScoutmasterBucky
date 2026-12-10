@@ -255,6 +255,47 @@ describe('relay requests', () => {
         expect(tool.messages.at(-1)).toMatchObject({ id: 4, status: 401 });
     });
 
+    test('a production bookmark ignores the local dev server', async () => {
+        const { w } = install();
+        const devTab = fakeTool();
+
+        await send(w, devTab, { type: 'ready' }, 'http://localhost:4321');
+        await send(
+            w,
+            devTab,
+            { type: 'request', id: 6, method: 'GET', path: '/x' },
+            'http://localhost:4321'
+        );
+
+        expect(w.fetches.length).toBe(0);
+        expect(devTab.messages.length).toBe(0);
+    });
+
+    test('a bookmark made on the dev server accepts the dev server', async () => {
+        const w = fakeWindow({ opener: null });
+        const devTab = {
+            closed: false,
+            messages: [],
+            postMessage(message, origin) {
+                if (origin === 'http://localhost:4321') {
+                    devTab.messages.push(structuredClone(message));
+                }
+            },
+        };
+
+        w.open = () => devTab;
+        loadRelay(SOURCE)(w, 'http://localhost:4321/admin/merit-badge-signoff/');
+        await send(
+            w,
+            devTab,
+            { type: 'request', id: 8, method: 'GET', path: '/x' },
+            'http://localhost:4321'
+        );
+
+        expect(devTab.messages[0].type).toBe('hello');
+        expect(w.fetches.length).toBe(1);
+    });
+
     test('a ready message from a new tool tab takes over', async () => {
         const { w } = install();
         const newTab = fakeTool();
