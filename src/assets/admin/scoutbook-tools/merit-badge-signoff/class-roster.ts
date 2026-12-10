@@ -7,7 +7,7 @@ import type { ApiResponse } from '../bridge-client';
 import { readOutcome } from '../write-outcome';
 import type { RequirementNode } from './requirement-tree';
 import { dateOnly, findArray, linkedEntries } from './setup-data';
-import type { PastedScout } from './paste-parser';
+import { MEMBER_ID, type PastedScout } from './paste-parser';
 
 export interface Column {
     /** The API's requirement id. */
@@ -671,6 +671,56 @@ export function scoutOutcome(response: ApiResponse, ids: string[]): ScoutOutcome
  * shaped like the counselor's own "Bulk Actions → Add Youths": one counselor,
  * one badge, any number of Scouts by member ID and last name.
  */
+/** Sections whose Scouts aren't linked yet, so their typed details still matter. */
+export const EDITABLE: ReadonlySet<Section> = new Set(['unlinked', 'notFound', 'assigned']);
+
+export type EditResult =
+    | { roster: PastedScout[]; scout: PastedScout }
+    | { problem: string };
+
+/**
+ * Fixes a typo in one Scout's last name or member ID, keeping their place in
+ * the class. Spaces and dashes in the member ID are dropped, so "123 456-789"
+ * works.
+ */
+export function editScout(
+    roster: PastedScout[],
+    memberId: string,
+    change: { lastName: string; memberId: string }
+): EditResult {
+    const lastName = change.lastName.trim().replace(/\s+/g, ' ');
+    const newId = change.memberId.replace(/[\s-]+/g, '');
+    const index = roster.findIndex(scout => scout.memberId === memberId);
+
+    if (index < 0) {
+        return { problem: "That Scout isn't in the class any more." };
+    }
+
+    if (!lastName) {
+        return { problem: 'Enter their last name.' };
+    }
+
+    if (/\d/.test(lastName)) {
+        return { problem: "A last name can't have digits in it." };
+    }
+
+    if (!MEMBER_ID.test(newId)) {
+        return { problem: 'A member ID is all digits, usually 7 to 10 of them.' };
+    }
+
+    const other = roster.find((scout, i) => i !== index && scout.memberId === newId);
+
+    if (other) {
+        return {
+            problem: `Member ID ${newId} is already in the class, as ${other.lastName}.`,
+        };
+    }
+
+    const scout = { memberId: newId, lastName };
+
+    return { roster: roster.map((item, i) => (i === index ? scout : item)), scout };
+}
+
 export function linkBody(
     counselorMemberId: string,
     badgeId: string,

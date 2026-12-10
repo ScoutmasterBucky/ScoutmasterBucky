@@ -27,7 +27,7 @@ export interface PasteResult {
 }
 
 /** Member IDs are all digits; real ones are 7 to 10 digits long. */
-const MEMBER_ID = /^\d{5,12}$/;
+export const MEMBER_ID = /^\d{5,12}$/;
 
 interface Run {
     id: boolean;

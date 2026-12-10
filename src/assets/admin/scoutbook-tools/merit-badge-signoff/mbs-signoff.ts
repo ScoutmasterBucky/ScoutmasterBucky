@@ -32,6 +32,8 @@ import {
     canTick,
     columnState,
     dropLocked,
+    editScout,
+    EDITABLE,
     gridColumns,
     isFinished,
     isLocked,
@@ -104,6 +106,11 @@ interface SectionScout {
     memberId: string;
     name: string;
     detail: string;
+    /** Not linked yet, so a typo in the last name or member ID can be fixed. */
+    canEdit: boolean;
+    editing: boolean;
+    /** Scoutbook's refusal, shown again while fixing the details. */
+    message: string;
 }
 
 interface SectionView {
@@ -155,10 +162,11 @@ const SECTION_NOTES: Record<Exclude<Section, 'ready'>, string> = {
     version:
         'Scoutbook signs off one requirements version at a time. To sign these Scouts off, choose their version in step 3.',
     unlinked:
-        'Link them to you for this badge first. Scoutbook checks each member ID against the last name.',
-    assigned: 'Scoutbook refused to link them. Its answer is shown for each Scout.',
+        'Link them to you for this badge first. Scoutbook checks each member ID against the last name, so fix any typo with Edit before linking.',
+    assigned:
+        'Scoutbook refused to link them. Its answer is shown for each Scout. If a member ID was mistyped, fix it with Edit and link them again.',
     notFound:
-        'Scoutbook refused to link them, most often because of a mistyped member ID or last name. Remove them, check the details, and add them again.',
+        'Scoutbook refused to link them, most often because of a mistyped member ID or last name. Fix it with Edit, then link them again.',
     finished:
         "Their badge is already counselor approved, leader approved or awarded, so there's nothing left to sign off.",
 };
@@ -374,6 +382,32 @@ component(
                 background: none;
                 color: var(--palette-severe);
                 cursor: pointer;
+            }
+
+            .edit {
+                margin-left: 0.4em;
+                padding: 0 0.5em;
+                font-size: 0.85em;
+            }
+
+            .edit-scout {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.3em 0.8em;
+                margin: 0.3em 0;
+                padding: 0.4em 0.6em;
+                border: 1px solid var(--palette-light);
+                background: white;
+            }
+
+            .edit-scout input {
+                margin-left: 0.3em;
+            }
+
+            .edit-scout .detail,
+            .edit-scout .bad {
+                flex-basis: 100%;
             }
 
             .legend span {
@@ -607,22 +641,69 @@ component(
                         </button>
                     </div>
 
-                    <div class="section" *for="group of sectionViews">
+                    <div class="section" *for="group of sectionViews track group.key">
                         <h4>{{ group.title }} ({{ group.scouts.length }})</h4>
                         <p class="note">{{ group.note }}</p>
                         <ul>
-                            <li *for="scout of group.scouts">
-                                {{ scout.name }}
-                                <span class="detail">{{ scout.detail }}</span>
-                                <button
-                                    type="button"
-                                    class="remove"
-                                    title="Remove from the class"
-                                    .disabled="busy"
-                                    @click="removeScout(scout.memberId)"
+                            <li *for="scout of group.scouts track scout.memberId">
+                                <span *if="!scout.editing">
+                                    {{ scout.name }}
+                                    <span class="detail">{{ scout.detail }}</span>
+                                    <button
+                                        type="button"
+                                        class="edit"
+                                        *if="scout.canEdit"
+                                        title="Fix their last name or member ID"
+                                        .disabled="busy"
+                                        @click="startEdit(scout.memberId)"
+                                    >
+                                        Edit
+                                    </button>
+                                    <button
+                                        type="button"
+                                        class="remove"
+                                        title="Remove from the class"
+                                        .disabled="busy"
+                                        @click="removeScout(scout.memberId)"
+                                    >
+                                        ✕
+                                    </button>
+                                </span>
+                                <form
+                                    class="edit-scout"
+                                    *if="scout.editing"
+                                    #ref="editForm"
+                                    @submit="saveEdit($event)"
+                                    @keydown="editKey($event)"
                                 >
-                                    ✕
-                                </button>
+                                    <label>
+                                        Last name
+                                        <input
+                                            name="lastName"
+                                            autocomplete="off"
+                                            spellcheck="false"
+                                        />
+                                    </label>
+                                    <label>
+                                        Member ID
+                                        <input
+                                            name="memberId"
+                                            inputmode="numeric"
+                                            autocomplete="off"
+                                            size="12"
+                                        />
+                                    </label>
+                                    <button type="submit" class="save">Save</button>
+                                    <button type="button" @click="cancelEdit()">
+                                        Cancel
+                                    </button>
+                                    <span class="detail" *if="scout.message">
+                                        Scoutbook said: {{ scout.message }}
+                                    </span>
+                                    <span class="bad" *if="editProblem">
+                                        {{ editProblem }}
+                                    </span>
+                                </form>
                             </li>
                         </ul>
                         <button
@@ -935,6 +1016,11 @@ component(
         moving = false;
         profileProblem = '';
         sectionViews: SectionView[] = [];
+        // Fixing one Scout's details
+        editForm?: HTMLFormElement;
+        editProblem = '';
+        /** The member ID of the Scout being fixed, or ''. */
+        private editing = '';
         // Paste dialog
         pasteDialog?: HTMLDialogElement;
         pasteAddCount = 0;
@@ -1036,6 +1122,7 @@ component(
             this.moveOutcome = '';
             this.moveConfirm = '';
             this.moveNotes = new Map();
+            this.editing = '';
             this.outcome = '';
             this.log = '';
             this.readLinked();
@@ -1258,12 +1345,105 @@ component(
             this.closeLinked();
         }
 
+        // ----- Fixing a Scout's last name or member ID -----
+
+        startEdit(memberId: string) {
+            const pasted = this.roster.find(scout => scout.memberId === memberId);
+
+            if (this.busy || !pasted) {
+                return;
+            }
+
+            this.editing = memberId;
+            this.editProblem = '';
+            this.render();
+
+            const form = this.editForm;
+            const lastName = form?.elements.namedItem('lastName') as HTMLInputElement | null;
+            const id = form?.elements.namedItem('memberId') as HTMLInputElement | null;
+
+            if (!lastName || !id) {
+                return;
+            }
+
+            lastName.value = pasted.lastName;
+            id.value = pasted.memberId;
+
+            // Start where Scoutbook's answer points, if it does
+            const refusal = this.refusals.get(memberId) || '';
+            const field =
+                /not found|not a registered|member id/i.test(refusal) &&
+                !/last ?name/i.test(refusal)
+                    ? id
+                    : lastName;
+
+            field.focus();
+            field.select();
+        }
+
+        cancelEdit() {
+            this.editing = '';
+            this.editProblem = '';
+            this.render();
+        }
+
+        editKey(event: KeyboardEvent) {
+            if (event.key === 'Escape') {
+                event.preventDefault();
+                this.cancelEdit();
+            }
+        }
+
+        saveEdit(event: SubmitEvent) {
+            event.preventDefault();
+
+            const memberId = this.editing;
+            const form = event.target as HTMLFormElement;
+            const value = (name: string) =>
+                (form.elements.namedItem(name) as HTMLInputElement | null)?.value || '';
+
+            if (!memberId || this.busy) {
+                return;
+            }
+
+            const result = editScout(this.roster, memberId, {
+                lastName: value('lastName'),
+                memberId: value('memberId'),
+            });
+
+            if ('problem' in result) {
+                this.editProblem = result.problem;
+
+                return;
+            }
+
+            // New details: whatever Scoutbook said about the old ones no longer applies
+            if (this.refusals.has(memberId)) {
+                this.linkOutcome = '';
+            }
+
+            this.roster = result.roster;
+            this.refusals.delete(memberId);
+            this.refusals.delete(result.scout.memberId);
+            this.results.delete(memberId);
+            this.moveNotes.delete(memberId);
+            this.editing = '';
+            this.editProblem = '';
+            this.rebuild();
+            this.loadRecords();
+        }
+
         removeScout(memberId: string) {
             if (this.busy) {
                 return;
             }
 
             this.confirming = false;
+
+            if (this.editing === memberId) {
+                this.editing = '';
+            }
+
             this.roster = this.roster.filter(scout => scout.memberId !== memberId);
             this.results.delete(memberId);
             this.refusals.delete(memberId);
@@ -1278,6 +1458,7 @@ component(
             this.roster = [];
             this.results = new Map();
             this.refusals = new Map();
+            this.editing = '';
             this.linkOutcome = '';
             this.outcome = '';
             this.rebuild();
@@ -1291,6 +1472,10 @@ component(
             if (!choice || this.busy || !unlinked.length || !this.linkReady) {
                 return;
             }
+
+            // An unsaved fix would be lost under the old details: close it
+            this.editing = '';
+            this.editProblem = '';
 
             const badgeToken = this.badgeToken;
             const list = unlinked.map(scout => ({
@@ -1934,6 +2119,9 @@ component(
                     memberId: scout.memberId,
                     name: nameOf(scout),
                     detail: this.sectionDetail(scout),
+                    canEdit: EDITABLE.has(scout.section),
+                    editing: scout.memberId === this.editing,
+                    message: scout.message || '',
                 })),
                 versionId: group.versionId,
                 ...this.moveView(group.section, group.versionId, group.version, group.scouts.length),

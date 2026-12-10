@@ -4,6 +4,7 @@ import {
     badgeMarkedComplete,
     columnState,
     dropLocked,
+    editScout,
     gridColumns,
     linkOutcomes,
     linkedYouths,
@@ -420,5 +421,51 @@ describe('changing version', () => {
         expect(badgeMarkedComplete({ markedCompletedDate: '2026-11-05T00:00:00' })).toBe(true);
         expect(badgeMarkedComplete({ dateCompleted: '2026-11-05' })).toBe(true);
         expect(badgeMarkedComplete(null)).toBe(false);
+    });
+});
+
+describe('fixing a typo in a Scout', () => {
+    const roster = [
+        { memberId: '900000001', lastName: 'Example' },
+        { memberId: '900000002', lastName: 'Smaple' },
+        { memberId: '900000003', lastName: 'Testcase' },
+    ];
+
+    test('replaces the Scout in place, tidying spaces and dashes', () => {
+        const result = editScout(roster, '900000002', {
+            lastName: '  Van   Sample ',
+            memberId: '900 000-020',
+        });
+
+        expect(result.roster.map(scout => scout.memberId)).toEqual([
+            '900000001',
+            '900000020',
+            '900000003',
+        ]);
+        expect(result.scout).toEqual({ memberId: '900000020', lastName: 'Van Sample' });
+        expect(roster[1].lastName).toBe('Smaple');
+    });
+
+    test('keeps the same member ID when only the name changes', () => {
+        const result = editScout(roster, '900000002', {
+            lastName: 'Sample',
+            memberId: '900000002',
+        });
+
+        expect(result.scout).toEqual({ memberId: '900000002', lastName: 'Sample' });
+    });
+
+    test('explains what is wrong instead of saving', () => {
+        const problem = change => editScout(roster, '900000002', change).problem;
+
+        expect(problem({ lastName: '', memberId: '900000002' })).toMatch(/last name/);
+        expect(problem({ lastName: 'Sample2', memberId: '900000002' })).toMatch(/digits/);
+        expect(problem({ lastName: 'Sample', memberId: '9000x' })).toMatch(/all digits/);
+        expect(problem({ lastName: 'Sample', memberId: '900000003' })).toBe(
+            'Member ID 900000003 is already in the class, as Testcase.'
+        );
+        expect(editScout(roster, '1', { lastName: 'A', memberId: '900000009' }).problem).toMatch(
+            /isn't in the class/
+        );
     });
 });
