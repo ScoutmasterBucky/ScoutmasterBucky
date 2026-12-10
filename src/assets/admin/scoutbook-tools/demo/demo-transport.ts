@@ -85,6 +85,21 @@ const UNLINKED: [number, string, string][] = [
 ];
 const TAKEN = new Set([900000009]);
 
+/**
+ * Badges on the demo Scouts' own records that aren't linked to you, for
+ * Merit Badges by Scout: [badge ID, name, version, status, counselor's user
+ * ID or null]. Avery has Chess with another counselor, Blake earned Swimming
+ * elsewhere, Devon started Chess with no counselor, and Emery already earned
+ * Animal Science. Finley's record can't be read, to show what happens then.
+ */
+const OTHER_BADGES: Record<number, [number, string, string, string, number | null][]> = {
+    1: [[135, 'Chess', '2013', 'Started', 8000001]],
+    2: [[108, 'Swimming', '2023', 'Awarded', 8000002]],
+    4: [[135, 'Chess', '2013', 'Started', null]],
+    5: [[7, 'Animal Science', '2023', 'Awarded', 8000003]],
+};
+const UNREADABLE = new Set([9000006]);
+
 /** Each demo badge's current version, given to newly linked Scouts. */
 const CURRENT_VERSION: Record<number, [number, string]> = {
     7: [415, '2025'],
@@ -382,7 +397,11 @@ function assignToYouth(body: unknown): ApiResponse {
             return fail('Last name does not match the member ID');
         }
 
-        if (TAKEN.has(memberId)) {
+        const otherCounselor = (OTHER_BADGES[found[0]] || []).some(
+            ([id, , , , counselor]) => id === badgeId && counselor
+        );
+
+        if (TAKEN.has(memberId) || otherCounselor) {
             return fail('This youth already has a counselor assigned for this merit badge');
         }
 
@@ -416,6 +435,40 @@ function assignToYouth(body: unknown): ApiResponse {
     });
 
     return respond(rows.some((row: any) => !row.processed) ? 207 : 200, rows);
+}
+
+/** Every badge on a Scout's own record: yours, plus OTHER_BADGES. */
+function youthBadges(userId: string): ApiResponse {
+    const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
+
+    if (!youth || UNREADABLE.has(youth.userId)) {
+        return respond(403, { errorDesc: 'Access denied' });
+    }
+
+    const mine = youth.meritBadgesCounseling.map(entry => ({
+        id: entry.meritBadgeId,
+        name: entry.meritBadgeName,
+        version: String(entry.version),
+        versionId: String(entry.versionId),
+        status: entry.status,
+        dateStarted: '2026-09-01',
+        assignedCounselorUserId: DEMO_CLAIMS.uid,
+        awardedDate: entry.status === 'Awarded' ? '2026-10-15' : null,
+    }));
+    const others = (OTHER_BADGES[youth.userId - 9000000] || [])
+        .filter(([id]) => !mine.some(entry => entry.id === id))
+        .map(([id, name, version, status, counselor]) => ({
+            id,
+            name,
+            version,
+            versionId: '0',
+            status,
+            dateStarted: '2026-03-01',
+            assignedCounselorUserId: counselor,
+            awardedDate: status === 'Awarded' ? '2026-06-01' : null,
+        }));
+
+    return respond(200, [...mine, ...others]);
 }
 
 /** Moves a Scout's badge to another version, as the version picker does. */
@@ -489,6 +542,10 @@ export class DemoTransport implements Transport {
 
         if (route === 'GET /advancements/v2/meritBadges') {
             return respond(200, fixtures.catalog);
+        }
+
+        if ((match = route.match(/^GET \/advancements\/v2\/youth\/(\d+)\/meritBadges$/))) {
+            return youthBadges(match[1]);
         }
 
         if ((match = route.match(/^GET \/advancements\/v2\/youth\/(\d+)\/meritBadges\/(\d+)\/requirements$/))) {

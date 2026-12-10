@@ -4,8 +4,11 @@
  * wrong called out (most often "Approved" used instead of "Counselor
  * Approved"). Requirements can be marked completed or counselor approved
  * here, then saved one at a time.
+ *
+ * Other tools embed it with `.preset` (a badge and a Scout) to show one
+ * record without the pickers. It emits `saving` (true or false) around saves.
  */
-import { component, css, html } from 'fudgel';
+import { component, css, emit, html } from 'fudgel';
 import type { ApiResponse, Claims } from '../bridge-client';
 import type { BadgeChoice } from '../sbt-badge-picker';
 import { api } from '../scoutbook-api';
@@ -82,6 +85,12 @@ interface LineView {
     change: string;
 }
 
+/** Opens one Scout's record for one badge, with no pickers. */
+export interface ProgressPreset {
+    choice: BadgeChoice;
+    memberId: string;
+}
+
 const MAX_TEXT = 120;
 
 /** A short rest between writes, so a long list doesn't hammer Scoutbook. */
@@ -124,7 +133,7 @@ const versionText = (version: string) => (version ? `${version} requirements` : 
 component(
     'sbt-scout-progress',
     {
-        prop: ['claims'],
+        prop: ['claims', 'preset'],
         style: css`
             .step {
                 margin: 1em 0;
@@ -389,15 +398,15 @@ component(
         `,
         template: html`
             <section>
-                <h2>Single Merit Badge</h2>
-                <div class="{{ lockCls }}">
+                <h2 *if="!preset">Single Merit Badge</h2>
+                <div class="{{ lockCls }}" *if="!preset">
                     <sbt-badge-picker
                         .claims="claims"
                         @badge="setBadge($event.detail)"
                     ></sbt-badge-picker>
                 </div>
 
-                <div class="step" *if="showScouts">
+                <div class="step" *if="showScouts && !preset">
                     <div class="heading">3. Scout</div>
                     <p class="note" *if="scoutNote">{{ scoutNote }}</p>
                     <div *if="choosingScout">
@@ -587,6 +596,7 @@ component(
     },
     class {
         claims: Claims | null = null;
+        preset: ProgressPreset | null = null;
         canRetry = false;
         choosingScout = true;
         chosenScout: ScoutButton | null = null;
@@ -634,6 +644,7 @@ component(
         private memberId = '';
         private token = 0;
         private trees = new Map<string, RequirementNode[]>();
+        private appliedPreset: ProgressPreset | null = null;
 
         private onLeave = (event: BeforeUnloadEvent) => {
             if (this.saving) {
@@ -644,6 +655,42 @@ component(
 
         onInit() {
             window.addEventListener('beforeunload', this.onLeave);
+            this.applyPreset();
+        }
+
+        onChange(propName: string) {
+            if (propName === 'preset') {
+                this.applyPreset();
+            }
+        }
+
+        /** Opens the preset Scout's record, once per preset. */
+        private applyPreset() {
+            const preset = this.preset;
+
+            if (!preset || preset === this.appliedPreset || this.saving) {
+                return;
+            }
+
+            this.appliedPreset = preset;
+            this.setBadge(preset.choice);
+
+            if (!this.linked.size && this.problems.length) {
+                return;
+            }
+
+            if (!this.linked.has(preset.memberId)) {
+                this.scoutNote = '';
+                this.addProblem(
+                    `This Scout isn't linked to you for ${preset.choice.badgeName} any more.`
+                );
+
+                return;
+            }
+
+            if (this.memberId !== preset.memberId) {
+                this.pickScout(preset.memberId);
+            }
         }
 
         onDestroy() {
@@ -791,6 +838,9 @@ component(
         retry() {
             if (this.memberId) {
                 this.pickScout(this.memberId);
+            } else if (this.preset) {
+                this.appliedPreset = null;
+                this.applyPreset();
             } else {
                 this.setBadge(this.choice);
             }
@@ -926,6 +976,7 @@ component(
             let stopReason = '';
 
             this.saving = true;
+            emit(this, 'saving', true);
             this.stopping = false;
             this.lockCls = 'locked';
             this.outcome = '';
@@ -1002,6 +1053,7 @@ component(
 
             // Saved picks drop away once the fresh record shows them recorded
             this.saving = false;
+            emit(this, 'saving', false);
             this.stopping = false;
             this.lockCls = '';
             this.progressText = '';

@@ -125,6 +125,14 @@ export class ScoutbookApi {
      * One Scout's record for one badge: the badge's status and approvals,
      * plus each requirement's completion and approvals.
      */
+    /**
+     * Every merit badge on a Scout's record, with any counselor. Whether a
+     * counselor may read this for a Scout linked to them is not yet known.
+     */
+    youthBadges(userId: number | string): Promise<ApiResponse<any>> {
+        return this.call('GET', '/advancements/v2/youth/{userId}/meritBadges', { userId });
+    }
+
     youthBadgeRequirements(
         userId: number | string,
         badgeId: number | string

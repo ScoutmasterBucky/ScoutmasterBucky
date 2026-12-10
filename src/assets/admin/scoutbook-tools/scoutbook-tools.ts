@@ -33,6 +33,12 @@ const TOOLS: Tool[] = [
         about: "For counselors: see where one Scout stands on a merit badge, who signed off each requirement, and why Scoutbook may not count it as earned.",
         counselor: true,
     },
+    {
+        id: 'scout-badges',
+        name: 'Merit Badges by Scout',
+        about: 'For counselors: every Scout linked to you and their merit badges. Open a badge to see its requirements, or link a Scout to more of the badges you counsel.',
+        counselor: true,
+    },
 ];
 
 component(
@@ -128,6 +134,10 @@ component(
                     *if="toolId === 'scout-progress'"
                     .claims="claims"
                 ></sbt-scout-progress>
+                <sbt-scout-badges
+                    *if="toolId === 'scout-badges'"
+                    .claims="claims"
+                ></sbt-scout-badges>
             </div>
 
             <details class="shapes" *if="debug && shapesText">
