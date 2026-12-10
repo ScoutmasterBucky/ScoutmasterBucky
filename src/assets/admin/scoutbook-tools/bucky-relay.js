@@ -295,7 +295,8 @@ function buckyRelay(w, toolUrl) {
         var button = doc.createElement('button');
 
         button.textContent = 'Disconnect';
-        button.setAttribute('style', 'margin-left:4px;padding:2px 8px;cursor:pointer;');
+        /* Explicit colors, because Scoutbook's own button styles apply too */
+        button.setAttribute('style', 'display:inline-block;margin:8px 0 0;padding:4px 12px;border:1px solid #fff !important;border-radius:4px;background:#fff !important;color:#00205b !important;font:bold 13px/1.4 sans-serif !important;cursor:pointer;');
         button.addEventListener('click', disconnect);
         banner.appendChild(button);
         doc.body.appendChild(banner);
