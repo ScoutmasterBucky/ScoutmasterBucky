@@ -1,27 +1,67 @@
+/**
+ * Merit Badge Class: pick a badge and version, add the Scouts in the class
+ * (pasted member IDs and last names, or Scouts already linked to you), link
+ * any that aren't linked yet, then tick what each Scout finished in a grid
+ * and sign it off, one Scout at a time.
+ */
 import { component, css, html } from 'fudgel';
 import type { ApiResponse, Claims } from '../bridge-client';
+import type { BadgeChoice } from '../sbt-badge-picker';
 import { api } from '../scoutbook-api';
+import { debugMode } from '../debug';
+import { readOutcome } from '../write-outcome';
+import { holdPicker, openPicker } from '../select-picker';
+import { plural, why } from '../text';
 import {
     badgeVersions,
-    counselorBadges,
-    counselorRegistrations,
     defaultVersion,
     linkedSummary,
     today,
     type BadgeVersion,
-    type CounselorBadge,
-    type Registration,
 } from './setup-data';
 import {
     buildRequirementTree,
     flattenRequirements,
     leafRequirements,
 } from './requirement-tree';
-
-interface ColumnGroup {
-    title: string;
-    labels: string[];
-}
+import { parseScouts, type PasteProblem, type PastedScout } from './paste-parser';
+import {
+    applyRecord,
+    badgeMarkedComplete,
+    byName,
+    canTick,
+    columnState,
+    dropLocked,
+    gridColumns,
+    isFinished,
+    isLocked,
+    linkBody,
+    linkedYouths,
+    linkOutcomes,
+    needsCompletionDate,
+    placeScout,
+    recordedRequirements,
+    refusedSection,
+    requirementState,
+    rowState,
+    scoutOutcome,
+    scoutSignOff,
+    sectionGroups,
+    signOffBody,
+    signOffCounts,
+    ticksFor,
+    toggleCell,
+    toggleColumn,
+    toggleRow,
+    versionMove,
+    type ClassScout,
+    type Column,
+    type ColumnState,
+    type HeaderGroup,
+    type LinkedYouth,
+    type RecordState,
+    type Section,
+} from './class-roster';
 
 interface RequirementRow {
     label: string;
@@ -30,19 +70,138 @@ interface RequirementRow {
     cls: string;
 }
 
-/** "status 403", or the bridge's error, for messages. */
-function why(response: ApiResponse | null): string {
-    if (!response) {
-        return 'your sign-in has no person ID';
-    }
-
-    return response.status
-        ? `status ${response.status}`
-        : response.error || 'no answer';
+interface HeaderCell {
+    id: string;
+    /** Under the group heading: "a(1)", or "" when the heading says it all. */
+    label: string;
+    fullLabel: string;
+    title: string;
+    state: ColumnState;
 }
 
-const plural = (count: number, one: string, many = one + 's') =>
-    `${count} ${count === 1 ? one : many}`;
+interface GridCell {
+    id: string;
+    cls: string;
+    mark: string;
+    title: string;
+    tickable: boolean;
+    checked: boolean;
+}
+
+interface GridRow {
+    memberId: string;
+    userId: string;
+    name: string;
+    cls: string;
+    canTick: boolean;
+    state: ColumnState;
+    status: string;
+    canRetry: boolean;
+    cells: GridCell[];
+}
+
+interface SectionScout {
+    memberId: string;
+    name: string;
+    detail: string;
+}
+
+interface SectionView {
+    key: string;
+    title: string;
+    note: string;
+    scouts: SectionScout[];
+    canLink: boolean;
+    versionId: string;
+    /** What a version move would do for this group, in Scoutbook's terms. */
+    moveNote: string;
+    canMove: boolean;
+    moveLabel: string;
+    confirming: boolean;
+    confirmText: string;
+}
+
+interface PastePreview {
+    name: string;
+    detail: string;
+    cls: string;
+}
+
+interface LinkedChoice {
+    memberId: string;
+    name: string;
+    detail: string;
+    cls: string;
+    checked: boolean;
+    disabled: boolean;
+}
+
+type ResultState = 'queued' | 'saving' | 'saved' | 'failed' | 'skipped';
+
+interface Result {
+    state: ResultState;
+    message: string;
+}
+
+const RESULT_TEXT: Record<ResultState, string> = {
+    queued: 'Waiting',
+    saving: 'Saving…',
+    saved: 'Saved',
+    failed: 'Failed',
+    skipped: 'Not sent',
+};
+
+const SECTION_NOTES: Record<Exclude<Section, 'ready'>, string> = {
+    version:
+        'Scoutbook signs off one requirements version at a time. To sign these Scouts off, choose their version in step 3.',
+    unlinked:
+        'Link them to you for this badge first. Scoutbook checks each member ID against the last name.',
+    assigned: 'Scoutbook refused to link them. Its answer is shown for each Scout.',
+    notFound:
+        'Scoutbook refused to link them, most often because of a mistyped member ID or last name. Remove them, check the details, and add them again.',
+    finished:
+        "Their badge is already counselor approved, leader approved or awarded, so there's nothing left to sign off.",
+};
+
+/** A short rest between writes, so a big class doesn't hammer Scoutbook. */
+const PAUSE_MS = 500;
+
+/** Records read at once. */
+const READERS = 3;
+
+const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+
+const MARKS = { none: '', completed: 'C', approved: '✓' };
+
+const STATE_TEXT = {
+    none: 'nothing recorded',
+    completed: 'completed, waiting for approval',
+    approved: 'counselor approved (done)',
+};
+
+/**
+ * Records are kept by Scout and version: requirement IDs belong to one
+ * version, so a record read before a version change must never be used after.
+ */
+function recordKey(scout: { userId: string; versionId: string }): string {
+    return `${scout.userId}-${scout.versionId}`;
+}
+
+/** "Example, Avery", or the pasted last name alone before they're linked. */
+function nameOf(scout: { firstName: string; lastName: string }): string {
+    return scout.firstName ? `${scout.lastName}, ${scout.firstName}` : scout.lastName;
+}
+
+/** "December 10, 2026" for a YYYY-MM-DD date. */
+function longDate(date: string): string {
+    const [year, month, day] = date.split('-').map(Number);
+
+    return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric',
+    });
+}
 
 component(
     'mbs-signoff',
@@ -53,7 +212,9 @@ component(
                 margin: 1em 0;
             }
 
-            .step label {
+            .step > label,
+            .heading {
+                display: block;
                 font-weight: bold;
             }
 
@@ -62,6 +223,10 @@ component(
                 margin-top: 0.3em;
                 max-width: 100%;
                 font-size: 1em;
+            }
+
+            button {
+                font: inherit;
             }
 
             .problem {
@@ -74,18 +239,20 @@ component(
                 font-style: italic;
             }
 
-            .group {
-                display: inline-block;
-                margin: 0 1em 0.5em 0;
+            .locked {
+                pointer-events: none;
+                opacity: 0.6;
             }
 
-            .chip {
-                display: inline-block;
-                margin: 0.1em;
-                padding: 0.05em 0.45em;
-                border: 1px solid var(--tile-border);
-                border-radius: 0.6em;
-                font-size: 0.9em;
+            .actions {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5em;
+                margin: 0.5em 0;
+            }
+
+            .actions button {
+                padding: 0.3em 0.9em;
             }
 
             .req {
@@ -95,72 +262,514 @@ component(
             .req.note {
                 font-style: italic;
             }
+
+            .scroll {
+                overflow: auto;
+                max-height: 75vh;
+                border: 1px solid var(--palette-very-light);
+            }
+
+            table.grid {
+                border-collapse: separate;
+                border-spacing: 0;
+                font-size: 0.9em;
+            }
+
+            .grid th,
+            .grid td {
+                padding: 0.2em 0.35em;
+                border-right: 1px solid var(--palette-very-light);
+                border-bottom: 1px solid var(--palette-very-light);
+                background: var(--palette-white);
+                text-align: center;
+                white-space: nowrap;
+            }
+
+            .grid thead th {
+                position: sticky;
+                z-index: 2;
+            }
+
+            .grid thead tr.groups th {
+                top: 0;
+                height: 1.4em;
+            }
+
+            .grid thead tr.columns th {
+                top: 1.85em;
+            }
+
+            .grid .name {
+                position: sticky;
+                left: 0;
+                z-index: 1;
+                text-align: left;
+                font-weight: normal;
+            }
+
+            .grid thead .name {
+                z-index: 3;
+            }
+
+            .grid .name label {
+                display: inline-flex;
+                align-items: center;
+                gap: 0.3em;
+            }
+
+            .grid .col {
+                min-width: 2.2em;
+                vertical-align: bottom;
+            }
+
+            .grid .col div {
+                font-weight: bold;
+            }
+
+            .grid td.completed {
+                background: #fff3c4;
+            }
+
+            .grid td.approved {
+                background: #e3f5e1;
+                color: green;
+                font-weight: bold;
+            }
+
+            .grid td.unknown {
+                background: #f2f2f2;
+            }
+
+            .grid td.ticked {
+                background: #d6e9ff;
+            }
+
+            .grid td.status {
+                text-align: left;
+                font-size: 0.9em;
+            }
+
+            .grid tr.saving th,
+            .grid tr.saving .status {
+                background: #fff3c4;
+                font-weight: bold;
+            }
+
+            .grid tr.saved .status {
+                background: #e3f5e1;
+            }
+
+            .grid tr.failed .status {
+                background: #ffd6d6;
+            }
+
+            .grid tr.queued .status,
+            .grid tr.skipped .status {
+                color: #555;
+            }
+
+            .remove {
+                padding: 0 0.4em;
+                border: none;
+                background: none;
+                color: var(--palette-severe);
+                cursor: pointer;
+            }
+
+            .legend span {
+                display: inline-block;
+                margin-right: 1em;
+            }
+
+            .legend b {
+                display: inline-block;
+                min-width: 1.4em;
+                margin-right: 0.3em;
+                border: 1px solid var(--palette-very-light);
+                text-align: center;
+            }
+
+            .legend .completed {
+                background: #fff3c4;
+            }
+
+            .legend .approved {
+                background: #e3f5e1;
+                color: green;
+            }
+
+            .legend .ticked {
+                background: #d6e9ff;
+            }
+
+            .section {
+                margin: 1em 0;
+                padding: 0.5em 0.9em;
+                border-left: 4px solid var(--palette-light);
+                background: var(--palette-soft-background);
+            }
+
+            .section h4 {
+                margin: 0.2em 0;
+            }
+
+            .section ul {
+                margin: 0.3em 0;
+                padding-left: 1.2em;
+            }
+
+            .detail {
+                font-size: 0.85em;
+                color: #444;
+            }
+
+            .savebar {
+                position: sticky;
+                bottom: 0;
+                z-index: 4;
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.6em 1.2em;
+                margin-top: 1em;
+                padding: 0.7em 1em;
+                border-top: 3px solid var(--palette-light);
+                background: var(--palette-white);
+                box-shadow: 0 -2px 8px rgba(0, 0, 0, 0.15);
+            }
+
+            .savebar label {
+                display: flex;
+                align-items: center;
+                gap: 0.4em;
+            }
+
+            .savebar input[type='date'] {
+                font: inherit;
+            }
+
+            .savebar .summary-text {
+                flex: 1 1 18em;
+            }
+
+            .savebar button {
+                padding: 0.3em 1em;
+            }
+
+            .savebar .save {
+                font-weight: bold;
+            }
+
+            .confirm,
+            .progress {
+                display: flex;
+                flex: 1 1 100%;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.8em;
+            }
+
+            .confirm span {
+                font-weight: bold;
+            }
+
+            .progress progress {
+                flex: 1 1 auto;
+                height: 1.2em;
+            }
+
+            .outcome {
+                padding: 0.5em 0.8em;
+                border-left: 4px solid green;
+                background: #f0fff0;
+            }
+
+            .outcome.bad {
+                border-left-color: var(--palette-severe);
+                background: #fff0f0;
+            }
+
+            .preview pre {
+                max-height: 20em;
+                overflow: auto;
+                font-size: 0.85em;
+            }
+
+            /* The site's reset (* { margin: 0; position: relative }) undoes
+               the browser's centering of modal dialogs, so put it back */
+            dialog {
+                position: fixed;
+                inset: 0;
+                margin: auto;
+                width: min(40em, 92vw);
+                height: fit-content;
+                max-height: 85vh;
+                overflow: auto;
+                padding: 1em 1.3em;
+                border: 2px solid var(--palette-light);
+                border-radius: 0.6em;
+            }
+
+            dialog::backdrop {
+                background: rgba(0, 0, 0, 0.4);
+            }
+
+            dialog h3 {
+                margin-top: 0;
+            }
+
+            dialog textarea {
+                box-sizing: border-box;
+                width: 100%;
+                min-height: 8em;
+                font: inherit;
+            }
+
+            dialog ul {
+                max-height: 40vh;
+                overflow: auto;
+                padding-left: 1.2em;
+            }
+
+            dialog .choices {
+                padding-left: 0;
+                list-style: none;
+            }
+
+            dialog .choices label {
+                display: flex;
+                gap: 0.5em;
+                align-items: baseline;
+                padding: 0.15em 0;
+            }
+
+            dialog .old {
+                color: #666;
+            }
+
+            dialog .bad {
+                color: var(--palette-severe);
+            }
         `,
         template: html`
             <section>
-                <h2>Merit Badge Sign-Off</h2>
+                <h2>Merit Badge Class</h2>
+                <div class="{{ lockCls }}">
+                    <sbt-badge-picker
+                        .claims="claims"
+                        @badge="setBadge($event.detail)"
+                    ></sbt-badge-picker>
+
+                    <div class="step" *if="versions.length">
+                        <label>3. Requirements version</label>
+                        <select
+                            #ref="versionSelect"
+                            @mousedown="holdPicker($event)"
+                            @click="openPicker($event)"
+                            @change="pickVersion($event.target.value)"
+                        >
+                            <option
+                                *for="version of versions"
+                                value="{{ version.versionId }}"
+                            >
+                                {{ version.label }}
+                            </option>
+                        </select>
+                    </div>
+                </div>
                 <p *if="loadingText">{{ loadingText }}</p>
                 <p class="problem" *for="problem of problems">{{ problem }}</p>
+                <p *if="canRetry">
+                    <button type="button" @click="retry()">Try again</button>
+                </p>
 
-                <div class="step" *if="loaded">
-                    <label>1. Your counselor registration</label>
-                    <select
-                        *if="registrations.length > 1"
-                        #ref="registrationSelect"
-                        @change="pickRegistration($event.target.value)"
-                    >
-                        <option value="">Choose a registration…</option>
-                        <option *for="reg of registrations" value="{{ reg.key }}">
-                            {{ reg.label }}
-                        </option>
-                    </select>
-                    <p *if="registrationText">{{ registrationText }}</p>
-                </div>
-
-                <div class="step" *if="showBadges">
-                    <label>2. Merit badge</label>
-                    <select
-                        *if="badges.length"
-                        #ref="badgeSelect"
-                        @change="pickBadge($event.target.value)"
-                    >
-                        <option value="">Choose a merit badge…</option>
-                        <option *for="badge of badges" value="{{ badge.id }}">
-                            {{ badge.name }}
-                        </option>
-                    </select>
-                    <p class="note" *if="badgeNote">{{ badgeNote }}</p>
-                </div>
-
-                <div class="step" *if="versions.length">
-                    <label>3. Requirements version</label>
-                    <select
-                        #ref="versionSelect"
-                        @change="pickVersion($event.target.value)"
-                    >
-                        <option
-                            *for="version of versions"
-                            value="{{ version.versionId }}"
-                        >
-                            {{ version.label }}
-                        </option>
-                    </select>
-                </div>
-
-                <div class="step" *if="leafCount">
-                    <p>{{ linkedText }}</p>
-                    <p>
-                        <strong>{{ leafCountText }}</strong> will be the columns
-                        of the sign-off grid:
+                <div class="step" *if="columnCount">
+                    <div class="heading">4. Scouts in the class</div>
+                    <p *if="linkedText">{{ linkedText }}</p>
+                    <p class="problem" *if="profileProblem">
+                        {{ profileProblem }}
+                        <button type="button" @click="reloadProfile()">Try again</button>
                     </p>
-                    <div>
-                        <span class="group" *for="group of columnGroups">
-                            <span *if="group.title">{{ group.title }}:</span>
-                            <span class="chip" *for="label of group.labels">{{
-                                label
-                            }}</span>
-                        </span>
+                    <p>{{ classText }}</p>
+                    <div class="actions {{ lockCls }}">
+                        <button type="button" @click="openPaste()">
+                            Add Scouts by member ID…
+                        </button>
+                        <button
+                            type="button"
+                            .disabled="!linkedCount"
+                            @click="openLinked()"
+                        >
+                            Add Scouts linked to you…
+                        </button>
+                        <button type="button" *if="classSize" @click="clearClass()">
+                            Clear the class
+                        </button>
                     </div>
+
+                    <div class="section" *for="group of sectionViews">
+                        <h4>{{ group.title }} ({{ group.scouts.length }})</h4>
+                        <p class="note">{{ group.note }}</p>
+                        <ul>
+                            <li *for="scout of group.scouts">
+                                {{ scout.name }}
+                                <span class="detail">{{ scout.detail }}</span>
+                                <button
+                                    type="button"
+                                    class="remove"
+                                    title="Remove from the class"
+                                    .disabled="busy"
+                                    @click="removeScout(scout.memberId)"
+                                >
+                                    ✕
+                                </button>
+                            </li>
+                        </ul>
+                        <button
+                            type="button"
+                            *if="group.canLink"
+                            .disabled="busy || !linkReady"
+                            @click="linkUnlinked()"
+                        >
+                            {{ linkLabel }}
+                        </button>
+                        <p *if="group.moveNote">{{ group.moveNote }}</p>
+                        <button
+                            type="button"
+                            *if="group.canMove && !group.confirming"
+                            .disabled="busy"
+                            @click="askMove(group.versionId)"
+                        >
+                            {{ group.moveLabel }}
+                        </button>
+                        <div class="confirm" *if="group.confirming">
+                            <span>{{ group.confirmText }}</span>
+                            <button
+                                type="button"
+                                class="save"
+                                @click="moveVersion(group.versionId)"
+                            >
+                                Yes, move them
+                            </button>
+                            <button type="button" @click="cancelMove()">Back</button>
+                        </div>
+                    </div>
+                    <p *if="moveProgress">{{ moveProgress }}</p>
+                    <p class="outcome {{ moveOutcomeCls }}" *if="moveOutcome">
+                        {{ moveOutcome }}
+                    </p>
+                    <p class="outcome {{ linkOutcomeCls }}" *if="linkOutcome">
+                        {{ linkOutcome }}
+                    </p>
+                </div>
+
+                <div class="step" *if="gridRows.length">
+                    <div class="heading">5. Sign off</div>
+                    <p>
+                        Tick what each Scout finished. A column's box ticks it for
+                        everyone, and the box by a name ticks everything for that
+                        Scout. Only requirements without parts are listed; Scoutbook
+                        works out the rest from them. Nothing already recorded is
+                        ever taken away.
+                    </p>
+                    <p class="note" *if="hasOptions">
+                        This badge has options. Ticking a whole row ticks every option,
+                        so untick the ones each Scout didn't do.
+                    </p>
+                    <p class="legend">
+                        <span><b class="approved">✓</b>counselor approved (done)</span>
+                        <span><b class="completed">C</b>completed, still needs approval</span>
+                        <span><b class="ticked">☑</b>ticked to sign off</span>
+                    </p>
+                    <div class="scroll">
+                        <table class="grid">
+                            <thead>
+                                <tr class="groups">
+                                    <th class="name"></th>
+                                    <th
+                                        *for="group of headerGroups"
+                                        colspan="{{ group.span }}"
+                                    >
+                                        {{ group.label }}
+                                    </th>
+                                    <th></th>
+                                </tr>
+                                <tr class="columns">
+                                    <th class="name">Scout</th>
+                                    <th
+                                        *for="head of headerCells"
+                                        class="col"
+                                        title="{{ head.title }}"
+                                    >
+                                        <div>{{ head.label }}</div>
+                                        <input
+                                            type="checkbox"
+                                            title="Tick or clear {{ head.fullLabel }} for everyone"
+                                            .checked="head.state === 'all'"
+                                            .indeterminate="head.state === 'some'"
+                                            .disabled="busy || head.state === 'empty'"
+                                            @change="toggleHeader(head.id)"
+                                        />
+                                    </th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *for="row of gridRows" class="{{ row.cls }}">
+                                    <th class="name">
+                                        <label>
+                                            <input
+                                                type="checkbox"
+                                                *if="row.canTick"
+                                                title="Tick or clear everything for this Scout"
+                                                .checked="row.state === 'all'"
+                                                .indeterminate="row.state === 'some'"
+                                                .disabled="busy || row.state === 'empty'"
+                                                @change="toggleRowClick(row.memberId)"
+                                            />
+                                            {{ row.name }}
+                                        </label>
+                                        <button
+                                            type="button"
+                                            class="remove"
+                                            title="Remove from the class"
+                                            .disabled="busy"
+                                            @click="removeScout(row.memberId)"
+                                        >
+                                            ✕
+                                        </button>
+                                    </th>
+                                    <td
+                                        *for="cell of row.cells"
+                                        class="{{ cell.cls }}"
+                                        title="{{ cell.title }}"
+                                    >
+                                        <input
+                                            type="checkbox"
+                                            *if="cell.tickable"
+                                            .checked="cell.checked"
+                                            .disabled="busy"
+                                            @change="toggleCellClick(row.memberId, cell.id)"
+                                        />
+                                        <span *if="!cell.tickable">{{ cell.mark }}</span>
+                                    </td>
+                                    <td class="status">
+                                        {{ row.status }}
+                                        <button
+                                            type="button"
+                                            *if="row.canRetry"
+                                            @click="retryRecord(row.memberId)"
+                                        >
+                                            Try again
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <p class="outcome {{ outcomeCls }}" *if="outcome">{{ outcome }}</p>
+
                     <details>
                         <summary>Requirement text</summary>
                         <div
@@ -171,75 +780,273 @@ component(
                             <strong>{{ row.label }}</strong> {{ row.text }}
                         </div>
                     </details>
-                    <p class="note">
-                        Coming next: adding Scouts, linking them to you, and
-                        the sign-off grid.
-                    </p>
+
+                    <div class="savebar">
+                        <label
+                            title="Ticked: approve as the counselor, completing anything not yet completed. Unticked: only mark completed, to approve later."
+                        >
+                            <input
+                                type="checkbox"
+                                .checked="approve"
+                                .disabled="busy || confirming"
+                                @change="setApprove($event.target.checked)"
+                            />
+                            Counselor approved
+                        </label>
+                        <label *if="needsDate">
+                            Completion date
+                            <input
+                                type="date"
+                                max="{{ today }}"
+                                .value="completionDate"
+                                .disabled="busy || confirming"
+                                @change="setDate($event.target.value)"
+                            />
+                        </label>
+                        <span class="summary-text">{{ summary }}</span>
+                        <button
+                            type="button"
+                            class="save"
+                            *if="!busy && !confirming"
+                            .disabled="!canProcess"
+                            @click="askProcess()"
+                        >
+                            {{ processLabel }}
+                        </button>
+                        <div class="confirm" *if="confirming">
+                            <span>{{ confirmText }}</span>
+                            <button type="button" class="save" @click="process()">
+                                Yes, sign them off
+                            </button>
+                            <button type="button" @click="cancelProcess()">Back</button>
+                        </div>
+                        <div class="progress" *if="processing">
+                            <progress .max="progressTotal" .value="progressDone"></progress>
+                            <span>{{ progressText }}</span>
+                            <button type="button" .disabled="stopping" @click="stop()">
+                                {{ stopping ? 'Stopping after this one…' : 'Stop after this one' }}
+                            </button>
+                        </div>
+                        <details class="preview" *if="debug && !processing && preview">
+                            <summary>What will be sent</summary>
+                            <pre>{{ preview }}</pre>
+                        </details>
+                        <details class="preview" *if="debug && !processing && log">
+                            <summary>What was sent and what came back</summary>
+                            <pre>{{ log }}</pre>
+                        </details>
+                    </div>
                 </div>
             </section>
+
+            <dialog #ref="pasteDialog">
+                <h3>Add Scouts by member ID</h3>
+                <p>
+                    Paste or type each Scout's last name and member ID, one Scout per
+                    line, in either order. Rows copied from a spreadsheet work, and so
+                    do commas.
+                </p>
+                <textarea
+                    placeholder="Example 123456789"
+                    .value="pasteText"
+                    @input="pasteInput($event.target.value)"
+                ></textarea>
+                <ul *if="pastePreview.length">
+                    <li *for="item of pastePreview" class="{{ item.cls }}">
+                        {{ item.name }} <span class="detail">{{ item.detail }}</span>
+                    </li>
+                </ul>
+                <ul *if="pasteProblems.length">
+                    <li *for="problem of pasteProblems" class="bad">
+                        "{{ problem.text }}": {{ problem.reason }}
+                    </li>
+                </ul>
+                <div class="actions">
+                    <button type="button" .disabled="!pasteAddCount" @click="addPasted()">
+                        {{ pasteAddLabel }}
+                    </button>
+                    <button type="button" @click="closePaste()">Cancel</button>
+                </div>
+            </dialog>
+
+            <dialog #ref="linkedDialog">
+                <h3>Scouts linked to you for {{ badgeName }}</h3>
+                <label *if="linkedChoices.length > 1">
+                    <input
+                        type="checkbox"
+                        .checked="linkedAll === 'all'"
+                        .indeterminate="linkedAll === 'some'"
+                        .disabled="linkedAll === 'empty'"
+                        @change="toggleAllLinked()"
+                    />
+                    Select all
+                </label>
+                <ul class="choices">
+                    <li *for="choice of linkedChoices">
+                        <label class="{{ choice.cls }}">
+                            <input
+                                type="checkbox"
+                                .checked="choice.checked"
+                                .disabled="choice.disabled"
+                                @change="toggleLinked(choice.memberId)"
+                            />
+                            <span>
+                                {{ choice.name }}
+                                <span class="detail">{{ choice.detail }}</span>
+                            </span>
+                        </label>
+                    </li>
+                </ul>
+                <div class="actions">
+                    <button type="button" .disabled="!linkedAddCount" @click="addLinked()">
+                        {{ linkedAddLabel }}
+                    </button>
+                    <button type="button" @click="closeLinked()">Cancel</button>
+                </div>
+            </dialog>
         `,
     },
     class {
         claims: Claims | null = null;
-        badgeNote = '';
-        badges: CounselorBadge[] = [];
-        columnGroups: ColumnGroup[] = [];
-        leafCount = 0;
-        leafCountText = '';
+        canRetry = false;
+        columnCount = 0;
         linkedText = '';
-        loaded = false;
         loadingText = '';
         problems: string[] = [];
-        registrationText = '';
-        registrations: Registration[] = [];
         requirementRows: RequirementRow[] = [];
-        showBadges = false;
         versions: BadgeVersion[] = [];
-        registrationSelect?: HTMLSelectElement;
-        badgeSelect?: HTMLSelectElement;
         versionSelect?: HTMLSelectElement;
-        private badgeId = '';
-        private catalog: Promise<ApiResponse> | null = null;
-        private dashboard: ApiResponse | null = null;
-        private memberId = '';
-        private registrationKey = '';
+        // The class
+        badgeName = '';
+        classSize = 0;
+        classText = '';
+        gridRows: GridRow[] = [];
+        headerCells: HeaderCell[] = [];
+        headerGroups: HeaderGroup[] = [];
+        hasOptions = false;
+        linkedCount = 0;
+        linkLabel = '';
+        linkOutcome = '';
+        linkOutcomeCls = '';
+        linkReady = false;
+        moveOutcome = '';
+        moveOutcomeCls = '';
+        moveProgress = '';
+        moving = false;
+        profileProblem = '';
+        sectionViews: SectionView[] = [];
+        // Paste dialog
+        pasteDialog?: HTMLDialogElement;
+        pasteAddCount = 0;
+        pasteAddLabel = 'Add';
+        pasteProblems: PasteProblem[] = [];
+        pastePreview: PastePreview[] = [];
+        pasteText = '';
+        // Linked dialog
+        linkedDialog?: HTMLDialogElement;
+        linkedAddCount = 0;
+        linkedAddLabel = 'Add';
+        linkedAll: ColumnState = 'empty';
+        linkedChoices: LinkedChoice[] = [];
+        // Sign off
+        approve = true;
+        busy = false;
+        canProcess = false;
+        completionDate = today();
+        confirmText = '';
+        confirming = false;
+        /** Shows the request bodies and answers; see debug.ts. */
+        debug = debugMode();
+        linking = false;
+        lockCls = '';
+        log = '';
+        needsDate = false;
+        outcome = '';
+        outcomeCls = '';
+        preview = '';
+        processLabel = '';
+        processing = false;
+        progressDone = 0;
+        progressText = '';
+        progressTotal = 0;
+        stopping = false;
+        summary = '';
+        today = today();
+        private choice: BadgeChoice | null = null;
+        private columns: Column[] = [];
+        private linked = new Map<string, LinkedYouth>();
+        private linkedPicks = new Set<string>();
+        /** The version group whose move is waiting for a yes. */
+        private moveConfirm = '';
+        /** Why a Scout wasn't moved to another version, by member ID. */
+        private moveNotes = new Map<string, string>();
+        private profile: ApiResponse | null = null;
+        private records = new Map<string, RecordState>();
+        private refusals = new Map<string, string>();
+        private results = new Map<string, Result>();
+        /** The class, in the order Scouts were added. Kept across badges. */
+        private roster: PastedScout[] = [];
+        private scouts: ClassScout[] = [];
+        /** Changes with the badge, so late record reads are dropped. */
+        private badgeToken = 0;
         private token = 0;
         private versionId = '';
 
+        private onLeave = (event: BeforeUnloadEvent) => {
+            if (this.busy) {
+                event.preventDefault();
+                event.returnValue = '';
+            }
+        };
+
         onInit() {
-            this.claimsChanged();
+            window.addEventListener('beforeunload', this.onLeave);
         }
 
-        onChange(propName: string) {
-            if (propName === 'claims') {
-                this.claimsChanged();
+        onDestroy() {
+            window.removeEventListener('beforeunload', this.onLeave);
+        }
+
+        holdPicker(event: MouseEvent) {
+            holdPicker(event);
+        }
+
+        openPicker(event: MouseEvent) {
+            openPicker(event);
+        }
+
+        /** A badge was chosen in the shared steps (or the choice went away). */
+        async setBadge(choice: BadgeChoice | null) {
+            if (this.busy) {
+                return;
             }
-        }
 
-        pickRegistration(key: string) {
-            this.registrationKey = key;
-            this.showBadges = !!key;
-            this.syncSelects();
-
-            if (key && this.badges.length === 1 && !this.badgeId) {
-                this.pickBadge(this.badges[0].id);
-            }
-        }
-
-        async pickBadge(id: string) {
             const token = ++this.token;
 
-            this.badgeId = id;
+            this.badgeToken += 1;
+            this.choice = choice;
+            this.badgeName = choice?.badgeName || '';
+            this.profile = choice?.profile || null;
             this.versions = [];
+            this.versionId = '';
+            this.records = new Map();
+            this.refusals = new Map();
+            this.results = new Map();
+            this.linkOutcome = '';
+            this.moveOutcome = '';
+            this.moveConfirm = '';
+            this.moveNotes = new Map();
+            this.outcome = '';
+            this.log = '';
+            this.readLinked();
             this.clearRequirements();
-            this.syncSelects();
 
-            if (!id) {
+            if (!choice) {
                 return;
             }
 
             this.loadingText = 'Loading the requirement versions…';
-            const catalog = await this.loadCatalog();
+            const catalog = await choice.catalog();
 
             if (token !== this.token) {
                 return;
@@ -249,17 +1056,17 @@ component(
 
             if (!catalog.ok) {
                 this.addProblem(
-                    `Couldn't load the merit badge list (${why(catalog)}). Choose the badge again to retry.`
+                    `Couldn't load the merit badge list (${why(catalog)}).`
                 );
 
                 return;
             }
 
-            this.versions = badgeVersions(catalog.body, id, today());
+            this.versions = badgeVersions(catalog.body, choice.badgeId, today());
 
             if (!this.versions.length) {
                 this.addProblem(
-                    "Scoutbook lists no requirement versions for this badge."
+                    'Scoutbook lists no requirement versions for this badge.'
                 );
 
                 return;
@@ -269,13 +1076,23 @@ component(
         }
 
         async pickVersion(versionId: string) {
+            const choice = this.choice;
+
+            if (!choice || this.busy) {
+                this.syncSelect();
+
+                return;
+            }
+
             const token = ++this.token;
 
             this.versionId = versionId;
+            this.results = new Map();
+            this.outcome = '';
             this.clearRequirements();
-            this.syncSelects();
+            this.syncSelect();
             this.loadingText = 'Loading the requirements…';
-            const response = await api.requirements(this.badgeId, versionId);
+            const response = await api.requirements(choice.badgeId, versionId);
 
             if (token !== this.token) {
                 return;
@@ -286,27 +1103,18 @@ component(
 
             if (!response.ok || !Array.isArray(rows) || !rows.length) {
                 this.addProblem(
-                    `Couldn't load the requirements (${why(response)}). Choose the version again to retry.`
+                    `Couldn't load the requirements (${why(response)}).`
                 );
 
                 return;
             }
 
             const tree = buildRequirementTree(rows);
-            const leaves = leafRequirements(tree);
-            const groups: ColumnGroup[] = [];
+            const { columns, groups } = gridColumns(leafRequirements(tree));
 
-            for (const leaf of leaves) {
-                const last = groups[groups.length - 1];
-
-                if (last && last.title === leaf.group) {
-                    last.labels.push(leaf.label);
-                } else {
-                    groups.push({ title: leaf.group, labels: [leaf.label] });
-                }
-            }
-
-            this.columnGroups = groups;
+            this.columns = columns;
+            this.headerGroups = groups;
+            this.hasOptions = groups.some(group => /Option/i.test(group.label));
             this.requirementRows = flattenRequirements(tree).map(
                 ({ node, depth }) => ({
                     label: node.label,
@@ -316,104 +1124,1081 @@ component(
                 })
             );
             this.linkedText = this.describeLinked();
-            this.leafCountText = plural(leaves.length, 'requirement');
-            this.leafCount = leaves.length;
+            this.columnCount = columns.length;
+            this.rebuild();
+            this.loadRecords();
         }
 
-        private claimsChanged() {
-            const memberId = this.claims?.mid ? String(this.claims.mid) : '';
-
-            if (memberId && memberId !== this.memberId) {
-                this.memberId = memberId;
-                this.load();
+        /** Repeats whichever load failed. */
+        retry() {
+            if (this.versionId) {
+                this.pickVersion(this.versionId);
+            } else {
+                this.setBadge(this.choice);
             }
         }
 
-        private async load() {
-            const token = ++this.token;
-            const personGuid = this.claims?.pgu;
+        /** Reads the counselor profile again, for who's linked to you. */
+        async reloadProfile() {
+            const choice = this.choice;
 
-            this.reset();
-            this.loadingText =
-                'Reading your counselor registrations and badges from Scoutbook…';
-            const [roles, profile, dashboard] = await Promise.all([
-                personGuid ? api.roleTypes(personGuid) : Promise.resolve(null),
-                api.counselorProfile(this.memberId),
-                api.counselorDashboard(this.memberId),
-            ]);
-
-            if (token !== this.token) {
+            if (!choice) {
                 return;
             }
 
-            this.loadingText = '';
-            this.dashboard = dashboard;
-            this.setRegistrations(roles);
-            this.setBadges(profile);
-            this.loaded = true;
-            this.syncSelects();
+            const badgeToken = this.badgeToken;
+            const profile = await api.counselorProfile(choice.memberId);
 
-            if (this.showBadges && this.badges.length === 1) {
-                await this.pickBadge(this.badges[0].id);
-            }
-        }
-
-        private setRegistrations(roles: ApiResponse | null) {
-            if (!roles?.ok) {
-                this.addProblem(
-                    `Couldn't read your registrations (${why(roles)}). You can still choose a badge.`
-                );
-                this.showBadges = true;
-
+            if (badgeToken !== this.badgeToken) {
                 return;
             }
 
-            this.registrations = counselorRegistrations(roles.body, today());
-
-            if (this.registrations.length === 1) {
-                this.registrationKey = this.registrations[0].key;
-                this.registrationText = this.registrations[0].label;
-                this.showBadges = true;
-            } else if (!this.registrations.length) {
-                this.registrationText =
-                    "Scoutbook didn't list a Merit Badge Counselor registration for you, so the badges below come straight from your counselor profile. If that seems wrong, copy the response shapes at the bottom of the page and send them in.";
-                this.showBadges = true;
-            }
+            this.profile = profile;
+            this.readLinked();
+            this.linkedText = this.describeLinked();
+            this.rebuild();
+            this.loadRecords();
         }
 
-        private setBadges(profile: ApiResponse) {
+        // ----- Adding and removing Scouts -----
+
+        openPaste() {
+            this.pasteInput('');
+            this.pasteDialog?.showModal();
+        }
+
+        closePaste() {
+            this.pasteDialog?.close();
+        }
+
+        pasteInput(text: string) {
+            const result = parseScouts(text);
+            const inClass = new Set(this.roster.map(scout => scout.memberId));
+
+            this.pasteText = text;
+            this.pasteProblems = result.problems;
+            this.pastePreview = result.scouts.map(scout => {
+                const youth = this.linked.get(scout.memberId);
+                const already = inClass.has(scout.memberId);
+                const parts = [scout.memberId];
+
+                if (already) {
+                    parts.push('already in the class');
+                } else if (youth) {
+                    parts.push(`linked to you, ${youth.version || 'unknown'} requirements`);
+
+                    if (youth.lastName.toLowerCase() !== scout.lastName.toLowerCase()) {
+                        parts.push(`Scoutbook has the last name ${youth.lastName}`);
+                    }
+                } else {
+                    parts.push('not linked to you for this badge yet');
+                }
+
+                return {
+                    name: youth ? nameOf(youth) : scout.lastName,
+                    detail: parts.join(', '),
+                    cls: already ? 'old' : '',
+                };
+            });
+            this.pasteAddCount = result.scouts.filter(
+                scout => !inClass.has(scout.memberId)
+            ).length;
+            this.pasteAddLabel = this.pasteAddCount
+                ? `Add ${plural(this.pasteAddCount, 'Scout')}`
+                : 'Add';
+        }
+
+        addPasted() {
+            this.addToRoster(parseScouts(this.pasteText).scouts);
+            this.closePaste();
+        }
+
+        openLinked() {
+            this.linkedPicks = new Set();
+            this.renderLinked();
+            this.linkedDialog?.showModal();
+        }
+
+        closeLinked() {
+            this.linkedDialog?.close();
+        }
+
+        toggleLinked(memberId: string) {
+            const picks = new Set(this.linkedPicks);
+
+            if (picks.has(memberId)) {
+                picks.delete(memberId);
+            } else {
+                picks.add(memberId);
+            }
+
+            this.linkedPicks = picks;
+            this.renderLinked();
+        }
+
+        toggleAllLinked() {
+            const open = this.linkedChoices.filter(choice => !choice.disabled);
+
+            this.linkedPicks =
+                this.linkedAll === 'all'
+                    ? new Set()
+                    : new Set(open.map(choice => choice.memberId));
+            this.renderLinked();
+        }
+
+        addLinked() {
+            this.addToRoster(
+                this.linkedChoices
+                    .filter(choice => !choice.disabled && this.linkedPicks.has(choice.memberId))
+                    .map(choice => ({
+                        memberId: choice.memberId,
+                        lastName: this.linked.get(choice.memberId)?.lastName || '',
+                    }))
+            );
+            this.closeLinked();
+        }
+
+        removeScout(memberId: string) {
+            if (this.busy) {
+                return;
+            }
+
+            this.confirming = false;
+            this.roster = this.roster.filter(scout => scout.memberId !== memberId);
+            this.results.delete(memberId);
+            this.refusals.delete(memberId);
+            this.rebuild();
+        }
+
+        clearClass() {
+            if (this.busy) {
+                return;
+            }
+
+            this.roster = [];
+            this.results = new Map();
+            this.refusals = new Map();
+            this.linkOutcome = '';
+            this.outcome = '';
+            this.rebuild();
+        }
+
+        /** Links the class's unlinked Scouts to you for this badge, in one call. */
+        async linkUnlinked() {
+            const choice = this.choice;
+            const unlinked = this.scouts.filter(scout => scout.section === 'unlinked');
+
+            if (!choice || this.busy || !unlinked.length || !this.linkReady) {
+                return;
+            }
+
+            const badgeToken = this.badgeToken;
+            const list = unlinked.map(scout => ({
+                memberId: scout.memberId,
+                lastName: scout.lastName,
+            }));
+
+            this.linking = true;
+            this.linkOutcome = '';
+            this.linkLabel = `Linking ${plural(list.length, 'Scout')}…`;
+            this.render();
+            const body = linkBody(choice.memberId, choice.badgeId, list);
+            const response = await api.assignToYouth(body);
+            const outcomes = linkOutcomes(
+                response.body,
+                list.map(scout => scout.memberId)
+            );
+
+            this.addLog('Link to you', body, response);
+
+            // No answer for each Scout. No answer at all, signed out or a
+            // server error isn't a refusal: they stay "not linked" to try
+            // again. Any other refusal counts for everyone. A plain success
+            // is checked against the profile read next.
+            const unanswered =
+                !outcomes.size &&
+                !response.ok &&
+                (!response.status || response.status === 401 || response.status >= 500);
+
+            if (!outcomes.size && !response.ok && !unanswered) {
+                for (const scout of list) {
+                    outcomes.set(scout.memberId, {
+                        processed: false,
+                        message: `Scoutbook refused (${why(response)})`,
+                    });
+                }
+            }
+
+            const refusals = new Map(this.refusals);
+            let linked = 0;
+            let refused = 0;
+
+            for (const scout of list) {
+                const outcome = outcomes.get(scout.memberId);
+
+                if (unanswered) {
+                    continue;
+                }
+
+                if (outcome && !outcome.processed) {
+                    refused += 1;
+                    refusals.set(
+                        scout.memberId,
+                        outcome.message || 'Refused, with no reason given'
+                    );
+                } else {
+                    refusals.delete(scout.memberId);
+                    linked += 1;
+                }
+            }
+
+            const profile = await api.counselorProfile(choice.memberId);
+
+            this.linking = false;
+
+            if (badgeToken !== this.badgeToken) {
+                return;
+            }
+
+            this.refusals = refusals;
+
+            if (profile.ok) {
+                this.profile = profile;
+            }
+
+            this.readLinked();
+            this.linkedText = this.describeLinked();
+            this.rebuild();
+            const stillUnlinked = this.scouts.filter(
+                scout => scout.section === 'unlinked'
+            ).length;
+            const parts = unanswered
+                ? [
+                      `Scoutbook didn't answer the request to link ${plural(list.length, 'Scout')} (${why(response)}), so it may or may not have linked them.`,
+                  ]
+                : [`Linked ${linked} of ${plural(list.length, 'Scout')}.`];
+
+            if (refused) {
+                parts.push(`Scoutbook refused ${refused}; see why above.`);
+            }
+
             if (!profile.ok) {
-                this.addProblem(
-                    `Couldn't read your counselor profile (${why(profile)}).`
+                parts.push(
+                    `Couldn't read your linked Scouts again (${why(profile)}), so the class may be out of date.`
                 );
+            } else if (stillUnlinked) {
+                parts.push(
+                    `${plural(stillUnlinked, 'Scout')} still ${stillUnlinked === 1 ? "doesn't" : "don't"} show as linked.`
+                );
+            }
 
+            this.linkOutcome = parts.join(' ');
+            this.linkOutcomeCls =
+                unanswered || refused || !profile.ok || stillUnlinked ? 'bad' : '';
+            this.render();
+            this.loadRecords();
+        }
+
+        // ----- Moving Scouts to the chosen version -----
+
+        askMove(fromVersionId: string) {
+            this.moveConfirm = fromVersionId;
+            this.render();
+        }
+
+        cancelMove() {
+            this.moveConfirm = '';
+            this.render();
+        }
+
+        /**
+         * Moves Scouts on the version just before the chosen one up to it,
+         * one at a time, as Scoutbook's version picker would. Scouts whose
+         * badge is marked complete are skipped, since Scoutbook's picker is
+         * disabled for them.
+         */
+        async moveVersion(fromVersionId: string) {
+            const choice = this.choice;
+            const toVersionId = this.versionId;
+            const list = this.scouts
+                .filter(
+                    scout => scout.section === 'version' && scout.versionId === fromVersionId
+                )
+                .sort(byName);
+
+            if (
+                !choice ||
+                this.busy ||
+                !list.length ||
+                versionMove(this.versions, fromVersionId, toVersionId) !== 'next'
+            ) {
                 return;
             }
 
-            const all = counselorBadges(profile.body, today());
-            const hidden = all.length - all.filter(badge => badge.active).length;
+            const toYear = this.yearOf(toVersionId);
+            const notes = new Map(this.moveNotes);
+            let moved = 0;
+            let skipped = 0;
+            let failed = 0;
+            let stopReason = '';
 
-            this.badges = all.filter(badge => badge.active);
+            this.moveConfirm = '';
+            this.moving = true;
+            this.moveOutcome = '';
 
-            if (!this.badges.length) {
-                this.badgeNote = 'Your counselor profile lists no active merit badges.';
+            for (const [index, scout] of list.entries()) {
+                if (stopReason) {
+                    notes.set(scout.memberId, 'not sent');
+                    continue;
+                }
+
+                notes.set(scout.memberId, 'moving…');
+                this.moveNotes = new Map(notes);
+                this.moveProgress = `Moving ${nameOf(scout)} (${index + 1} of ${list.length})…`;
+                this.render();
+                const record = await api.youthBadgeRequirements(scout.userId, choice.badgeId);
+                let outcome = readOutcome(record, '');
+
+                if (outcome.ok && badgeMarkedComplete(record.body)) {
+                    skipped += 1;
+                    notes.set(
+                        scout.memberId,
+                        "not moved: the badge is marked complete, and Scoutbook doesn't change the version then"
+                    );
+                } else {
+                    if (outcome.ok) {
+                        const response = await api.changeBadgeVersion(
+                            scout.userId,
+                            choice.badgeId,
+                            toVersionId
+                        );
+
+                        this.addLog(`Move ${nameOf(scout)}`, { versionId: Number(toVersionId) }, response);
+                        outcome = readOutcome(response, '');
+                    }
+
+                    if (outcome.ok) {
+                        moved += 1;
+                        notes.delete(scout.memberId);
+                    } else {
+                        failed += 1;
+                        notes.set(scout.memberId, `not moved: ${outcome.message}`);
+
+                        if (outcome.stop) {
+                            stopReason = outcome.message;
+                        }
+                    }
+                }
+
+                if (index < list.length - 1 && !stopReason) {
+                    await pause(PAUSE_MS);
+                }
             }
 
-            if (hidden) {
-                this.badgeNote += ` ${plural(hidden, 'expired badge')} not shown.`;
+            this.moveNotes = notes;
+            this.moveProgress = 'Reading your linked Scouts again…';
+            this.render();
+            const profile = await api.counselorProfile(choice.memberId);
+
+            this.moving = false;
+            this.moveProgress = '';
+
+            if (profile.ok) {
+                this.profile = profile;
             }
 
-            this.badgeNote = this.badgeNote.trim();
+            const parts = [
+                `Moved ${moved} of ${plural(list.length, 'Scout')} to the ${toYear} requirements.`,
+            ];
+
+            if (skipped) {
+                parts.push(`${skipped} skipped because the badge is marked complete.`);
+            }
+
+            if (failed) {
+                parts.push(`${failed} failed; the reasons are by each name.`);
+            }
+
+            if (stopReason) {
+                parts.push('Stopped early, because the rest would likely fail the same way.');
+            }
+
+            if (!profile.ok) {
+                parts.push(
+                    `Couldn't read your linked Scouts again (${why(profile)}), so the class may be out of date.`
+                );
+            }
+
+            this.moveOutcome = parts.join(' ');
+            this.moveOutcomeCls = skipped || failed || !profile.ok ? 'bad' : '';
+            this.readLinked();
+            this.linkedText = this.describeLinked();
+            this.rebuild();
+            this.loadRecords();
+        }
+
+        // ----- Ticking -----
+
+        toggleHeader(columnId: string) {
+            this.confirming = false;
+            this.scouts = toggleColumn(this.scouts, columnId, this.approve);
+            this.render();
+        }
+
+        toggleCellClick(memberId: string, columnId: string) {
+            this.confirming = false;
+            this.scouts = toggleCell(this.scouts, memberId, columnId, this.approve);
+            this.render();
+        }
+
+        toggleRowClick(memberId: string) {
+            this.confirming = false;
+            this.scouts = toggleRow(
+                this.scouts,
+                memberId,
+                this.columns.map(column => column.id),
+                this.approve
+            );
+            this.render();
+        }
+
+        setApprove(approve: boolean) {
+            this.approve = approve;
+            this.scouts = dropLocked(this.scouts, approve);
+            this.render();
+        }
+
+        setDate(value: string) {
+            this.completionDate = value;
+            this.render();
+        }
+
+        retryRecord(memberId: string) {
+            const scout = this.scouts.find(item => item.memberId === memberId);
+
+            if (scout) {
+                this.records.delete(recordKey(scout));
+            }
+
+            this.rebuild();
+            this.loadRecords();
+        }
+
+        // ----- Process -----
+
+        askProcess() {
+            if (!this.canProcess) {
+                return;
+            }
+
+            const counts = signOffCounts(this.scouts, this.approve);
+            const what = `${plural(counts.requirements, 'requirement')} for ${plural(counts.scouts, 'Scout')}`;
+            const date = this.needsDate
+                ? `, with ${longDate(this.completionDate)} as the completion date for any not yet completed`
+                : '';
+
+            this.confirmText = this.approve
+                ? `Counselor approve ${what}${date}?`
+                : `Mark ${what} completed on ${longDate(this.completionDate)}, to approve later?`;
+            this.confirming = true;
+            this.render();
+        }
+
+        cancelProcess() {
+            this.confirming = false;
+            this.render();
+        }
+
+        stop() {
+            this.stopping = true;
+            this.render();
+        }
+
+        /** Sends each Scout's sign-off on its own, in grid order. */
+        async process() {
+            const choice = this.choice;
+
+            if (!choice || this.busy || !this.canProcess) {
+                return;
+            }
+
+            const settings = {
+                approve: this.approve,
+                completionDate: this.completionDate,
+                today: today(),
+            };
+            const targets = this.gridScouts().filter(
+                scout => ticksFor(scout, settings.approve).length
+            );
+            const total = targets.reduce(
+                (sum, scout) => sum + ticksFor(scout, settings.approve).length,
+                0
+            );
+            const labels = new Map(this.columns.map(column => [column.id, column.label]));
+            let saved = 0;
+            let failed = 0;
+            let stopReason = '';
+
+            this.confirming = false;
+            this.processing = true;
+            this.stopping = false;
+            this.outcome = '';
+            this.log = '';
+            this.progressTotal = targets.length;
+            this.progressDone = 0;
+            this.results = new Map(
+                targets.map(scout => [scout.memberId, { state: 'queued', message: '' }])
+            );
+            this.render();
+
+            for (const [index, scout] of targets.entries()) {
+                if (this.stopping || stopReason) {
+                    break;
+                }
+
+                const element = scoutSignOff(scout, settings);
+
+                if (!element) {
+                    this.results.set(scout.memberId, { state: 'skipped', message: '' });
+                    continue;
+                }
+
+                const ids = element.requirements.map(item => String(item.id));
+
+                this.results.set(scout.memberId, { state: 'saving', message: '' });
+                this.progressText = `Saving ${nameOf(scout)} (${index + 1} of ${targets.length})…`;
+                this.render();
+                const response = await api.saveBadgeRequirements(choice.badgeId, [element]);
+                const outcome = scoutOutcome(response, ids);
+
+                this.addLog(nameOf(scout), [element], response);
+                saved += outcome.saved.length;
+                failed += outcome.failed.length;
+
+                if (outcome.failed.length) {
+                    const messages = [...new Set(outcome.failed.map(item => item.message))];
+                    const which = outcome.failed.map(item => labels.get(item.id) || item.id);
+                    const partly = outcome.saved.length
+                        ? `${outcome.saved.length} saved; `
+                        : '';
+
+                    this.results.set(scout.memberId, {
+                        state: 'failed',
+                        message: `${partly}${which.join(', ')} failed: ${messages.join('; ')}`,
+                    });
+                } else {
+                    this.results.set(scout.memberId, {
+                        state: 'saved',
+                        message: plural(outcome.saved.length, 'requirement'),
+                    });
+                }
+
+                // Saved ticks are done with; failed ones stay ticked
+                const done = new Set(outcome.saved);
+
+                this.scouts = this.scouts.map(item =>
+                    item.memberId === scout.memberId
+                        ? {
+                              ...item,
+                              checked: new Set(
+                                  [...item.checked].filter(id => !done.has(id))
+                              ),
+                          }
+                        : item
+                );
+
+                if (outcome.stop) {
+                    stopReason = outcome.failed[0]?.message || 'Scoutbook stopped answering';
+                }
+
+                this.progressDone = index + 1;
+                this.render();
+
+                if (index < targets.length - 1 && !this.stopping && !stopReason) {
+                    await pause(PAUSE_MS);
+                }
+            }
+
+            const skipped = targets.filter(
+                scout => this.results.get(scout.memberId)?.state === 'queued'
+            );
+
+            for (const scout of skipped) {
+                this.results.set(scout.memberId, { state: 'skipped', message: '' });
+            }
+
+            const parts = [
+                `Saved ${saved} of ${plural(total, 'requirement')} for ${plural(targets.length, 'Scout')}.`,
+            ];
+
+            if (failed) {
+                parts.push(`${failed} failed; the reasons are by each Scout's name.`);
+            }
+
+            if (stopReason) {
+                parts.push(
+                    `Stopped early (${stopReason}), because the rest would likely fail the same way.`
+                );
+            } else if (skipped.length) {
+                parts.push(`Stopped as asked; ${plural(skipped.length, 'Scout')} not sent.`);
+            }
+
+            if (failed || skipped.length) {
+                parts.push(
+                    "What wasn't saved is still ticked, so you can check and sign off again."
+                );
+            }
+
+            this.outcome = parts.join(' ');
+            this.outcomeCls = failed || stopReason ? 'bad' : '';
+            this.processing = false;
+            this.stopping = false;
+            this.progressText = '';
+
+            // Read the records again, so the grid shows what Scoutbook has now
+            for (const scout of targets) {
+                if (this.results.get(scout.memberId)?.state !== 'skipped') {
+                    this.records.delete(recordKey(scout));
+                }
+            }
+
+            this.rebuild();
+            await this.loadRecords();
+        }
+
+        // ----- Building the view -----
+
+        private addToRoster(scouts: PastedScout[]) {
+            const known = new Set(this.roster.map(scout => scout.memberId));
+            const added = scouts.filter(scout => !known.has(scout.memberId));
+
+            if (!added.length) {
+                return;
+            }
+
+            this.roster = [...this.roster, ...added];
+
+            // Added again, perhaps with a corrected last name: may be linked again
+            for (const scout of added) {
+                this.refusals.delete(scout.memberId);
+            }
+
+            this.rebuild();
+            this.loadRecords();
+        }
+
+        private readLinked() {
+            const profile = this.profile;
+            const badgeId = this.choice?.badgeId || '';
+
+            this.linked =
+                profile?.ok && badgeId ? linkedYouths(profile.body, badgeId) : new Map();
+            this.linkReady = !!profile?.ok;
+            this.profileProblem =
+                this.choice && !profile?.ok
+                    ? `Couldn't read the Scouts linked to you (${why(profile)}), so every Scout shows as not linked, and linking is off until it loads.`
+                    : '';
+        }
+
+        /** Places every Scout in the class again, keeping ticks where they still fit. */
+        private rebuild() {
+            const before = new Map(this.scouts.map(scout => [scout.memberId, scout]));
+
+            this.scouts = this.roster.map(pasted => {
+                let scout = placeScout(pasted, this.linked, this.versionId);
+                const refusal = this.refusals.get(pasted.memberId);
+
+                if (scout.section === 'unlinked' && refusal) {
+                    scout = { ...scout, section: refusedSection(refusal), message: refusal };
+                }
+
+                const record = scout.userId ? this.records.get(recordKey(scout)) : undefined;
+
+                if (record && scout.section === 'ready') {
+                    scout = applyRecord(scout, record);
+                }
+
+                const old = before.get(pasted.memberId);
+
+                if (
+                    old &&
+                    old.section === 'ready' &&
+                    scout.section === 'ready' &&
+                    old.versionId === scout.versionId
+                ) {
+                    scout.checked = old.checked;
+                }
+
+                return scout;
+            });
+            this.render();
+        }
+
+        /** Reads the record of every Scout in the grid that hasn't been read. */
+        private async loadRecords() {
+            const choice = this.choice;
+            const badgeToken = this.badgeToken;
+            const queue = this.scouts
+                .filter(
+                    scout =>
+                        scout.section === 'ready' &&
+                        scout.userId &&
+                        !this.records.has(recordKey(scout))
+                )
+                .map(scout => ({ userId: scout.userId, versionId: scout.versionId }));
+
+            if (!choice || !queue.length) {
+                return;
+            }
+
+            for (const item of queue) {
+                this.records.set(recordKey(item), { progress: 'loading' });
+            }
+
+            this.rebuild();
+
+            const reader = async () => {
+                while (queue.length) {
+                    const item = queue.shift()!;
+                    const response = await api.youthBadgeRequirements(
+                        item.userId,
+                        choice.badgeId
+                    );
+
+                    if (badgeToken !== this.badgeToken) {
+                        return;
+                    }
+
+                    // The record names the version it's on; ticks are only
+                    // safe when that's the version the grid shows
+                    const onVersion = String(response.body?.versionId ?? '');
+                    let record: RecordState;
+
+                    if (!response.ok) {
+                        record = {
+                            progress: 'failed',
+                            message: `Couldn't read their record (${why(response)}).`,
+                        };
+                    } else if (onVersion && onVersion !== item.versionId) {
+                        record = {
+                            progress: 'failed',
+                            message:
+                                'Their record is on another requirements version than your linked Scouts list says. Reload this page to read both again.',
+                        };
+                    } else {
+                        record = {
+                            progress: 'loaded',
+                            recorded: recordedRequirements(response.body),
+                        };
+                    }
+
+                    this.records.set(recordKey(item), record);
+                    this.rebuild();
+                }
+            };
+
+            await Promise.all(Array.from({ length: READERS }, reader));
+        }
+
+        private gridScouts(): ClassScout[] {
+            return this.scouts.filter(scout => scout.section === 'ready').sort(byName);
+        }
+
+        /** Rebuilds everything shown from the class, ticks and results. */
+        private render() {
+            const approve = this.approve;
+            const columnIds = this.columns.map(column => column.id);
+            const grid = this.gridScouts();
+
+            this.busy = this.processing || this.linking || this.moving;
+            this.lockCls = this.busy ? 'locked' : '';
+            this.classSize = this.roster.length;
+            this.linkedCount = this.linked.size;
+            this.classText = this.describeClass();
+            this.headerCells = this.columns.map(column => ({
+                id: column.id,
+                label: column.sub,
+                fullLabel: column.label,
+                title: `${column.label}: ${column.text}`.slice(0, 300),
+                state: columnState(this.scouts, column.id, approve),
+            }));
+            this.gridRows = this.columns.length
+                ? grid.map(scout => this.gridRow(scout, columnIds))
+                : [];
+            this.sectionViews = sectionGroups(this.scouts).map(group => ({
+                key: group.key,
+                title: group.title,
+                note: SECTION_NOTES[group.section as Exclude<Section, 'ready'>],
+                canLink: group.section === 'unlinked',
+                scouts: group.scouts.map(scout => ({
+                    memberId: scout.memberId,
+                    name: nameOf(scout),
+                    detail: this.sectionDetail(scout),
+                })),
+                versionId: group.versionId,
+                ...this.moveView(group.section, group.versionId, group.version, group.scouts.length),
+            }));
+
+            if (!this.linking) {
+                const unlinked = this.scouts.filter(
+                    scout => scout.section === 'unlinked'
+                ).length;
+
+                this.linkLabel = `Link ${unlinked === 1 ? 'this Scout' : `these ${unlinked} Scouts`} to you for ${this.badgeName}`;
+            }
+
+            // Footer
+            const counts = signOffCounts(this.scouts, approve);
+            const dateNeeded = needsCompletionDate(this.scouts, approve);
+            const badDate =
+                dateNeeded && (!this.completionDate || this.completionDate > today());
+
+            this.needsDate = dateNeeded;
+            this.canProcess = counts.requirements > 0 && !badDate && !this.busy;
+            this.summary = counts.requirements
+                ? `${plural(counts.requirements, 'requirement')} ticked for ${plural(counts.scouts, 'Scout')}.${badDate ? ' Choose a completion date that isn’t in the future.' : ''}`
+                : 'Nothing ticked yet.';
+            this.processLabel = approve ? 'Counselor approve…' : 'Mark completed…';
+
+            if (!counts.requirements) {
+                this.confirming = false;
+            }
+
+            this.preview =
+                this.debug && counts.requirements
+                    ? JSON.stringify(
+                          signOffBody(grid, {
+                              approve,
+                              completionDate: this.completionDate,
+                              today: today(),
+                          }),
+                          null,
+                          2
+                      )
+                    : '';
+        }
+
+        private gridRow(scout: ClassScout, columnIds: string[]): GridRow {
+            const approve = this.approve;
+            const result = this.results.get(scout.memberId);
+            const loaded = scout.progress === 'loaded';
+            let status = '';
+
+            if (result) {
+                status = [RESULT_TEXT[result.state], result.message]
+                    .filter(Boolean)
+                    .join(': ');
+            } else if (scout.progress === 'failed') {
+                status = scout.message;
+            } else if (!loaded) {
+                status = 'Reading their record…';
+            } else {
+                const ticks = ticksFor(scout, approve).length;
+
+                status = ticks ? `${plural(ticks, 'requirement')} to sign off` : '';
+            }
+
+            return {
+                memberId: scout.memberId,
+                userId: scout.userId,
+                name: nameOf(scout),
+                cls: result?.state || '',
+                canTick: canTick(scout),
+                state: rowState(scout, columnIds, approve),
+                status,
+                canRetry: scout.progress === 'failed' && !this.busy,
+                cells: this.columns.map(column => {
+                    if (!loaded) {
+                        return {
+                            id: column.id,
+                            cls: 'unknown',
+                            mark: '',
+                            title: `${column.label}: not read yet`,
+                            tickable: false,
+                            checked: false,
+                        };
+                    }
+
+                    const state = requirementState(scout, column.id);
+                    const tickable = !isLocked(scout, column.id, approve);
+                    const checked = tickable && scout.checked.has(column.id);
+
+                    return {
+                        id: column.id,
+                        cls: `${state}${checked ? ' ticked' : ''}`,
+                        mark: MARKS[state],
+                        title: `${nameOf(scout)}, ${column.label}: ${STATE_TEXT[state]}`,
+                        tickable,
+                        checked,
+                    };
+                }),
+            };
+        }
+
+        private sectionDetail(scout: ClassScout): string {
+            const parts = [`member ID ${scout.memberId}`];
+
+            if (scout.section === 'finished' && scout.status) {
+                parts.push(scout.status);
+            }
+
+            if (scout.message) {
+                parts.push(`Scoutbook said: ${scout.message}`);
+            }
+
+            const moveNote = scout.section === 'version' && this.moveNotes.get(scout.memberId);
+
+            if (moveNote) {
+                parts.push(moveNote);
+            }
+
+            return parts.join(', ');
+        }
+
+        private yearOf(versionId: string): string {
+            return this.versions.find(version => version.versionId === versionId)?.year || 'chosen';
+        }
+
+        /** The version group's move button and notes, by Scoutbook's rule. */
+        private moveView(
+            section: Section,
+            fromVersionId: string,
+            fromYear: string,
+            count: number
+        ): Pick<SectionView, 'moveNote' | 'canMove' | 'moveLabel' | 'confirming' | 'confirmText'> {
+            const none = {
+                moveNote: '',
+                canMove: false,
+                moveLabel: '',
+                confirming: false,
+                confirmText: '',
+            };
+
+            if (section !== 'version') {
+                return none;
+            }
+
+            const toYear = this.yearOf(this.versionId);
+            const from = fromYear || 'their';
+            const move = versionMove(this.versions, fromVersionId, this.versionId);
+            const these = count === 1 ? 'this Scout' : `these ${count} Scouts`;
+
+            if (move === 'skip') {
+                return {
+                    ...none,
+                    moveNote: `Moving ${these} to the ${toYear} requirements would skip a version, and Scoutbook warns that loses progress. Move them one version at a time in Scoutbook, or choose the ${from} requirements in step 3.`,
+                };
+            }
+
+            if (move === 'back') {
+                return {
+                    ...none,
+                    moveNote: `Scoutbook warns that moving to an earlier version loses progress, so this page won't. Choose the ${from} requirements in step 3 to sign them off.`,
+                };
+            }
+
+            if (move !== 'next') {
+                return none;
+            }
+
+            return {
+                moveNote: `Or move ${these} up to the ${toYear} requirements. Scoutbook says moving ahead one version carries over applicable progress. A Scout whose badge is marked complete is skipped, as Scoutbook does.`,
+                canMove: true,
+                moveLabel: `Move ${these} to the ${toYear} requirements…`,
+                confirming: this.moveConfirm === fromVersionId,
+                confirmText: `Move ${plural(count, 'Scout')} from the ${from} to the ${toYear} requirements in Scoutbook?`,
+            };
+        }
+
+        private describeClass(): string {
+            const total = this.roster.length;
+
+            if (!total) {
+                return 'Add the Scouts in your class: paste their member IDs and last names, or pick from the Scouts already linked to you.';
+            }
+
+            const count = (section: Section) =>
+                this.scouts.filter(scout => scout.section === section).length;
+            const refused = count('assigned') + count('notFound');
+            const parts = [
+                `${count('ready')} ready to sign off`,
+                count('version') ? `${count('version')} on another version` : '',
+                count('unlinked') ? `${count('unlinked')} not linked yet` : '',
+                refused ? `${refused} refused` : '',
+                count('finished') ? `${count('finished')} already finished` : '',
+            ].filter(Boolean);
+
+            return `${plural(total, 'Scout')} in the class: ${parts.join(', ')}.`;
+        }
+
+        private renderLinked() {
+            const inClass = new Set(this.roster.map(scout => scout.memberId));
+            const youths = [...this.linked.values()].sort(
+                (a, b) =>
+                    a.lastName.localeCompare(b.lastName) ||
+                    a.firstName.localeCompare(b.firstName)
+            );
+
+            this.linkedChoices = youths.map(youth => {
+                const already = inClass.has(youth.memberId);
+                const finished = isFinished(youth.status);
+                const version =
+                    youth.versionId === this.versionId
+                        ? 'this version'
+                        : `${youth.version || 'unknown'} requirements`;
+
+                return {
+                    memberId: youth.memberId,
+                    name: nameOf(youth),
+                    detail: [
+                        youth.status || 'no status',
+                        version,
+                        already ? 'already in the class' : '',
+                        finished && !already ? 'nothing left to sign off' : '',
+                    ]
+                        .filter(Boolean)
+                        .join(', '),
+                    cls: already || finished ? 'old' : '',
+                    checked: already || this.linkedPicks.has(youth.memberId),
+                    disabled: already || finished,
+                };
+            });
+            const open = this.linkedChoices.filter(choice => !choice.disabled);
+            const picked = open.filter(choice => choice.checked).length;
+
+            this.linkedAll = !open.length
+                ? 'empty'
+                : picked === open.length
+                  ? 'all'
+                  : picked
+                    ? 'some'
+                    : 'none';
+            this.linkedAddCount = picked;
+            this.linkedAddLabel = picked ? `Add ${plural(picked, 'Scout')}` : 'Add';
+        }
+
+        private addLog(what: string, body: unknown, response: ApiResponse) {
+            if (!this.debug) {
+                return;
+            }
+
+            const entry = JSON.stringify(
+                { what, sent: body, status: response.status, answer: response.body },
+                null,
+                2
+            );
+
+            this.log = this.log ? `${this.log}\n${entry}` : entry;
         }
 
         private describeLinked(): string {
-            const dashboard = this.dashboard;
+            const profile = this.profile;
 
-            if (!dashboard?.ok) {
-                return `Couldn't read the Scouts already linked to you (${why(dashboard)}).`;
+            if (!profile?.ok || !this.choice) {
+                return '';
             }
 
-            const summary = linkedSummary(dashboard.body, this.badgeId);
+            const summary = linkedSummary(profile.body, this.choice.badgeId);
 
             if (!summary.total) {
                 return 'No Scouts are linked to you for this badge yet.';
@@ -431,62 +2216,31 @@ component(
                 return `${group.count} on ${name}`;
             });
 
-            return `${plural(summary.total, 'Scout is', 'Scouts are')} already linked to you for this badge: ${parts.join(', ')}.`;
-        }
-
-        private loadCatalog(): Promise<ApiResponse> {
-            if (!this.catalog) {
-                this.catalog = api.meritBadgeCatalog().then(response => {
-                    if (!response.ok) {
-                        this.catalog = null;
-                    }
-
-                    return response;
-                });
-            }
-
-            return this.catalog;
+            return `${plural(summary.total, 'Scout is', 'Scouts are')} linked to you for this badge: ${parts.join(', ')}.`;
         }
 
         private addProblem(problem: string) {
             this.problems = [...this.problems, problem];
+            this.canRetry = true;
         }
 
         private clearRequirements() {
-            this.leafCount = 0;
-            this.columnGroups = [];
+            this.canRetry = false;
+            this.columnCount = 0;
+            this.columns = [];
+            this.headerGroups = [];
             this.requirementRows = [];
             this.linkedText = '';
             this.problems = [];
+            this.loadingText = '';
+            this.confirming = false;
+            this.rebuild();
         }
 
-        private reset() {
-            this.badgeId = '';
-            this.badgeNote = '';
-            this.badges = [];
-            this.dashboard = null;
-            this.loaded = false;
-            this.registrationKey = '';
-            this.registrationText = '';
-            this.registrations = [];
-            this.showBadges = false;
-            this.versionId = '';
-            this.versions = [];
-            this.clearRequirements();
-        }
-
-        /** Options re-render, so set each drop-down's value after a change. */
-        private syncSelects() {
-            const pairs: [HTMLSelectElement | undefined, string][] = [
-                [this.registrationSelect, this.registrationKey],
-                [this.badgeSelect, this.badgeId],
-                [this.versionSelect, this.versionId],
-            ];
-
-            for (const [select, value] of pairs) {
-                if (select) {
-                    select.value = value;
-                }
+        /** Options re-render, so set the drop-down's value after a change. */
+        private syncSelect() {
+            if (this.versionSelect) {
+                this.versionSelect.value = this.versionId;
             }
         }
     }

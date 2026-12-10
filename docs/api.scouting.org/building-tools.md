@@ -28,7 +28,7 @@ Proven end to end on 2026-12-10 in Chrome, signed in to a real account. The code
 
 What makes it work, checked on 2026-12-08 and 2026-12-10:
 
-- advancements.scouting.org's Content-Security-Policy allows inline script (`'unsafe-inline'`), so a bookmarklet's own code runs there. It blocks loading scripts from or fetching to other sites (`script-src`, `connect-src`), so the bookmarklet must carry all its code (about 5.7 KB).
+- advancements.scouting.org's Content-Security-Policy allows inline script (`'unsafe-inline'`), so a bookmarklet's own code runs there. It blocks loading scripts from or fetching to other sites (`script-src`, `connect-src`), so the bookmarklet must carry all its code (about 6.5 KB).
 - Neither site sends `Cross-Origin-Opener-Policy`, so a tab opened by the other keeps its `window.opener` link and the two can `postMessage` each other. advancements.scouting.org sends `X-Frame-Options: DENY`, so an iframe is not an option.
 
 How it is kept safe:
@@ -36,9 +36,18 @@ How it is kept safe:
 - The relay answers only messages whose origin is scoutmasterbucky.com (a bookmark made on the dev server also accepts `http://localhost:4321`) and only from the window it is connected to.
 - It only calls paths on `https://api.scouting.org` with GET, POST, PUT or DELETE.
 - It reads the token from `localStorage.LOGIN_DATA` for each request and never sends it to the page; the page gets the JWT's `uid`, `mid`, `pgu` and `exp` claims only.
-- The page sends a ping every 5 s and treats 15 s of silence as a closed or reloaded Scoutbook tab.
+- **Heartbeat:** the page sends a ping every 5 s and treats a ping unanswered for 15 s as a lost connection.
+  - Time it from when the ping went out, not from the last answer. Chrome slows the timers of a tab hidden for five minutes to once a minute, so answers can arrive a minute apart while the relay is fine. Timing from the last answer dropped the connection every time the tool tab sat in the background.
+  - After a drop, the page keeps sending `ready` to the same Scoutbook tab while it's open. A relay still running there (the tab was only slow or frozen) answers with `hello` and the connection comes back on its own. After a reload of that tab there is no relay, and the bookmark has to be clicked again.
+  - `bye` (the Disconnect button) is final: the page stops knocking.
 
-Seen through the bridge: `GET /advancements/v2/meritBadges/counselors/{memberId}/profile` starts with top-level `memberId`, `personGuid`, `userId`, `firstName`, `middleName` and `lastName`, and `GET /persons/v2/{userId}/personprofile` has `profile`, `currentProgramsAndRanks`, `currentCouncils`, `parentsGuardiansInfo`, `advancementInfo` and `extendedProfile`.
+Staying signed in:
+
+- Scoutbook's web app signs a person out after an hour with no `mousemove`, `click` or `keydown` in its own tab, with a warning dialog at 45 minutes. Work done in the tool page doesn't count, because it happens in another tab.
+- So while it is connected, the relay dispatches a bare `mousemove` on the Scoutbook tab once a minute, which resets that idle count. It stops on Disconnect.
+- The sign-in token still expires on its own (about 8 hours; see `exp`), and then the person has to sign in again.
+
+Seen through the bridge: `GET /advancements/v2/meritBadges/counselors/{memberId}/profile` starts with top-level `memberId`, `personGuid`, `userId`, `firstName`, `middleName` and `lastName`, and `GET /persons/v2/{userId}/personprofile` has `profile`, `currentProgramsAndRanks`, `currentCouncils`, `parentsGuardiansInfo`, `advancementInfo` and `extendedProfile`. The counselor dashboard and a Scout's merit badge record are described in [merit-badge-counselors.md](merit-badge-counselors.md#counselor-profile-and-dashboard) and [youth-advancement.md](youth-advancement.md#merit-badge-requirement-records-).
 
 ## Token handling
 

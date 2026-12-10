@@ -33,7 +33,7 @@ Notes:
 ## Types and empty values
 
 - **No `null`s in v1 responses.** v1 catalog responses use `""` for "no value", plus `{}` and `[]`. v2 responses and lookups use real `null`.
-- **Stringly-typed v1 responses.** v1 catalog endpoints return numbers and booleans as strings: `"id": "3"`, `"required": "True"`, `"sortOrder": "1.0"`. v2 catalog endpoints use real JSON numbers and booleans at the top level, but **requirement rows are still strings** even on v2 (✔ verified on `/advancements/v2/ranks/1/requirements`).
+- **Stringly-typed v1 responses.** v1 catalog endpoints return numbers and booleans as strings: `"id": "3"`, `"required": "True"`, `"sortOrder": "1.0"`. v2 catalog endpoints use real JSON numbers and booleans at the top level, but **requirement rows are still strings** even on v2 (✔ verified on `/advancements/v2/ranks/1/requirements`). A youth's merit badge requirement rows are strings too, with `"True"`/`"False"` and `""` for unset (👀 seen signed in; see [youth-advancement.md](youth-advancement.md#merit-badge-requirement-records-)).
 - **Field names are mostly camelCase.** Exceptions: some dashboards use PascalCase keys (`CampOuts`, `ServiceHours`), and `/persons/v2/{personGuid}/toolkits` returns `MemberId`, `SysAdmin` and similar.
 - **Query flags are lowercase strings:** `includeParentRoles=true`, `completedActivities=true`, `summary=true`.
 

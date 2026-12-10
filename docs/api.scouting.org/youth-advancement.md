@@ -28,7 +28,7 @@ In these paths, `{type}` is one of `meritBadges`, `ranks`, `awards` or `adventur
 |---|---|
 | `GET /advancements/v2/youth/{userId}/meritBadges` | Array of badges. Each has the catalog fields plus: `version` and `versionId` (strings), `dateStarted`, `dateCompleted`, `percentCompleted` (1 = earned), `assignedCounselorUserId`, the `counselorApproved*`, `leaderApproved*`, `markedCompleted*` and `awarded*` fields (each with a date, user ID, first name and last name), `poid` (purchase order), and `status` |
 | `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}` | The same record for one badge |
-| `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements` | Badge record plus `requirements[]`. Each requirement has `started`, `completed`, `status`, `dateCompleted`, and the `markedCompleted*`, `counselorApproved*` and `leaderApproved*` fields. All values are strings (📚 dlaporte). |
+| `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements` | Badge record plus `requirements[]`, one row per requirement in the Scout's version. Details below 👀 |
 | `GET /advancements/v2/youth/{userId}/ranks` | `{status, program:[{programId, program, totalNumberOfRanks, ranks:[{id, name, level, versionId, version, dateEarned, awarded, percentCompleted, …}]}]}` |
 | `GET /advancements/v2/youth/{userId}/ranks/{rankId}` | One rank record |
 | `GET /advancements/v2/youth/{userId}/ranks/{rankId}/requirements` | The rank with `requirements[]`, which carry real booleans: `started`, `completed`, `optional` |
@@ -46,6 +46,35 @@ The audit fields on every record show who did what and when:
 - `counselorApprovedDate`, `counselorApprovedFirstName`, `counselorApprovedLastName`
 - `leaderApprovedDate`, `leaderApprovedFirstName`, `leaderApprovedLastName`
 - `awardedDate`, `awardedFirstName`, `awardedLastName`
+
+Each also has a user ID: `markedCompletedUserId`, `leaderApprovedUserId`, `awardedUserId`, and `counselorApprovedUserId` on badge records. On merit badge **requirement** rows the counselor's is spelled **`counselorApproveUserId`** (no "d") 👀.
+
+### Merit badge requirement records 👀
+
+What `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements` returned for Scouts connected to a counselor.
+
+**The badge record** (top level):
+
+- **Fields:** `id` and `versionId` as strings (`"42"`, `"464"`), `name`, `short`, `description`, `imageUrl50`/`100`/`200`, `eagleRequired` (`"True"`), `version` (`"2026"`), `status`, `dateStarted`, `dateCompleted`, `percentCompleted` (a number such as `0.83`) and `poid`.
+- **Sign-offs:** the `markedCompleted*`, `counselorApproved*` (with `counselorApprovedUserId`), `leaderApproved*`, `checkedRecorded*` (date and user ID), `leaderSigned*` (date and user ID) and `awarded*` fields.
+- **Unset values** are empty strings.
+
+**`requirements[]`** covers the Scout's whole requirement tree:
+
+- **Every node is a row:** top-level requirements, their parts and notes. The `id`s match `GET /advancements/meritBadges/{meritBadgeId}/requirements?versionId=…` for that version, so either can build the tree.
+- **Every value is a string.** Booleans are `"True"` and `"False"` with capitals; unset is `""`; `dateEarned` is `null`.
+- **Fields:** `id`, `parentRequirementId`, `listNumber` (`"1."`, `"(a)"`), `number`, `name` (the requirement text, with HTML), `footer`, `sortOrder`, `childrenRequired`, `daysRequired`, `required`, `optional`, `started`, `completed`, `dateCompleted`, `dateEarned`, `percentCompleted`, `status` and `counselorApproval`.
+- **Sign-off fields:** `markedCompletedDate`, `markedCompletedUserId` and names; `counselorApprovedDate`, `counselorApproveUserId` and names; `leaderApprovedDate`, `leaderApprovedUserId` and names.
+
+Reading these records:
+
+- **Row `status` values seen:** `""` (nothing yet), `Started` (a parent with some parts done), `Completed`, `Counselor Approved` and `Leader Approved`. Badge `status` values seen: `Started` and `Leader Signed`.
+- **Both approvals on one row is common.** A counselor who is also a unit leader often ends up with both, the same day. `status` then reads "Leader Approved" even though `counselorApprovedDate` is set, so check the dates rather than `status`.
+- **Completed still needs approval; counselor approved is done.** Anyone (the Scout, a parent, a leader, the counselor) can mark a requirement completed. It counts toward the badge once the counselor approves it. An approval can exist without a completion date: the Bulk Entry page sends one when "Counselor approved" is ticked with no completion date.
+- **A leader approval alone is not a counselor approval.** Rows with only `leaderApprovedDate` were seen, approved by unit leaders other than the counselor.
+- **Don't rely on `counselorApproval`.** It was `"True"` on only a few of the rows that have a `counselorApprovedDate` (about 2%).
+- **Parent rows carry their own completion and approvals,** apart from their parts. A parent can have only a leader approval while every one of its parts is counselor approved.
+- **"Leader Signed"** sets the badge-level `leaderSignedDate` and `leaderSignedUserId`. It was seen on badges whose requirements were not all done, signed by someone other than the counselor. What it records is not confirmed; it doesn't mean the badge is finished.
 
 ## Bulk reads
 
@@ -136,7 +165,9 @@ From the "Merit Badge Bulk Entry" page for counselors.
 ]
 ```
 
-- `counselorApprovedDate` is present only when the counselor ticks "Counselor approved".
+- **The page:** it says "Select the requirements to mark as completed". It has a completion date, an optional comment, and a checkbox labelled "Counselor approved" that starts **unchecked**. It can't be submitted without a completion date or a comment.
+- **The completion fields** (`started`, `completed`, `dateCompleted`, and `markedCompletedDate` = today) are sent only when a completion date is set.
+- **`counselorApprovedDate`** is today's date, sent only when "Counselor approved" is ticked. With the box ticked and no completion date, each requirement is just `{id, counselorApprovedDate}`: an approval without a completion.
 - `comments` is present only when a comment was typed.
 - The same requirement list goes to every selected youth.
 
@@ -177,6 +208,22 @@ From the unit's "To Approve" tab. Grouped per youth, item and version, with one 
 - **scouts-cli** sends `{id, started:true, completed:true, dateCompleted, markedCompletedDate, comments:{subject:"Bulk Entry Comment", body}}`.
 - **betterScoutlook** adds `approved:true` and `leaderApprovedDate` when approving, and sends only `{id, started:true}` for "started".
 - Both report that the server accepts these writes.
+
+### Variant 6: Quick Entry on a Scout's merit badge page 👀
+
+The "Quick Entry" button on a Scout's merit badge page (`/youthProfile/{userId}/meritBadges/{meritBadgeId}`) opens a modal: "Select all the requirements you want to complete/approve", with Complete and Approve checkboxes and a completion date for each requirement. It posts to the same `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements`. Read from the app's code on 2026-12-10.
+
+- **Two versions:** the feature flag `SBL_6921_ADV_QE_V2` ("Use v2 of advancement quick entry") picks between them. It defaults to on, so version 2 is what users see (a completion date in the header row and a "REMOVE ALL PROGRESS" link).
+- **What's already done:** a requirement counts as completed when its `status` ranks at least Completed, and approved when it ranks at least Approved. The app's order is Started 30, Leader Signed 45, Completed 50, Earned 60, Approved 70, Leader Approved 80, **Counselor Approved 90**, Awarded 100. So a requirement with only a leader approval shows as approved, and Quick Entry won't offer to counselor approve it.
+- **Only requirements without parts** get checkboxes. Version 1 ticks a parent once enough parts are ticked, then drops any requirement with `childrenRequired` set before sending.
+- **Version 2 body**, one element per changed requirement:
+  - **New completion:** `started: true`, `completed: true`, `dateCompleted`, `dateStarted` (the same date) and `markedCompletedDate` (today).
+  - **Approve, counselor only** (the user counsels the Scout and has no leader approval rights for them): `counselorApprovedDate` (today) and `approved: false`.
+  - **Approve, leader** (including a counselor who is also one of the Scout's unit leaders): `approved: true`, `leaderApprovedDate` (today) and `leaderApprovedUserId`, and **no `counselorApprovedDate`**. A counselor who is also the Scout's leader therefore records only a leader approval, which doesn't count as the counselor's.
+  - **Unticking takes work away:** approval cleared sends `{id, approved: false}`; date cleared sends `{id, completed: false, started: false}`. "Remove all progress" sends `{id, completed: false, started: false}` for every completed or approved requirement.
+  - A comment alone sends `{id, comments: {body}}`.
+- **Version 1 body:** completion fields as above (kept as they were for a requirement already completed). Approving adds `counselorApprovedDate` when the user is the counselor, and `approved: true` with the leader fields when they can approve as a leader, so both when they are both. Otherwise it sends `approved: false`.
+- **Scoutbook Tools** (Single Merit Badge) writes the version 2 completion fields, but always approves with `counselorApprovedDate` only. It never sends `approved`, `completed: false` or `started: false`, and it will counselor approve a requirement that has only a leader approval.
 
 ### Un-completing requirements
 
@@ -259,6 +306,16 @@ PUT /advancements/v2/{userId}/{advancementType}/{advancementId}/version
 ```
 
 The app has named shortcuts for merit badges and ranks: `PUT /advancements/v2/{userId}/meritBadges/{meritBadgeId}/version` and `…/ranks/{rankId}/version`.
+
+What the app's version picker on a Scout's merit badge page does (read from the app's code and its English wording on 2026-12-10):
+
+- **Moving ahead one version** shows "Progress will be carried on: Switching versions will carry applicable progress."
+- **Skipping a version** warns "You are skipping a version, which will result in the loss of progress. To maintain progress, make sure to move ahead one version at a time."
+- **Going back to an earlier version** warns "You are moving to an earlier version, which will result in the loss of progress."
+- "One version" counts along the badge's versions in the merit badge catalog, newest first.
+- **The picker is disabled** once the badge has a `markedCompletedDate`, and for users who can't edit the Scout's record. Whether a counselor may make this call was not observed.
+- A badge not yet in the Scout's record has its version set without the warning.
+- Scoutbook Tools (Merit Badge Class) offers only the one-version-ahead move, and skips Scouts whose badge is marked complete.
 
 ## Editing one youth's item 📦
 

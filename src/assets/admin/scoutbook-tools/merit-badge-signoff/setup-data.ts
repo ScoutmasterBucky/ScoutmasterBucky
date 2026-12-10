@@ -234,6 +234,25 @@ export function badgeVersions(
         .map(({ effective, ...version }) => version);
 }
 
+/**
+ * Scoutbook's logo for each badge in the merit badge catalog, by badge ID.
+ * The catalog lists every badge, discontinued ones included.
+ */
+export function badgeImages(catalog: unknown): Map<string, string> {
+    const badges = findArray(catalog, item => 'versions' in item) || [];
+    const images = new Map<string, string>();
+
+    for (const badge of badges) {
+        const url = String(badge.imageUrl200 || badge.imageUrl100 || '');
+
+        if (/^https:\/\//.test(url)) {
+            images.set(String(badge.id), url);
+        }
+    }
+
+    return images;
+}
+
 /** The newest current version, else the newest one. */
 export function defaultVersion(versions: BadgeVersion[]): string {
     return (versions.find(version => version.current) || versions[0])
@@ -244,24 +263,50 @@ export function defaultVersion(versions: BadgeVersion[]): string {
  * How many Scouts on the counselor dashboard are linked for one badge, by
  * requirements version.
  */
-export function linkedSummary(dashboard: unknown, badgeId: string): LinkedSummary {
+export interface LinkedEntry {
+    youth: Record<string, any>;
+    /** The Scout's badge record on the dashboard (status, version, approvals). */
+    entry: Record<string, any>;
+    memberId: string;
+}
+
+/**
+ * The Scouts linked to the counselor for one badge, in every status.
+ *
+ * Read from the counselor profile's `youths` list, where each Scout has
+ * `meritBadgesCounseling` (one entry per badge linked to this counselor) and
+ * a plain `memberId`. Scoutbook's own dashboard page uses that list. The
+ * dashboard endpoint (Scouts with `meritBadges` and `memberId` as a one-item
+ * list) is read the same way, but it holds only some in-progress badges.
+ */
+export function linkedEntries(source: unknown, badgeId: string): LinkedEntry[] {
     const youths =
-        findArray(dashboard, item => 'meritBadgesCounseling' in item) || [];
+        findArray(source, item => 'meritBadgesCounseling' in item) ||
+        findArray(source, item => 'meritBadges' in item && 'userId' in item) ||
+        [];
+    const result: LinkedEntry[] = [];
+
+    for (const youth of youths) {
+        const list = youth.meritBadgesCounseling ?? youth.meritBadges;
+        const entries: Record<string, any>[] = Array.isArray(list) ? list : [];
+        const entry = entries.find(item => String(item.meritBadgeId) === badgeId);
+        const memberId = String(
+            (Array.isArray(youth.memberId) ? youth.memberId[0] : youth.memberId) ?? ''
+        );
+
+        if (entry && memberId) {
+            result.push({ youth, entry, memberId });
+        }
+    }
+
+    return result;
+}
+
+export function linkedSummary(source: unknown, badgeId: string): LinkedSummary {
     const byVersion = new Map<string, { versionId: string; year: string; count: number }>();
     let total = 0;
 
-    for (const youth of youths) {
-        const entries: Record<string, any>[] = Array.isArray(
-            youth.meritBadgesCounseling
-        )
-            ? youth.meritBadgesCounseling
-            : [];
-        const entry = entries.find(item => String(item.meritBadgeId) === badgeId);
-
-        if (!entry) {
-            continue;
-        }
-
+    for (const { entry } of linkedEntries(source, badgeId)) {
         total += 1;
         const versionId = String(entry.versionId ?? '');
         const group = byVersion.get(versionId) || {

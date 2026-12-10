@@ -49,6 +49,9 @@ const fakeWindow = ({ origin = SCOUTBOOK, token = TOKEN, opener } = {}) => {
     const w = {
         alerts: [],
         fetches: [],
+        intervals: [],
+        cleared: null,
+        dispatched: [],
         listeners: {},
         location: { origin, href: origin + '/dashboard' },
         localStorage: {
@@ -68,6 +71,24 @@ const fakeWindow = ({ origin = SCOUTBOOK, token = TOKEN, opener } = {}) => {
             delete w.listeners[type];
         },
         open: () => null,
+        setInterval: (fn, ms) => {
+            w.intervals.push({ fn, ms });
+
+            return w.intervals.length;
+        },
+        clearInterval: id => {
+            w.cleared = id;
+        },
+        Event: class {
+            constructor(type) {
+                this.type = type;
+            }
+        },
+        dispatchEvent: event => {
+            w.dispatched.push(event.type);
+
+            return true;
+        },
         fetch: async (url, init) => {
             w.fetches.push({ url, init });
 
@@ -320,6 +341,43 @@ describe('relay requests', () => {
             type: 'pong',
             signedIn: true,
         });
+    });
+});
+
+describe('relay keep-alive', () => {
+    test('starts a one-minute timer when it connects', () => {
+        const { w } = install();
+
+        expect(w.intervals.length).toBe(1);
+        expect(w.intervals[0].ms).toBe(60000);
+    });
+
+    test('nudges the Scoutbook window and never calls the API', () => {
+        const { relay, tool, w } = install();
+        const before = tool.messages.length;
+
+        relay.keepAlive();
+
+        // Resets Scoutbook's idle timer; its handler listens for these on window.
+        expect(w.dispatched).toEqual(['mousemove']);
+        // No request to the API server, and nothing sent to the tool.
+        expect(w.fetches.length).toBe(0);
+        expect(tool.messages.length).toBe(before);
+    });
+
+    test('runs even when signed out, since it only resets the UI timer', () => {
+        const { relay, w } = install({ token: null });
+
+        relay.keepAlive();
+        expect(w.dispatched).toEqual(['mousemove']);
+        expect(w.fetches.length).toBe(0);
+    });
+
+    test('disconnect stops the timer', () => {
+        const { relay, w } = install();
+
+        relay.disconnect();
+        expect(w.cleared).toBe(1);
     });
 });
 

@@ -36,8 +36,9 @@ export interface Claims {
 
 /**
  * idle: never connected. waiting: Scoutbook was opened from here, waiting for
- * the bookmark. connected: the relay answered. lost: the Scoutbook tab closed,
- * reloaded or was disconnected.
+ * the bookmark. connected: the relay answered. lost: the relay stopped
+ * answering; while the Scoutbook tab is still open this page keeps knocking,
+ * and a relay still running there reconnects on its own.
  */
 export type BridgeState = 'idle' | 'waiting' | 'connected' | 'lost';
 
@@ -53,7 +54,13 @@ interface Pending {
 }
 
 const HEARTBEAT_MS = 5000;
-const LOST_AFTER_MS = 15000;
+
+/**
+ * How long a ping may go unanswered, counted from when it was sent. Not from
+ * the last answer: Chrome slows the timers of a tab hidden for five minutes
+ * to once a minute, so answers can be a minute apart while the relay is fine.
+ */
+const ANSWER_WITHIN_MS = 15000;
 
 export class BridgeClient implements Transport {
     status: BridgeStatus = { state: 'idle', signedIn: false, claims: null };
@@ -61,8 +68,11 @@ export class BridgeClient implements Transport {
     private nextId = 1;
     private pending = new Map<number, Pending>();
     private listeners = new Set<(status: BridgeStatus) => void>();
-    private heartbeat: ReturnType<typeof setInterval> | null = null;
-    private lastHeard = 0;
+    private heartbeat: number | null = null;
+    /** The relay's tab, kept after a lost connection to try it again. */
+    private lastRelay: Window | null = null;
+    /** When the oldest unanswered ping went out; 0 when all were answered. */
+    private waitingSince = 0;
     private started = false;
 
     constructor(
@@ -81,6 +91,12 @@ export class BridgeClient implements Transport {
         // Lets the bookmark find this tab by name when it wasn't opened from here.
         this.win.name = TOOL_WINDOW_NAME;
         this.win.addEventListener('message', this.onMessage);
+        // Coming back to this tab: check now instead of at the next slow tick.
+        this.win.document?.addEventListener?.('visibilitychange', () => {
+            if (this.win.document.visibilityState === 'visible' && this.heartbeat) {
+                this.tick();
+            }
+        });
 
         // Opened by the bookmark: tell the relay this page has loaded.
         if (this.win.opener) {
@@ -160,7 +176,8 @@ export class BridgeClient implements Transport {
 
         if (data.type === 'hello') {
             this.relay = event.source as Window;
-            this.lastHeard = Date.now();
+            this.lastRelay = this.relay;
+            this.waitingSince = 0;
             this.setStatus({
                 state: 'connected',
                 signedIn: !!data.signedIn,
@@ -175,7 +192,7 @@ export class BridgeClient implements Transport {
             return;
         }
 
-        this.lastHeard = Date.now();
+        this.waitingSince = 0;
 
         if (data.type === 'pong') {
             if (
@@ -201,7 +218,8 @@ export class BridgeClient implements Transport {
                 });
             }
         } else if (data.type === 'bye') {
-            this.lose();
+            // Disconnected on purpose in the Scoutbook tab: don't knock again
+            this.lose(false);
         }
     };
 
@@ -210,33 +228,70 @@ export class BridgeClient implements Transport {
             return;
         }
 
-        this.heartbeat = setInterval(() => {
-            const relay = this.relay;
-
-            if (!relay || relay.closed) {
-                this.lose();
-
-                return;
-            }
-
-            if (Date.now() - this.lastHeard > LOST_AFTER_MS) {
-                // The Scoutbook tab reloaded or navigated away; the relay is gone.
-                this.lose();
-
-                return;
-            }
-
-            this.postTo(relay, { type: 'ping' });
-        }, HEARTBEAT_MS);
+        this.heartbeat = this.win.setInterval(this.tick, HEARTBEAT_MS);
     }
 
-    private lose() {
+    private stopHeartbeat() {
         if (this.heartbeat) {
-            clearInterval(this.heartbeat);
+            this.win.clearInterval(this.heartbeat);
             this.heartbeat = null;
         }
+    }
 
+    private tick = () => {
+        if (this.status.state === 'connected') {
+            this.checkRelay();
+        } else {
+            this.knock();
+        }
+    };
+
+    private checkRelay() {
+        const relay = this.relay;
+
+        if (!relay || relay.closed) {
+            this.lose();
+
+            return;
+        }
+
+        const now = Date.now();
+
+        if (this.waitingSince && now - this.waitingSince > ANSWER_WITHIN_MS) {
+            // The Scoutbook tab reloaded, navigated away or is frozen.
+            this.lose();
+
+            return;
+        }
+
+        if (!this.waitingSince) {
+            this.waitingSince = now;
+        }
+
+        this.postTo(relay, { type: 'ping' });
+    }
+
+    /**
+     * Asks the Scoutbook tab to say hello again. A relay still running there
+     * (the tab was only slow or frozen) answers and the connection is back.
+     * After a reload there is no relay, and the bookmark has to be clicked.
+     */
+    private knock() {
+        const relay = this.lastRelay;
+
+        if (!relay || relay.closed) {
+            this.lastRelay = null;
+            this.stopHeartbeat();
+
+            return;
+        }
+
+        this.postTo(relay, { type: 'ready' });
+    }
+
+    private lose(tryAgain = true) {
         this.relay = null;
+        this.waitingSince = 0;
 
         for (const [id, pending] of this.pending) {
             clearTimeout(pending.timer);
@@ -250,6 +305,13 @@ export class BridgeClient implements Transport {
         }
 
         this.setStatus({ state: 'lost' });
+
+        if (tryAgain) {
+            this.knock();
+        } else {
+            this.lastRelay = null;
+            this.stopHeartbeat();
+        }
     }
 
     private postTo(target: Window, message: object) {

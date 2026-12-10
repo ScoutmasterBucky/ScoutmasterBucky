@@ -1,18 +1,37 @@
 import { component, css, html } from 'fudgel';
 import type { BridgeStatus, Claims } from './bridge-client';
+import { debugMode } from './debug';
 import { api, bridge } from './scoutbook-api';
+import { counselorRegistrations, today } from './merit-badge-signoff/setup-data';
 
 interface Tool {
     id: string;
     name: string;
     about: string;
+    /** Only for Merit Badge Counselors; hidden from anyone Scoutbook says isn't one. */
+    counselor: boolean;
 }
+
+/**
+ * checking: reading the person's registrations.
+ * counselor: they have a Merit Badge Counselor registration.
+ * not: Scoutbook lists none, so the counselor tools are hidden.
+ * unknown: the registrations couldn't be read, so every tool shows.
+ */
+type Access = 'checking' | 'counselor' | 'not' | 'unknown';
 
 const TOOLS: Tool[] = [
     {
         id: 'merit-badge-signoff',
-        name: 'Merit Badge Sign-Off',
+        name: 'Merit Badge Class',
         about: 'For counselors: link a class of Scouts to you and sign off the requirements each one finished, all at once.',
+        counselor: true,
+    },
+    {
+        id: 'scout-progress',
+        name: 'Single Merit Badge',
+        about: "For counselors: see where one Scout stands on a merit badge, who signed off each requirement, and why Scoutbook may not count it as earned.",
+        counselor: true,
     },
 ];
 
@@ -81,7 +100,15 @@ component(
                 @status="onStatus($event.detail)"
             ></sbt-connect>
 
-            <div *if="claims">
+            <p *if="claims && access === 'checking'">
+                Checking your Scoutbook registrations…
+            </p>
+            <p class="status bad" *if="claims && access === 'not'">
+                These tools are for merit badge counselors, and Scoutbook lists no
+                Merit Badge Counselor registration for you, so they're hidden. If
+                you are a counselor, check your registration with your council.
+            </p>
+            <div *if="claims && access !== 'checking' && tabs.length">
                 <nav class="tabs">
                     <button
                         *for="tool of tabs"
@@ -97,9 +124,13 @@ component(
                     *if="toolId === 'merit-badge-signoff'"
                     .claims="claims"
                 ></mbs-signoff>
+                <sbt-scout-progress
+                    *if="toolId === 'scout-progress'"
+                    .claims="claims"
+                ></sbt-scout-progress>
             </div>
 
-            <details class="shapes" *if="shapesText">
+            <details class="shapes" *if="debug && shapesText">
                 <summary>Response shapes, for troubleshooting</summary>
                 <p>
                     The field names and types of each Scoutbook answer this page
@@ -115,19 +146,25 @@ component(
         about = '';
         claims: Claims | null = null;
         copyLabel = 'Copy';
+        /** Shows the response shapes; see debug.ts. */
+        debug = debugMode();
+        access: Access = 'checking';
         demo = false;
         shapesText = '';
         tabs: (Tool & { cls: string })[] = [];
         toolId = '';
         private unsubscribe: (() => void) | null = null;
 
-        onInit() {
-            const fromHash = location.hash.slice(1);
+        /** A link or the address bar changed the #tool part. */
+        private onHash = () => {
+            if (location.hash.slice(1) !== this.toolId) {
+                this.pick(location.hash.slice(1), false);
+            }
+        };
 
-            this.pick(
-                TOOLS.some(tool => tool.id === fromHash) ? fromHash : TOOLS[0].id,
-                false
-            );
+        onInit() {
+            window.addEventListener('hashchange', this.onHash);
+            this.pick(location.hash.slice(1), false);
             this.unsubscribe = api.onCall(() => this.updateShapes());
 
             if (new URLSearchParams(location.search).has('demo')) {
@@ -138,6 +175,7 @@ component(
         }
 
         onDestroy() {
+            window.removeEventListener('hashchange', this.onHash);
             this.unsubscribe?.();
         }
 
@@ -156,7 +194,43 @@ component(
                 (claims.mid !== this.claims?.mid || claims.uid !== this.claims?.uid)
             ) {
                 this.claims = { ...claims };
+                this.checkAccess();
             }
+        }
+
+        /**
+         * Hides the counselor tools from someone Scoutbook lists no Merit
+         * Badge Counselor registration for. The same registrations feed the
+         * tools' first step, and the answer is cached, so this costs nothing.
+         */
+        private async checkAccess() {
+            const claims = this.claims;
+
+            this.access = 'checking';
+            this.pick(this.toolId, false);
+
+            if (!claims?.pgu) {
+                this.access = 'unknown';
+                this.pick(this.toolId, false);
+
+                return;
+            }
+
+            const roles = await api.roleTypes(claims.pgu);
+
+            if (claims !== this.claims) {
+                return;
+            }
+
+            if (!roles.ok) {
+                this.access = 'unknown';
+            } else {
+                this.access = counselorRegistrations(roles.body, today()).length
+                    ? 'counselor'
+                    : 'not';
+            }
+
+            this.pick(this.toolId, false);
         }
 
         private async startDemo() {
@@ -165,21 +239,30 @@ component(
             );
 
             this.demo = true;
-            api.useTransport(new DemoTransport());
+            // ?demo=leader: someone with no Merit Badge Counselor registration
+            api.useTransport(
+                new DemoTransport({
+                    counselor: new URLSearchParams(location.search).get('demo') !== 'leader',
+                })
+            );
             this.claims = DEMO_CLAIMS;
+            this.checkAccess();
         }
 
         pick(id: string, updateUrl = true) {
-            const tool = TOOLS.find(item => item.id === id) || TOOLS[0];
+            const shown = TOOLS.filter(
+                item => !item.counselor || this.access !== 'not'
+            );
+            const tool = shown.find(item => item.id === id) || shown[0];
 
-            this.toolId = tool.id;
-            this.about = tool.about;
-            this.tabs = TOOLS.map(item => ({
+            this.toolId = tool?.id || '';
+            this.about = tool?.about || '';
+            this.tabs = shown.map(item => ({
                 ...item,
-                cls: item.id === tool.id ? 'selected' : '',
+                cls: item.id === this.toolId ? 'selected' : '',
             }));
 
-            if (updateUrl) {
+            if (updateUrl && tool) {
                 history.replaceState(null, '', `#${tool.id}`);
             }
         }

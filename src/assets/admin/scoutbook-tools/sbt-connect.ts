@@ -1,17 +1,8 @@
 import { component, css, emit, html } from 'fudgel';
 import relaySource from './bucky-relay.js?raw';
 import { buildBookmarklet } from './bookmarklet';
-import type { ApiResponse, BridgeStatus } from './bridge-client';
-import { api, bridge, describeBody } from './scoutbook-api';
-
-interface TestRow {
-    name: string;
-    status: string;
-    result: string;
-    ms: number;
-    ok: boolean;
-    cls: string;
-}
+import type { BridgeStatus } from './bridge-client';
+import { api, bridge } from './scoutbook-api';
 
 component(
     'sbt-connect',
@@ -51,22 +42,6 @@ component(
             .status.bad {
                 border-left-color: var(--palette-severe);
             }
-
-            table {
-                border-collapse: collapse;
-                margin-top: 0.8em;
-            }
-
-            th,
-            td {
-                border: 1px solid var(--tile-border);
-                padding: 0.3em 0.6em;
-                text-align: left;
-            }
-
-            td.bad {
-                color: var(--palette-severe);
-            }
         `,
         template: html`
             <section>
@@ -104,31 +79,6 @@ component(
                     </ol>
                 </div>
                 <p class="status {{ statusClass }}">{{ statusText }}</p>
-                <div *if="connected">
-                    <button
-                        type="button"
-                        disabled="{{ testing }}"
-                        @click="runTests()"
-                    >
-                        Test connection
-                    </button>
-                    <table *if="tests.length">
-                        <tr>
-                            <th>Call</th>
-                            <th>Status</th>
-                            <th>Result</th>
-                            <th>Time</th>
-                        </tr>
-                        <tr *for="row of tests">
-                            <td>{{ row.name }}</td>
-                            <td class="{{ row.cls }}">
-                                {{ row.status }}
-                            </td>
-                            <td>{{ row.result }}</td>
-                            <td>{{ row.ms }} ms</td>
-                        </tr>
-                    </table>
-                </div>
             </section>
         `,
     },
@@ -139,8 +89,6 @@ component(
         showDragHint = false;
         statusClass = '';
         statusText = '';
-        testing = false;
-        tests: TestRow[] = [];
         private status: BridgeStatus | null = null;
         private unsubscribe: (() => void) | null = null;
 
@@ -170,67 +118,23 @@ component(
             }
         }
 
-        async runTests() {
-            const claims = this.status?.claims;
-
-            this.testing = true;
-            this.tests = [];
-            await this.runTest('Public list (ranks)', () => api.ranks());
-
-            if (claims?.uid) {
-                await this.runTest('Your profile', () =>
-                    api.personProfile(claims.uid!)
-                );
-            }
-
-            if (claims?.mid) {
-                await this.runTest('Your counselor profile', () =>
-                    api.counselorProfile(claims.mid!)
-                );
-            }
-
-            this.testing = false;
-        }
-
-        private async runTest(
-            name: string,
-            call: () => Promise<ApiResponse>
-        ) {
-            const start = performance.now();
-            const response = await call();
-            const row: TestRow = {
-                name,
-                ok: response.ok,
-                cls: response.ok ? '' : 'bad',
-                status: response.status
-                    ? String(response.status)
-                    : 'no answer',
-                result: response.ok
-                    ? describeBody(response.body)
-                    : response.error ||
-                      response.body?.errorDesc ||
-                      response.body?.message ||
-                      describeBody(response.body),
-                ms: Math.round(performance.now() - start),
-            };
-
-            this.tests = [...this.tests, row];
-        }
-
         private async onBridgeStatus(status: BridgeStatus) {
-            const wasSignedIn = !!this.status?.signedIn;
+            const wasReady = this.connected && !!this.status?.signedIn;
 
             this.status = status;
             this.connected = status.state === 'connected';
+            const ready = this.connected && status.signedIn;
+
+            if (!ready) {
+                this.name = '';
+            }
+
             this.describe();
             emit(this, 'status', status);
 
-            if (this.connected && status.signedIn && !wasSignedIn) {
+            // Connected and signed in again, after a sign-in or a dropped connection
+            if (ready && !wasReady) {
                 await this.loadName();
-            }
-
-            if (!this.connected || !status.signedIn) {
-                this.name = '';
             }
         }
 
@@ -265,7 +169,7 @@ component(
             } else if (status.state === 'lost') {
                 this.statusClass = 'bad';
                 this.statusText =
-                    'Lost the connection: the Scoutbook tab was closed, reloaded or disconnected. Open Scoutbook again and click the bookmark.';
+                    "Lost the connection to the Scoutbook tab. This page keeps trying while that tab is open. If it was closed or reloaded, open Scoutbook again and click the bookmark.";
             } else if (!status.signedIn) {
                 this.statusClass = 'bad';
                 this.statusText =

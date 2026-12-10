@@ -34,6 +34,7 @@ function buckyRelay(w, toolUrl) {
     var METHODS = ['GET', 'POST', 'PUT', 'DELETE'];
     var VERSION = 1;
     var TOOL_NAME = 'bucky-tool';
+    var KEEP_ALIVE_MS = 60000;
 
     if (typeof toolUrl === 'string' && toolUrl.indexOf(DEV_ORIGIN + '/') === 0) {
         ORIGINS.push(DEV_ORIGIN);
@@ -51,6 +52,7 @@ function buckyRelay(w, toolUrl) {
 
     var target = null;
     var banner = null;
+    var keepAliveTimer = null;
 
     function readLoginData() {
         try {
@@ -95,6 +97,40 @@ function buckyRelay(w, toolUrl) {
             signedIn: !!token,
             claims: token ? decodeClaims(token) : null
         };
+    }
+
+    /*
+     * Scoutbook logs a user out after an hour of no activity. Its web UI counts
+     * the idle minutes with a timer and zeroes the count whenever a 'mousemove',
+     * 'click' or 'keydown' reaches the window; that same reset also refreshes
+     * the sign-in token once it is getting old. So, while the bridge is open,
+     * dispatch a bare 'mousemove' on the Scoutbook window every minute. It is
+     * the gentlest of the three events, moves no pointer and takes no action; it
+     * only runs Scoutbook's own reset handler so the hour never elapses. This
+     * does not touch the API server.
+     */
+    function keepAlive() {
+        try {
+            w.dispatchEvent(new w.Event('mousemove'));
+        } catch (e) {
+            /* No window to nudge; nothing to keep alive. */
+        }
+    }
+
+    function startKeepAlive() {
+        if (keepAliveTimer || typeof w.setInterval !== 'function') {
+            return;
+        }
+
+        keepAliveTimer = w.setInterval(keepAlive, KEEP_ALIVE_MS);
+    }
+
+    function stopKeepAlive() {
+        if (keepAliveTimer && typeof w.clearInterval === 'function') {
+            w.clearInterval(keepAliveTimer);
+        }
+
+        keepAliveTimer = null;
     }
 
     function post(win, origin, message) {
@@ -223,6 +259,7 @@ function buckyRelay(w, toolUrl) {
             target = event.source;
             sayHello(target);
             showBanner();
+            startKeepAlive();
 
             return null;
         }
@@ -308,12 +345,15 @@ function buckyRelay(w, toolUrl) {
         if (target) {
             sayHello(target);
             showBanner();
+            startKeepAlive();
         } else {
             w.alert('Could not find the Scoutmaster Bucky tool. Open it from scoutmasterbucky.com/admin, then click this bookmark again.');
         }
     }
 
     function disconnect() {
+        stopKeepAlive();
+
         if (target) {
             for (var i = 0; i < ORIGINS.length; i += 1) {
                 post(target, ORIGINS[i], { type: 'bye' });
@@ -337,6 +377,7 @@ function buckyRelay(w, toolUrl) {
         connect: connect,
         decodeClaims: decodeClaims,
         disconnect: disconnect,
+        keepAlive: keepAlive,
         onMessage: onMessage
     };
     connect();

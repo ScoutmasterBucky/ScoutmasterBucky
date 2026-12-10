@@ -25,16 +25,45 @@ export interface CallRecord {
 
 type Params = Record<string, number | string>;
 
+/**
+ * Cached answers that a write may change: linking Scouts or moving their
+ * version changes who's linked and on which version.
+ */
+const CHANGED_BY_WRITES = new Set([
+    '/advancements/v2/meritBadges/counselors/{memberId}/profile',
+    '/advancements/v2/meritBadges/counselors/{memberId}/dashboard',
+]);
+
 export class ScoutbookApi {
     /** The latest call for each method and path template. */
     calls = new Map<string, CallRecord>();
     private listeners = new Set<() => void>();
+    /**
+     * Answers shared by every tool on the page, by path, so switching tools
+     * doesn't ask Scoutbook again. Only successful answers are kept.
+     */
+    private cache = new Map<string, { template: string; response: Promise<ApiResponse> }>();
 
     constructor(private transport: Transport) {}
 
     /** Sends later calls through another transport, such as the demo. */
     useTransport(transport: Transport) {
         this.transport = transport;
+        this.cache.clear();
+    }
+
+    /** Forgets every cached answer. */
+    clearCache() {
+        this.cache.clear();
+    }
+
+    /** Forgets cached answers a write may have changed. */
+    private forgetChanged() {
+        for (const [path, entry] of this.cache) {
+            if (CHANGED_BY_WRITES.has(entry.template)) {
+                this.cache.delete(path);
+            }
+        }
     }
 
     /** Calls listener after every call; returns a function to stop. */
@@ -44,31 +73,25 @@ export class ScoutbookApi {
         return () => this.listeners.delete(listener);
     }
 
-    /** Public reference list; proves the bridge works without a token. */
-    ranks(): Promise<ApiResponse<any[]>> {
-        return this.call('GET', '/lookups/advancements/ranks');
-    }
-
     /** The signed-in person's profile; holds `profile.firstName`/`lastName`. */
     personProfile(userId: number | string): Promise<ApiResponse<any>> {
-        return this.call('GET', '/persons/v2/{userId}/personprofile', {
-            userId,
-        });
+        return this.cached('/persons/v2/{userId}/personprofile', { userId });
     }
 
     /** The person's roles in each organization (their registrations). */
     roleTypes(personGuid: string): Promise<ApiResponse<any>> {
-        return this.call(
-            'GET',
+        return this.cached(
             '/persons/{personGuid}/roleTypes?includeParentRoles=true&includeScoutbookRoles=true',
             { personGuid }
         );
     }
 
-    /** The badges a counselor counsels. */
+    /**
+     * The badges a counselor counsels, and every Scout linked to them. Kept
+     * until a write, which may change who's linked.
+     */
     counselorProfile(memberId: number | string): Promise<ApiResponse<any>> {
-        return this.call(
-            'GET',
+        return this.cached(
             '/advancements/v2/meritBadges/counselors/{memberId}/profile',
             { memberId }
         );
@@ -76,8 +99,7 @@ export class ScoutbookApi {
 
     /** The Scouts linked to a counselor, with each badge's version and status. */
     counselorDashboard(memberId: number | string): Promise<ApiResponse<any>> {
-        return this.call(
-            'GET',
+        return this.cached(
             '/advancements/v2/meritBadges/counselors/{memberId}/dashboard',
             { memberId }
         );
@@ -85,7 +107,7 @@ export class ScoutbookApi {
 
     /** Every merit badge with its requirement versions. Public. */
     meritBadgeCatalog(): Promise<ApiResponse<any>> {
-        return this.call('GET', '/advancements/v2/meritBadges?status=all');
+        return this.cached('/advancements/v2/meritBadges?status=all');
     }
 
     /** One version of a badge's requirements, as flat rows. Public. */
@@ -93,11 +115,96 @@ export class ScoutbookApi {
         badgeId: number | string,
         versionId: number | string
     ): Promise<ApiResponse<any>> {
-        return this.call(
-            'GET',
+        return this.cached(
             '/advancements/meritBadges/{badgeId}/requirements?versionId={versionId}',
             { badgeId, versionId }
         );
+    }
+
+    /**
+     * One Scout's record for one badge: the badge's status and approvals,
+     * plus each requirement's completion and approvals.
+     */
+    youthBadgeRequirements(
+        userId: number | string,
+        badgeId: number | string
+    ): Promise<ApiResponse<any>> {
+        return this.call(
+            'GET',
+            '/advancements/v2/youth/{userId}/meritBadges/{badgeId}/requirements',
+            { userId, badgeId }
+        );
+    }
+
+    /**
+     * Records requirement work on one merit badge: the counselor Bulk Entry
+     * write, a list of `{userId, versionId, requirements}`. Scoutbook answers
+     * with a `status` for each requirement, which may say "Fail" even on 200.
+     */
+    saveBadgeRequirements(
+        badgeId: number | string,
+        body: unknown
+    ): Promise<ApiResponse<any>> {
+        return this.call(
+            'POST',
+            '/advancements/v2/youth/meritBadges/{badgeId}/requirements',
+            { badgeId },
+            body
+        );
+    }
+
+    /**
+     * Moves one Scout's badge to another requirements version. Scoutbook
+     * carries progress over when moving ahead one version; skipping a
+     * version or going back loses it.
+     */
+    changeBadgeVersion(
+        userId: number | string,
+        badgeId: number | string,
+        versionId: number | string
+    ): Promise<ApiResponse<any>> {
+        return this.call(
+            'PUT',
+            '/advancements/v2/{userId}/meritBadges/{badgeId}/version',
+            { userId, badgeId },
+            { versionId: Number(versionId) }
+        );
+    }
+
+    /**
+     * Links Scouts to a counselor for badges, by member ID and last name.
+     * Scoutbook answers with `{youthMemberId, processed, message}` for each
+     * Scout; a status of 207 means some were refused.
+     */
+    assignToYouth(body: unknown): Promise<ApiResponse<any>> {
+        return this.call(
+            'POST',
+            '/advancements/v2/meritBadges/counselors/assignToYouth',
+            {},
+            body
+        );
+    }
+
+    /** A GET answered from the cache when an earlier one succeeded. */
+    private cached(template: string, params: Params = {}): Promise<ApiResponse> {
+        const path = fill(template, params);
+        const hit = this.cache.get(path);
+
+        if (hit) {
+            return hit.response;
+        }
+
+        const response = this.call('GET', template, params).then(answer => {
+            if (!answer.ok && this.cache.get(path)?.response === response) {
+                this.cache.delete(path);
+            }
+
+            return answer;
+        });
+
+        this.cache.set(path, { template, response });
+
+        return response;
     }
 
     private async call(
@@ -106,10 +213,18 @@ export class ScoutbookApi {
         params: Params = {},
         body?: unknown
     ): Promise<ApiResponse> {
-        const path = template.replace(/\{(\w+)\}/g, (_, name) =>
-            encodeURIComponent(String(params[name]))
-        );
+        const path = fill(template, params);
+
+        if (method !== 'GET') {
+            this.forgetChanged();
+        }
+
         const response = await this.transport.request(method, path, body);
+
+        if (method !== 'GET') {
+            // Again, in case a read started while the write was on its way
+            this.forgetChanged();
+        }
 
         this.calls.set(`${method} ${template}`, {
             method,
@@ -127,36 +242,11 @@ export class ScoutbookApi {
     }
 }
 
-/**
- * A short, non-personal description of a response body, such as
- * "23 items" or "profile: object, meritBadges: 12 items". Used to show that a
- * call worked without printing anyone's details.
- */
-export const describeBody = (body: unknown): string => {
-    if (Array.isArray(body)) {
-        return `${body.length} items`;
-    }
-
-    if (body && typeof body === 'object') {
-        const parts = Object.entries(body as Record<string, unknown>)
-            .slice(0, 6)
-            .map(([key, value]) => {
-                if (Array.isArray(value)) {
-                    return `${key}: ${value.length} items`;
-                }
-
-                return `${key}: ${value === null ? 'null' : typeof value}`;
-            });
-
-        return parts.join(', ') || 'empty object';
-    }
-
-    if (body === null || body === undefined || body === '') {
-        return 'no body';
-    }
-
-    return typeof body;
-};
+function fill(template: string, params: Params): string {
+    return template.replace(/\{(\w+)\}/g, (_, name) =>
+        encodeURIComponent(String(params[name]))
+    );
+}
 
 /** One bridge and API for the whole page. */
 export const bridge = new BridgeClient();

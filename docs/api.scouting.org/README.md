@@ -76,6 +76,7 @@ The non-production hosts exist in the app's configuration. They were not tested.
 | 🔒 needs token | A request without a token returned 401. Under `/advancements`, `/organizations`, `/persons`, `/commissioners`, `/registrations` and `/events` the token check happens before routing, so a 401 does not prove the path exists |
 | 📦 from web app | Taken from the official web app's code: the request shape is what the app sends, but the server was not exercised with a token |
 | 📚 from community | Taken from an open-source project's spec or client; see [sources.md](sources.md) |
+| 👀 seen signed in | A merit badge counselor's own read-only requests (GET only) on 2026-12-10 showed this, through the Scoutbook Tools bridge |
 
 Facts taken from Scouting America's own help articles say so in the text, with the date they were read.
 

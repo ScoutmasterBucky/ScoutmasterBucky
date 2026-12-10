@@ -9,6 +9,10 @@
  */
 import type { ApiResponse, Claims, Method, Transport } from '../bridge-client';
 import fixtures from './public-fixtures.json';
+import {
+    buildRequirementTree,
+    leafRequirements,
+} from '../merit-badge-signoff/requirement-tree';
 
 export const DEMO_CLAIMS: Claims = {
     uid: 1000001,
@@ -55,6 +59,51 @@ const ROLES = [
     role('Committee Member', 'DEMO-TROOP-GUID', 'Troop 1', ['2026-09-01', '2027-08-31']),
 ];
 
+/**
+ * Made-up Scouts and the badges they're linked to you for, with each badge's
+ * status. Member IDs start with 9 to stand out as fake.
+ */
+const SCOUTS: [number, string, string, [number, number, string, string][]][] = [
+    [1, 'Avery', 'Example', [[7, 415, '2025', 'Started']]],
+    [2, 'Blake', 'Sample', [[7, 415, '2025', 'Started'], [20, 382, '2024', 'Started']]],
+    [3, 'Casey', 'Testcase', [[7, 347, '2023', 'Started']]],
+    [4, 'Devon', 'Placeholder', [[20, 382, '2024', 'Started']]],
+    [5, 'Emery', 'Van Demo', [[135, 143, '2013', 'Awarded']]],
+    [6, 'Finley', 'Mockup', [[20, 382, '2024', 'Started']]],
+    [7, 'Gray', 'Fixture', [[7, 415, '2025', 'Counselor Approved']]],
+];
+
+/**
+ * Made-up Scouts not linked to you yet, for trying Merit Badge Class's
+ * "Link to you". Indigo already has another counselor for every badge.
+ * The refusal messages are made up; Scoutbook's real wording isn't known.
+ */
+const UNLINKED: [number, string, string][] = [
+    [8, 'Harper', 'Specimen'],
+    [9, 'Indigo', 'Trial'],
+    [10, 'Jordan', 'Dummy'],
+];
+const TAKEN = new Set([900000009]);
+
+/** Each demo badge's current version, given to newly linked Scouts. */
+const CURRENT_VERSION: Record<number, [number, string]> = {
+    7: [415, '2025'],
+    20: [382, '2024'],
+    135: [143, '2013'],
+};
+
+const BADGE_NAMES: Record<number, string> = {
+    7: 'Animal Science',
+    20: 'Camping',
+    135: 'Chess',
+};
+
+const STATUS_IDS: Record<string, number> = {
+    Started: 1,
+    'Counselor Approved': 3,
+    Awarded: 5,
+};
+
 const COUNSELOR_PROFILE = {
     memberId: Number(DEMO_CLAIMS.mid),
     personGuid: DEMO_CLAIMS.pgu,
@@ -68,36 +117,333 @@ const COUNSELOR_PROFILE = {
         { meritBadgeId: 135, meritBadgeName: 'Chess', effectiveDt: '2024-01-01', expiryDt: null },
         { meritBadgeId: 51, meritBadgeName: 'First Aid', effectiveDt: '2020-01-01', expiryDt: '2025-06-30' },
     ],
+    // Like the real profile: every Scout linked to you, by badge, in every
+    // status. This is the list Scoutbook's own dashboard page shows.
+    youths: SCOUTS.map(([n, firstName, lastName, badges]) => ({
+        memberId: 900000000 + n,
+        userId: 9000000 + n,
+        firstName,
+        lastName,
+        meritBadgesCounseling: badges.map(([meritBadgeId, versionId, version, status]) => ({
+            meritBadgeId,
+            meritBadgeName: BADGE_NAMES[meritBadgeId],
+            status,
+            statusId: STATUS_IDS[status] ?? 1,
+            version: Number(version),
+            versionId,
+        })),
+    })),
 };
 
-/** Made-up Scouts. Member IDs start with 9 to stand out as fake. */
-const youth = (
-    n: number,
-    firstName: string,
-    lastName: string,
-    badges: [number, string, string][]
-) => ({
-    memberId: 900000000 + n,
+/**
+ * Like the real dashboard: a list of Scouts with memberId as a one-item list
+ * and `meritBadges` holding only some in-progress badges. Finley is left
+ * off, as the real dashboard leaves off many Scouts the profile lists.
+ */
+const DASHBOARD = SCOUTS.map(([n, firstName, lastName, badges]) => ({
+    memberId: [900000000 + n],
     userId: 9000000 + n,
     firstName,
     lastName,
-    meritBadgesCounseling: badges.map(([meritBadgeId, versionId, version]) => ({
-        meritBadgeId,
-        versionId: Number(versionId),
-        version,
-        status: 'Started',
-    })),
+    meritBadges: badges
+        .filter(([, , , status]) => status === 'Started' && n !== 6)
+        .map(([meritBadgeId, versionId, version, status]) => ({
+            meritBadgeId,
+            name: BADGE_NAMES[meritBadgeId],
+            versionId,
+            version,
+            status,
+            dateStarted: '2026-09-15',
+        })),
+}));
+
+/**
+ * What each made-up Scout's record shows, by userId-badgeId: how many leaf
+ * requirements are done (a share of them, in order) and how they were signed
+ * off. One per situation Single Merit Badge checks for.
+ */
+interface Scenario {
+    status: string;
+    share: number;
+    how: 'counselor' | 'both' | 'leader' | 'otherLeader' | 'marked' | 'approvedOnly' | 'none';
+    awarded?: boolean;
+    /** The badge itself is counselor approved. */
+    badgeApproved?: boolean;
+}
+
+const SCENARIOS: Record<string, Scenario> = {
+    // Part way, approved properly as counselor and also as leader
+    '9000001-7': { status: 'Started', share: 0.6, how: 'both' },
+    // The counselor chose "Approved" (a leader approval) by mistake
+    '9000002-7': { status: 'Started', share: 0.5, how: 'leader' },
+    // Every requirement approved, but not the badge itself
+    '9000003-7': { status: 'Completed', share: 1, how: 'counselor' },
+    // A unit leader approved them; the counselor never did
+    '9000002-20': { status: 'Started', share: 0.4, how: 'otherLeader' },
+    // Marked complete, waiting for the counselor
+    '9000004-20': { status: 'Started', share: 0.25, how: 'marked' },
+    // Awarded long ago; Scoutbook keeps no requirement details
+    '9000005-135': { status: 'Awarded', share: 0, how: 'none', awarded: true },
+    // Counselor approved without completion dates: still done, with a note
+    '9000006-20': { status: 'Started', share: 0.3, how: 'approvedOnly' },
+    // Finished and counselor approved, requirements and badge
+    '9000007-7': { status: 'Counselor Approved', share: 1, how: 'counselor', badgeApproved: true },
+};
+
+const COUNSELOR_ID = String(DEMO_CLAIMS.uid);
+
+/** A sign-off's four fields, such as counselorApprovedDate and friends. */
+const signed = (prefix: string, date: string, userId: string, first: string, last: string) => ({
+    [`${prefix}Date`]: date,
+    // Requirement rows really do spell this one counselorApproveUserId
+    [prefix === 'counselorApproved' ? 'counselorApproveUserId' : `${prefix}UserId`]: userId,
+    [`${prefix}FirstName`]: first,
+    [`${prefix}LastName`]: last,
 });
 
-const DASHBOARD = {
-    youths: [
-        youth(1, 'Avery', 'Example', [[7, '415', '2025']]),
-        youth(2, 'Blake', 'Sample', [[7, '415', '2025'], [20, '382', '2024']]),
-        youth(3, 'Casey', 'Testcase', [[7, '347', '2023']]),
-        youth(4, 'Devon', 'Placeholder', [[20, '382', '2024']]),
-        youth(5, 'Emery', 'Van Demo', [[135, '143', '2013']]),
-    ],
-};
+/**
+ * Requirement writes made in this demo, by "userId-badgeId", then by
+ * requirement ID. They last until the page reloads.
+ */
+const WRITES = new Map<string, Map<string, Record<string, any>>>();
+
+/** Lays a demo write over a requirement row, as Scoutbook would record it. */
+function applyWrite(row: Record<string, any>, write: Record<string, any>) {
+    const result = { ...row };
+
+    if (write.completed) {
+        result.started = 'True';
+        result.completed = 'True';
+        result.dateCompleted = write.dateCompleted;
+        result.status = 'Completed';
+        Object.assign(
+            result,
+            signed('markedCompleted', write.markedCompletedDate, COUNSELOR_ID, 'Demo', 'Counselor')
+        );
+    }
+
+    if (write.counselorApprovedDate) {
+        result.status = 'Counselor Approved';
+        Object.assign(
+            result,
+            signed('counselorApproved', write.counselorApprovedDate, COUNSELOR_ID, 'Demo', 'Counselor')
+        );
+    }
+
+    return result;
+}
+
+/** The counselor Bulk Entry write. Answers like Scoutbook, one status each. */
+function saveRequirements(badgeId: string, body: unknown): ApiResponse {
+    if (!Array.isArray(body)) {
+        return respond(400, { message: 'Expected a list of Scouts' });
+    }
+
+    return respond(
+        200,
+        body.map((element: any) => {
+            const key = `${element.userId}-${badgeId}`;
+            const writes = WRITES.get(key) || new Map();
+
+            WRITES.set(key, writes);
+
+            return {
+                userId: element.userId,
+                requirements: (element.requirements || []).map((item: any) => {
+                    const id = String(item.id);
+
+                    writes.set(id, { ...writes.get(id), ...item });
+
+                    return { id: item.id, status: 'Success', message: '' };
+                }),
+            };
+        })
+    );
+}
+
+function youthRecord(userId: string, badgeId: string): ApiResponse {
+    const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
+    const entry = youth?.meritBadgesCounseling.find(
+        item => String(item.meritBadgeId) === badgeId
+    );
+
+    if (!youth || !entry) {
+        return respond(403, { errorDesc: 'This Scout is not linked to you' });
+    }
+
+    const found = (fixtures.requirements as Record<string, any>)[
+        `${badgeId}-${entry.versionId}`
+    ];
+    const leaves = leafRequirements(buildRequirementTree(found?.requirements || []));
+    const scenario = SCENARIOS[`${userId}-${badgeId}`] || {
+        status: 'Started',
+        share: 0,
+        how: 'none',
+    };
+    const doneCount = Math.round(leaves.length * scenario.share);
+    const scoutId = String(youth.userId);
+    const requirements = scenario.awarded
+        ? []
+        : leaves.map((leaf, index) => {
+              const how = index < doneCount ? scenario.how : 'none';
+              const done = how !== 'none' && how !== 'approvedOnly';
+              const written = WRITES.get(`${userId}-${badgeId}`)?.get(String(leaf.id));
+              const row = {
+                  id: leaf.id,
+                  started: done ? 'True' : 'False',
+                  completed: done ? 'True' : 'False',
+                  counselorApproval: 'False',
+                  dateCompleted: done ? '2026-11-01' : '',
+                  status: {
+                      approvedOnly: 'Counselor Approved',
+                      counselor: 'Counselor Approved',
+                      both: 'Leader Approved',
+                      leader: 'Leader Approved',
+                      otherLeader: 'Leader Approved',
+                      marked: 'Completed',
+                      none: '',
+                  }[how],
+                  ...signed('markedCompleted', '', '', '', ''),
+                  ...signed('counselorApproved', '', '', '', ''),
+                  ...signed('leaderApproved', '', '', '', ''),
+                  ...(how === 'marked'
+                      ? signed('markedCompleted', '2026-11-01', scoutId, youth.firstName, youth.lastName)
+                      : {}),
+                  ...(how === 'counselor' || how === 'both' || how === 'approvedOnly'
+                      ? signed('counselorApproved', '2026-11-02', COUNSELOR_ID, 'Demo', 'Counselor')
+                      : {}),
+                  ...(how === 'leader' || how === 'both'
+                      ? signed('leaderApproved', '2026-11-02', COUNSELOR_ID, 'Demo', 'Counselor')
+                      : {}),
+                  ...(how === 'otherLeader'
+                      ? signed('leaderApproved', '2026-11-03', '1000077', 'Riley', 'Leader')
+                      : {}),
+              };
+
+              return written ? applyWrite(row, written) : row;
+          });
+
+    return respond(200, {
+        id: Number(badgeId),
+        versionId: String(entry.versionId),
+        version: String(entry.version),
+        status: scenario.status,
+        dateStarted: scenario.awarded ? '2025-02-01' : '2026-09-15',
+        dateCompleted: scenario.awarded ? '2025-04-20' : '',
+        ...(scenario.awarded
+            ? {
+                  counselorApprovedDate: '2025-04-21',
+                  counselorApprovedUserId: COUNSELOR_ID,
+                  counselorApprovedFirstName: 'Demo',
+                  counselorApprovedLastName: 'Counselor',
+                  ...signed('leaderApproved', '2025-04-22', '1000077', 'Riley', 'Leader'),
+                  ...signed('awarded', '2025-05-01', '1000077', 'Riley', 'Leader'),
+              }
+            : {}),
+        ...(scenario.badgeApproved
+            ? {
+                  dateCompleted: '2026-11-05',
+                  counselorApprovedDate: '2026-11-06',
+                  counselorApprovedUserId: COUNSELOR_ID,
+                  counselorApprovedFirstName: 'Demo',
+                  counselorApprovedLastName: 'Counselor',
+              }
+            : {}),
+        requirements,
+    });
+}
+
+/**
+ * The counselor's "Add Youths": links Scouts by member ID and last name.
+ * Answers one row per Scout, with 207 when some were refused.
+ */
+function assignToYouth(body: unknown): ApiResponse {
+    const request = Array.isArray(body) ? body[0] : null;
+
+    if (!request || !Array.isArray(request.youths)) {
+        return respond(400, [{ errorDesc: 'Expected a counselor and a list of youths' }]);
+    }
+
+    const known = [
+        ...SCOUTS.map(([n, firstName, lastName]) => [n, firstName, lastName] as const),
+        ...UNLINKED,
+    ];
+    const rows = request.youths.map((item: any) => {
+        const memberId = Number(item.youthMemberId);
+        const found = known.find(([n]) => 900000000 + n === memberId);
+        const badgeId = Number(item.meritBadgesCounseling?.[0]?.meritBadgeId);
+        const fail = (message: string) => ({ youthMemberId: memberId, processed: false, message });
+
+        if (!found) {
+            return fail('Youth member not found');
+        }
+
+        if (found[2].toLowerCase() !== String(item.youthLastName || '').trim().toLowerCase()) {
+            return fail('Last name does not match the member ID');
+        }
+
+        if (TAKEN.has(memberId)) {
+            return fail('This youth already has a counselor assigned for this merit badge');
+        }
+
+        let youth = COUNSELOR_PROFILE.youths.find(entry => entry.memberId === memberId);
+
+        if (!youth) {
+            youth = {
+                memberId,
+                userId: 9000000 + found[0],
+                firstName: found[1],
+                lastName: found[2],
+                meritBadgesCounseling: [],
+            };
+            COUNSELOR_PROFILE.youths.push(youth);
+        }
+
+        if (!youth.meritBadgesCounseling.some(entry => entry.meritBadgeId === badgeId)) {
+            const [versionId, version] = CURRENT_VERSION[badgeId] || [0, ''];
+
+            youth.meritBadgesCounseling.push({
+                meritBadgeId: badgeId,
+                meritBadgeName: BADGE_NAMES[badgeId],
+                status: 'Started',
+                statusId: STATUS_IDS.Started,
+                version: Number(version),
+                versionId,
+            });
+        }
+
+        return { youthMemberId: memberId, processed: true, message: '' };
+    });
+
+    return respond(rows.some((row: any) => !row.processed) ? 207 : 200, rows);
+}
+
+/** Moves a Scout's badge to another version, as the version picker does. */
+function changeVersion(userId: string, badgeId: string, body: any): ApiResponse {
+    const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
+    const entry = youth?.meritBadgesCounseling.find(
+        item => String(item.meritBadgeId) === badgeId
+    );
+    const catalog = (fixtures.catalog as any).meritBadges.find(
+        (item: any) => String(item.id) === badgeId
+    );
+    const version = catalog?.versions?.find(
+        (item: any) => String(item.versionId) === String(body?.versionId)
+    );
+
+    if (!entry) {
+        return respond(403, { errorDesc: 'This Scout is not linked to you' });
+    }
+
+    if (!version) {
+        return respond(400, { errorDesc: 'Unknown version' });
+    }
+
+    entry.versionId = Number(version.versionId);
+    entry.version = Number(version.version);
+
+    return respond(200, { message: 'Version updated' });
+}
 
 const respond = (status: number, body: unknown): ApiResponse => ({
     ok: status >= 200 && status < 300,
@@ -106,15 +452,17 @@ const respond = (status: number, body: unknown): ApiResponse => ({
 });
 
 export class DemoTransport implements Transport {
-    async request(method: Method, path: string): Promise<ApiResponse> {
-        await new Promise(resolve => setTimeout(resolve, 150 + Math.random() * 250));
+    /** counselor: false plays someone with no Merit Badge Counselor registration. */
+    constructor(private options: { counselor: boolean } = { counselor: true }) {}
+
+    async request(method: Method, path: string, body?: unknown): Promise<ApiResponse> {
+        // Writes are slow, as Scoutbook's often are, so the progress shows
+        const wait = method === 'GET' ? 150 + Math.random() * 250 : 700 + Math.random() * 900;
+
+        await new Promise(resolve => setTimeout(resolve, wait));
         const url = new URL(path, 'https://api.scouting.org');
         const route = `${method} ${url.pathname}`;
         let match: RegExpMatchArray | null;
-
-        if (route === 'GET /lookups/advancements/ranks') {
-            return respond(200, [{ id: 1, name: 'Scout' }]);
-        }
 
         if (/^GET \/persons\/v2\/[^/]+\/personprofile$/.test(route)) {
             return respond(200, {
@@ -123,7 +471,12 @@ export class DemoTransport implements Transport {
         }
 
         if (/^GET \/persons\/[^/]+\/roleTypes$/.test(route)) {
-            return respond(200, ROLES);
+            return respond(
+                200,
+                this.options.counselor
+                    ? ROLES
+                    : ROLES.filter(item => !/counselor/i.test(item.role))
+            );
         }
 
         if (/^GET \/advancements\/v2\/meritBadges\/counselors\/[^/]+\/profile$/.test(route)) {
@@ -136,6 +489,22 @@ export class DemoTransport implements Transport {
 
         if (route === 'GET /advancements/v2/meritBadges') {
             return respond(200, fixtures.catalog);
+        }
+
+        if ((match = route.match(/^GET \/advancements\/v2\/youth\/(\d+)\/meritBadges\/(\d+)\/requirements$/))) {
+            return youthRecord(match[1], match[2]);
+        }
+
+        if ((match = route.match(/^POST \/advancements\/v2\/youth\/meritBadges\/(\d+)\/requirements$/))) {
+            return saveRequirements(match[1], body);
+        }
+
+        if ((match = route.match(/^PUT \/advancements\/v2\/(\d+)\/meritBadges\/(\d+)\/version$/))) {
+            return changeVersion(match[1], match[2], body);
+        }
+
+        if (route === 'POST /advancements/v2/meritBadges/counselors/assignToYouth') {
+            return assignToYouth(body);
         }
 
         if ((match = route.match(/^GET \/advancements\/meritBadges\/(\d+)\/requirements$/))) {

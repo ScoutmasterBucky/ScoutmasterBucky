@@ -52,9 +52,18 @@ Counselors are identified by **memberId** everywhere on this page, and youth too
 
 ## Counselor profile and dashboard
 
-- **Profile:** `GET …/counselors/{memberId}/profile`. The badges the counselor counsels each look like `{meritBadgeId, meritBadgeName, effectiveDt, expiryDt, createdBy, createdDt, lastModifiedBy, lastModifiedDt}`.
+- **Profile:** `GET …/counselors/{memberId}/profile`. The badges the counselor counsels, in `meritBadges[]`, each look like `{meritBadgeId, meritBadgeName, effectiveDt, expiryDt, createdBy, createdDt, lastModifiedBy, lastModifiedDt}`.
+- **Linked Scouts** 👀: the profile's `youths[]` lists every Scout linked to the counselor, by badge, in every status. **Scoutbook's own dashboard page builds its per-badge Scout list from this**, not from the dashboard endpoint.
+  - **Each Scout** has `userId`, `memberId` (a plain number here), `personGuid`, `firstName`, `middleName`, `lastName`, `nickName`, `suffix`, `gender`, `dob`, `effectiveDt`, `expiryDt`, `parentMemberId` and the parent's names, `hasEmail`, `hasParentGuardianEmail`, the audit fields, and `meritBadgesCounseling[]`.
+  - **Each `meritBadgesCounseling` entry** is `{meritBadgeId, meritBadgeName, status, statusId, version, versionId}`, with `version` (the year) and `versionId` as numbers.
+  - **Status values seen:** `Started`, `Leader Signed`, `Counselor Approved`, `Leader Approved` and `Awarded`.
 - **Active badges only:** the web app treats a badge as active when today falls between `effectiveDt` and `expiryDt` (a null expiry means open-ended).
-- **Dashboard:** `GET …/counselors/{personGuidOrMemberId}/dashboard` lists the youth assigned to the counselor. Each youth has `memberId`, `userId`, names and `meritBadgesCounseling[]`. Each entry in that list has `meritBadgeId`, `status`, `versionId` and `version`. The Bulk Entry and Class Entry pages use this to decide eligibility.
+- **Dashboard** 👀: `GET …/counselors/{memberId}/dashboard` returns a plain array, one entry per Scout connected to the counselor, with badge records for **only some in-progress badges**. In one counselor's data it had 11 of the 47 Scouts the profile listed for a badge, all `Started` or `Leader Signed`. What decides who appears is not known. Scoutbook's dashboard page reads it for its "To Approve" lists (requirements and badges waiting for approval). For the list of linked Scouts, use the profile's `youths[]`.
+  - **Each Scout** has `userId` (number), `memberId` **as a one-item array** (`[123456789]`), `personGuid`, `firstName`, `middleName`, `lastName`, `nickName`, `suffix`, `gender`, `dob`, `effectiveDt`, `expiryDt`, the created and modified audit fields, and `meritBadges[]`.
+  - **`meritBadges[]`** holds the Scout's record for in-progress badges connected to this counselor, and is often empty.
+  - **Each badge entry** has `meritBadgeId`, `name`, `versionId` (a number), `version` (the year, a string), `status`, `statusId`, `dateStarted`, `dateCompleted`, `percentCompleted` (a fraction such as `0.83`), `isEagleRequired`, `assignedCounselorUserId`, `leaderSignedDate`, `leaderSignedUserId`, `checkedRecordedDate`, `checkedRecordedUserId`, `poid`, `akelaId`, `requirements` (seen empty), and the `markedCompleted*`, `counselorApproved*`, `leaderApproved*` and `awarded*` fields (each a date, user ID, first and last name). Unset values are `null`.
+  - **Status values seen:** `Started` and `Leader Signed`. See [youth-advancement.md](youth-advancement.md#merit-badge-requirement-records-) for what "Leader Signed" may mean.
+  - For requirement-by-requirement detail, read each Scout's record with `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements`. A counselor's token could read it for every Scout linked to them.
 
 ## Searching counselors 📦
 
@@ -120,6 +129,8 @@ POST /advancements/v2/meritBadges/counselors/assignToYouth
 
 - **Many youth per call:** one call can assign many youth. The page assigns one badge at a time, but `meritBadgesCounseling` is an array.
 - **`youthLastName`:** sent alongside the member ID. It may serve as a cross-check.
+- **Counselors linking themselves** ("Add Youth", "Bulk Actions → Add Youths" and the dashboard's Assign button) send the same body **without `effectiveDt`**, with their own member ID as `counselorMemberId`. The bulk form leaves out badges a youth is already linked to. Read from the app's code on 2026-12-10.
+- **Status 207:** the app counts only 200 as success. A 207 means some youth were refused, and the body is the per-youth list below.
 - **Errors:** on failure the body is an array of per-youth results, `[{youthMemberId, processed: false, message}]`. Successful youth have `processed: true`. A body of `[{errorDesc}]` is a whole-request failure.
 - **Eligibility:** the page lists some youth as "Not Eligible", for example youth outside the unit or without the right registration. Read the dashboard or roster first.
 

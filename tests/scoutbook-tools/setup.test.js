@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'bun:test';
 import { shapeOf } from '../../src/assets/admin/scoutbook-tools/shape.ts';
 import {
+    badgeImages,
     badgeVersions,
     counselorBadges,
     counselorRegistrations,
@@ -210,5 +211,23 @@ describe('requirement tree', () => {
         expect(plainText('Do <b>this</b>&nbsp;&amp; that<br>then &#8220;more&#x201D;')).toBe(
             'Do this & that then “more”'
         );
+    });
+});
+
+describe('badgeImages', () => {
+    test('maps badge IDs to Scoutbook logos, skipping anything not https', () => {
+        const images = badgeImages({
+            meritBadges: [
+                { id: 20, name: 'Camping', versions: [], imageUrl100: 'https://cdn.example/20_100.png', imageUrl200: 'https://cdn.example/20_200.png' },
+                { id: 135, name: 'Chess', versions: [], imageUrl100: 'https://cdn.example/135_100.png' },
+                { id: 51, name: 'First Aid', versions: [], imageUrl200: 'javascript:alert(1)' },
+                { id: 7, name: 'Animal Science', versions: [] },
+            ],
+        });
+
+        expect([...images]).toEqual([
+            ['20', 'https://cdn.example/20_200.png'],
+            ['135', 'https://cdn.example/135_100.png'],
+        ]);
     });
 });

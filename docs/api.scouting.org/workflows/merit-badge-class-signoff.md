@@ -60,22 +60,25 @@ POST /advancements/v2/meritBadges/counselors/assignToYouth
 ```
 
 - One call covers the whole class. The official guide says counselors may connect themselves with the Scout's last name and member ID.
+- **The counselor's own pages send no `effectiveDt`.** "Add Youth" and "Bulk Actions → Add Youths" on the counselor dashboard send only `youthMemberId`, `youthLastName` and `meritBadgesCounseling` (read from the app's code on 2026-12-10). The leader's "Bulk Assign Counselor to Youth" page adds `effectiveDt`. Scoutbook Tools copies the counselor's form.
 - Read the per-Scout result (`processed: true` or `false` with a `message`). A mismatched last name or member ID shows up here. Report those rows to the counselor and leave them out of later steps.
-- Already-connected Scouts: the behavior was not observed. Re-reading the dashboard (step 4) before assigning, and skipping Scouts already listed, avoids the question.
+- **207 means some were refused.** The app counts only 200 as success, and on 207 shows the refused rows from the per-Scout list. A message containing "active youth position" gets its own wording in the app ("no youth position"). The bulk Add Youths form drops badges a Scout is already linked to for before sending.
+- Already-connected Scouts: the behavior was not observed. Reading the linked Scouts (step 4) before assigning, and skipping Scouts already listed, avoids the question.
 
 See [merit-badge-counselors.md](../merit-badge-counselors.md#assigning-a-counselor-to-youth-bulk-).
 
-### Step 4: read the dashboard for userIds, versions and status
+### Step 4: read the linked Scouts for userIds, versions and status
 
 ```
-GET /advancements/v2/meritBadges/counselors/{counselorMemberId}/dashboard
+GET /advancements/v2/meritBadges/counselors/{counselorMemberId}/profile
 ```
 
-For each Scout it gives `userId` (needed for writes), and for each badge `status`, `versionId` and `version`.
+👀 The profile's `youths[]` lists every Scout linked to the counselor. Each has `userId` (needed for writes), `memberId`, and `meritBadgesCounseling[]` with one entry per linked badge: `meritBadgeId`, `status`, `versionId` and `version`. Don't use the dashboard endpoint for this: it leaves out many linked Scouts. The full shapes are in [merit-badge-counselors.md](../merit-badge-counselors.md#counselor-profile-and-dashboard).
 
-- **Status:** skip Scouts whose badge is already Counselor Approved, Leader Approved or Awarded.
+- **Status:** skip Scouts whose badge is already Counselor Approved, Leader Approved or Awarded. Scoutbook's Class Entry does the same ("Youth already has this Merit Badge completed"). "Leader Signed" was also seen, on badges whose requirements were not all done; don't treat it as finished.
+- **Version:** Class Entry also refuses a Scout whose badge is `Started` in a different version from the one chosen.
 - **Version:** the official Bulk Entry page treats Scouts who started the badge in a different version as not eligible. Group Scouts by `versionId` and send one write per group, using that version's requirement IDs. If the class used a newer version than a Scout started, the Scout's unit can change the version (see [youth-advancement.md](../youth-advancement.md#changing-the-version-)); the tool should not do that silently.
-- **Not started:** whether assigning a counselor starts the badge, and which version the Scout then gets, was not observed. Check the dashboard after step 3.
+- **Not started:** whether assigning a counselor starts the badge, and which version the Scout then gets, was not observed. Re-read the profile after step 3.
 
 ### Step 5 (optional): check what is already recorded
 
@@ -83,7 +86,11 @@ For each Scout it gives `userId` (needed for writes), and for each badge `status
 GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements
 ```
 
-One call per Scout. Leave out requirements already completed and approved, so the write only adds what is new. Whether a counselor's token may read this for a Scout outside their own unit is not confirmed; if it returns 403, rely on the dashboard status instead.
+One call per Scout. Leave out requirements that already have a `counselorApprovedDate`, so the write only adds what is new. Don't go by `status`: a requirement with both a counselor and a leader approval reads "Leader Approved". The row shape is in [youth-advancement.md](../youth-advancement.md#merit-badge-requirement-records-).
+
+👀 A counselor's token could read this for every Scout linked to them. If it ever returns 403, fall back to the badge status from step 4.
+
+Each requirement is at one of three levels: nothing, **completed** (`completed` is `"True"` or there is a `dateCompleted`; it still needs approval), or **counselor approved** (`counselorApprovedDate`, or a row `status` of `Counselor Approved`; it's done). A leader approval alone leaves a requirement at completed for this purpose: it still needs the counselor's approval.
 
 ### Step 6 (optional): create a class
 
@@ -115,7 +122,11 @@ POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements
 - **No `organizationGuid`:** counselor screens don't send it.
 - **`counselorApprovedDate`:** include it only if the counselor is signing off, not just recording progress.
 - **`markedCompletedDate`:** the day of entry (today).
-- **One call per version group,** and split very large classes into batches of about 25 Scouts so a failure is easy to isolate (a cautious choice, not a known limit).
+- **Only move requirements up, never down,** using what step 5 found:
+  - When approving, a requirement with nothing gets the completion fields and `counselorApprovedDate`. One already completed gets only `{id, counselorApprovedDate}`, keeping its own completion date. One already approved is left out.
+  - When only recording completion, a requirement with nothing gets the completion fields. One already completed or approved is left out.
+  - Never send `completed: false` or blank dates: this workflow doesn't take anything away.
+- **One call per version group,** and split very large classes into batches of about 25 Scouts so a failure is easy to isolate (a cautious choice, not a known limit). Scoutbook Tools goes further and sends **one call per Scout**, so each Scout's result and the progress show as it goes, and a failure touches one Scout.
 
 Then check every `requirements[].status` in the response, even on a 200 (see [youth-advancement.md](../youth-advancement.md#responses-from-bulk-writes)). Show the counselor a per-Scout summary, and do not resend the batch.
 
