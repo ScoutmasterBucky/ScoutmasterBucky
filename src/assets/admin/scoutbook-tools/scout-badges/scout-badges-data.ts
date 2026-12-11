@@ -29,6 +29,7 @@ export interface ScoutEntry {
     lastName: string;
     /** "Example, Avery". */
     name: string;
+    nickName: string;
     badges: ScoutBadge[];
     /** Name, nickname, member ID and badge names, lowercased, for the filter. */
     search: string;
@@ -106,6 +107,7 @@ export function scoutsWithBadges(profile: unknown): ScoutEntry[] {
             firstName,
             lastName,
             name,
+            nickName: text(youth.nickName),
             badges,
             search: [name, text(youth.nickName), memberId, ...badges.map(badge => badge.name)]
                 .join(' ')

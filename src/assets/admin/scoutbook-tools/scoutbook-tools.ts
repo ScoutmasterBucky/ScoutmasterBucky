@@ -39,6 +39,12 @@ const TOOLS: Tool[] = [
         about: 'For counselors: every Scout linked to you and their merit badges. Open a badge to see its requirements, or link a Scout to more of the badges you counsel.',
         counselor: true,
     },
+    {
+        id: 'unlink-scouts',
+        name: 'Unlink Scouts',
+        about: 'For counselors: unlink many Scouts at once. Narrow the list by merit badge or name, select the Scouts, and unlink them.',
+        counselor: true,
+    },
 ];
 
 component(
@@ -138,6 +144,10 @@ component(
                     *if="toolId === 'scout-badges'"
                     .claims="claims"
                 ></sbt-scout-badges>
+                <sbt-unlink-scouts
+                    *if="toolId === 'unlink-scouts'"
+                    .claims="claims"
+                ></sbt-unlink-scouts>
             </div>
 
             <details class="shapes" *if="debug && shapesText">

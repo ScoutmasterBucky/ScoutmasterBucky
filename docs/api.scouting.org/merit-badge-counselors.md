@@ -146,7 +146,12 @@ POST /advancements/v2/meritBadges/counselors/removeFromYouth
 [{"counselorMemberId": 123456789, "youths": [{"youthMemberId": 234567890}]}]
 ```
 
-The first takes a single object; the second takes an array. When every badge for a youth is being removed, the app calls `removeFromYouth`. Otherwise it calls `youths/removeMeritBadges`.
+The first takes a single object; the second takes an array.
+
+- **The dashboard's "Remove Youth" dialog** sends one `youths/removeMeritBadges` with every picked youth and badge. Then it sends `removeFromYouth` for the youth whose every linked badge was removed, which takes them off the counselor's list. Youth left with no badges otherwise stay in the profile's `youths[]` with an empty `meritBadgesCounseling`. Read from the app's code on 2026-12-10.
+- **A row's own remove action** sends `youths/removeMeritBadges` for that one badge.
+- **Answers:** the page counts any 2xx as success. On failure it shows the body's `errorDesc`. If the second call fails, it says "Merit badges were removed, but unassigning the counselor from the youth(s) failed." The success body was not observed.
+- **Scoutbook Tools' Unlink Scouts** sends the same two calls, one Scout at a time.
 
 ## Counselor classes 📦
 

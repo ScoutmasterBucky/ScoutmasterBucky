@@ -12,7 +12,8 @@ export interface Outcome {
     stop: boolean;
 }
 
-function bodyMessage(body: unknown): string {
+/** Scoutbook's own message in an answer, if it gave one. */
+export function bodyMessage(body: unknown): string {
     if (typeof body === 'string') {
         return body.trim().slice(0, 200);
     }

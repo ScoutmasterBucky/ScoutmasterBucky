@@ -75,7 +75,16 @@ const SCOUTS: [number, string, string, LinkedBadge[]][] = [
     [5, 'Emery', 'Van Demo', [[135, 143, '2013', 'Awarded']]],
     [6, 'Finley', 'Mockup', [[20, 382, '2024', 'Started']]],
     [7, 'Gray', 'Fixture', [[7, 415, '2025', 'Counselor Approved']]],
+    // Still on your list with no badges, as after a badge is unlinked
+    // without removing the Scout
+    [11, 'Kendall', 'Prototype', []],
 ];
+
+/**
+ * Scouts whose unlinking the demo refuses, to show a failure. The message
+ * is made up; Scoutbook's real wording isn't known.
+ */
+const UNLINK_REFUSED = new Set([900000006]);
 
 /**
  * Made-up Scouts not linked to you yet, for trying Merit Badge Class's
@@ -510,6 +519,58 @@ function youthBadges(userId: string): ApiResponse {
     return respond(200, [...mine, ...others]);
 }
 
+/** Unlinks the counselor from some badges of some Scouts. */
+function removeYouthBadges(body: any): ApiResponse {
+    const youths: any[] = Array.isArray(body?.youths) ? body.youths : [];
+
+    for (const item of youths) {
+        const memberId = Number(item.youthMemberId);
+        const youth = COUNSELOR_PROFILE.youths.find(entry => entry.memberId === memberId);
+
+        if (!youth) {
+            return respond(400, { errorDesc: 'This youth is not linked to you' });
+        }
+
+        if (UNLINK_REFUSED.has(memberId)) {
+            return respond(400, { errorDesc: 'Made-up refusal, to show a failure in the demo' });
+        }
+    }
+
+    for (const item of youths) {
+        const youth = COUNSELOR_PROFILE.youths.find(
+            entry => entry.memberId === Number(item.youthMemberId)
+        );
+        const badges = new Set((item.meritBadges || []).map(Number));
+
+        if (youth) {
+            youth.meritBadgesCounseling = youth.meritBadgesCounseling.filter(
+                entry => !badges.has(entry.meritBadgeId)
+            );
+        }
+    }
+
+    return respond(200, { message: 'Success' });
+}
+
+/** Takes Scouts off the counselor's list entirely. */
+function removeFromYouth(body: any): ApiResponse {
+    const items: any[] = Array.isArray(body) ? body : [];
+
+    for (const item of items) {
+        for (const youth of item.youths || []) {
+            const index = COUNSELOR_PROFILE.youths.findIndex(
+                entry => entry.memberId === Number(youth.youthMemberId)
+            );
+
+            if (index >= 0) {
+                COUNSELOR_PROFILE.youths.splice(index, 1);
+            }
+        }
+    }
+
+    return respond(200, { message: 'Success' });
+}
+
 /** Moves a Scout's badge to another version, as the version picker does. */
 function changeVersion(userId: string, badgeId: string, body: any): ApiResponse {
     const entry = linkedEntry(userId, badgeId);
@@ -593,6 +654,14 @@ export class DemoTransport implements Transport {
 
         if (route === 'POST /advancements/v2/meritBadges/counselors/assignToYouth') {
             return assignToYouth(body);
+        }
+
+        if (route === 'POST /advancements/v2/meritBadges/counselors/youths/removeMeritBadges') {
+            return removeYouthBadges(body);
+        }
+
+        if (route === 'POST /advancements/v2/meritBadges/counselors/removeFromYouth') {
+            return removeFromYouth(body);
         }
 
         if ((match = route.match(/^GET \/advancements\/meritBadges\/(\d+)\/requirements$/))) {

@@ -193,6 +193,33 @@ export class ScoutbookApi {
         );
     }
 
+    /**
+     * Unlinks a counselor from some badges of some Scouts:
+     * `{counselorMemberId, youths: [{youthMemberId, meritBadges: [ids]}]}`.
+     */
+    removeYouthBadges(body: unknown): Promise<ApiResponse<any>> {
+        return this.call(
+            'POST',
+            '/advancements/v2/meritBadges/counselors/youths/removeMeritBadges',
+            {},
+            body
+        );
+    }
+
+    /**
+     * Takes Scouts off a counselor's list entirely:
+     * `[{counselorMemberId, youths: [{youthMemberId}]}]`. Scoutbook's own
+     * page does this after removing a Scout's last badge.
+     */
+    removeFromYouth(body: unknown): Promise<ApiResponse<any>> {
+        return this.call(
+            'POST',
+            '/advancements/v2/meritBadges/counselors/removeFromYouth',
+            {},
+            body
+        );
+    }
+
     /** A GET answered from the cache when an earlier one succeeded. */
     private cached(template: string, params: Params = {}): Promise<ApiResponse> {
         const path = fill(template, params);
