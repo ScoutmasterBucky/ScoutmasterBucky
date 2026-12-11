@@ -90,7 +90,12 @@ One call per Scout. Leave out requirements that already have a `counselorApprove
 
 👀 A counselor's token could read this for every Scout linked to them. If it ever returns 403, fall back to the badge status from step 4.
 
-Each requirement is at one of three levels: nothing, **completed** (`completed` is `"True"` or there is a `dateCompleted`; it still needs approval), or **counselor approved** (`counselorApprovedDate`, or a row `status` of `Counselor Approved`; it's done). A leader approval alone leaves a requirement at completed for this purpose: it still needs the counselor's approval.
+Each requirement is in one of four states:
+
+- **Nothing** recorded.
+- **Completed:** `completed` is `"True"` or there is a `dateCompleted`. It still needs approval.
+- **Leader approved:** `leaderApprovedDate` or `approved: true` (or a row `status` of `Leader Approved`) with no counselor approval. Scoutbook doesn't let the counselor approve a requirement a leader already approved (reported by a counselor, 2026-12-10), so leave it out of the write.
+- **Counselor approved:** `counselorApprovedDate`, or a row `status` of `Counselor Approved`. It's done. A row with both approvals counts as counselor approved.
 
 ### Step 6 (optional): create a class
 
@@ -123,7 +128,7 @@ POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements
 - **`counselorApprovedDate`:** include it only if the counselor is signing off, not just recording progress.
 - **`markedCompletedDate`:** the day of entry (today).
 - **Only move requirements up, never down,** using what step 5 found:
-  - When approving, a requirement with nothing gets the completion fields and `counselorApprovedDate`. One already completed gets only `{id, counselorApprovedDate}`, keeping its own completion date. One already approved is left out.
+  - When approving, a requirement with nothing gets the completion fields and `counselorApprovedDate`. One already completed gets only `{id, counselorApprovedDate}`, keeping its own completion date. One already approved, by the counselor or a leader, is left out.
   - When only recording completion, a requirement with nothing gets the completion fields. One already completed or approved is left out.
   - Never send `completed: false` or blank dates: this workflow doesn't take anything away.
 - **One call per version group,** and split very large classes into batches of about 25 Scouts so a failure is easy to isolate (a cautious choice, not a known limit). Scoutbook Tools goes further and sends **one call per Scout**, so each Scout's result and the progress show as it goes, and a failure touches one Scout.

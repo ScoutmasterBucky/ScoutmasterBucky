@@ -127,8 +127,8 @@ const BADGE_NAMES: Record<number, string> = {
 };
 
 /**
- * Badge statuses in Scoutbook's order. 1, 2, 5 and 6 were seen in a real
- * counselor profile; 3 and 4 follow from the order.
+ * Badge statuses in Scoutbook's order. 1, 2, 4, 5 and 6 were seen in real
+ * counselor profiles; 3 follows from the order.
  */
 const STATUS_IDS: Record<string, number> = {
     Started: 1,

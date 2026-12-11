@@ -2,14 +2,16 @@
  * Changes picked on the Single Merit Badge page, and how each one is saved.
  *
  * Modelled on Scoutbook's own Quick Entry (on a Scout's merit badge page),
- * with three differences:
+ * with two differences:
  *   - it only ever moves a requirement up (nothing, completed, counselor
  *     approved) and never sends `completed: false` or `approved: false`;
  *   - approving always records a counselor approval, even when the counselor
  *     is also one of the Scout's unit leaders (Quick Entry records a leader
- *     approval then, which doesn't count as the counselor's);
- *   - a requirement with only a leader approval can still be counselor
- *     approved (Quick Entry treats it as already approved).
+ *     approval then, which doesn't count as the counselor's).
+ *
+ * A requirement a leader already approved gets no checkboxes: Scoutbook
+ * doesn't let the counselor approve it, so a counselor approval is never
+ * sent for it.
  *
  * Like Quick Entry, only requirements without parts can be marked; Scoutbook
  * works out the parents itself.
@@ -57,7 +59,7 @@ export function choicesFor(line: Pickable, recorded: Recorded): Choices {
 
     return {
         complete: state === 'none',
-        approve: state !== 'approved',
+        approve: state === 'none' || state === 'completed',
     };
 }
 

@@ -108,7 +108,7 @@ describe('progressReport', () => {
         ]);
         expect(levels(report)).toEqual([
             'info: Not every requirement is done yet. Still needed: 3 (2 of 3 needed, 0 done).',
-            'bad: 2 requirements were approved by the counselor (Demo Counselor) as "Approved", which is a leader approval, instead of "Counselor Approved": 1 and 2a. Scoutbook\'s Quick Entry does this when the counselor is also one of the Scout\'s unit leaders. Tick Approve for these here to add the counselor approval.',
+            'bad: 2 requirements were approved by the counselor (Demo Counselor) as "Approved", which is a leader approval, instead of "Counselor Approved": 1 and 2a. Scoutbook\'s Quick Entry does this when the counselor is also one of the Scout\'s unit leaders. Scoutbook doesn\'t let a counselor approve a requirement a leader already approved, so these can\'t be counselor approved here.',
         ]);
     });
 
@@ -148,7 +148,7 @@ describe('progressReport', () => {
         expect(report.approvedMet).toBe(false);
         expect(levels(report)).toEqual([
             "bad: The work is done, but not all of it is counselor approved, so it doesn't count yet. Short of counselor approval: 2 (1 of 2 parts counselor approved) and 3 (2 of 3 needed, 1 counselor approved).",
-            'bad: 2 requirements have only a leader approval (by Riley Leader and Sam Helper), not a counselor approval: 2a and 3c.',
+            "bad: 2 requirements have only a leader approval (by Riley Leader and Sam Helper), not a counselor approval: 2a and 3c. Scoutbook doesn't let a counselor approve these as well, so they have no Approve box here.",
         ]);
     });
 

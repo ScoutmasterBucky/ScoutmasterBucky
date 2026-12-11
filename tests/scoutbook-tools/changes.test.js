@@ -31,8 +31,8 @@ describe('what can be changed', () => {
             { complete: true, approve: true },
             { complete: false, approve: true },
             { complete: false, approve: false },
-            // Scoutbook's Quick Entry hides this one; a counselor approval is still a move up
-            { complete: false, approve: true },
+            // A leader approved it: Scoutbook doesn't let the counselor approve it
+            { complete: false, approve: false },
             { complete: false, approve: false },
             { complete: false, approve: false },
         ]);
@@ -61,7 +61,7 @@ describe('picking', () => {
     test('the header boxes tick and clear only what can change', () => {
         let picks = toggleColumn(new Map(), lines, recorded, 'approve');
 
-        expect([...picks]).toEqual([['1', 'approved'], ['2', 'approved'], ['4', 'approved']]);
+        expect([...picks]).toEqual([['1', 'approved'], ['2', 'approved']]);
         expect(columnState(picks, lines, recorded, 'approve')).toBe('all');
         // Approving 1 completes it too
         expect(columnState(picks, lines, recorded, 'complete')).toBe('all');
@@ -77,18 +77,19 @@ describe('picking', () => {
 
 describe('saving', () => {
     test('plans in table order and drops picks that are no longer a move up', () => {
-        const picks = new Map([['4', 'approved'], ['1', 'completed'], ['3', 'approved'], ['2', 'completed']]);
+        const picks = new Map([['4', 'approved'], ['1', 'completed'], ['3', 'approved'], ['2', 'approved']]);
 
+        // 4 is leader approved, so it's never counselor approved
         expect(planChanges(lines, recorded, picks)).toEqual([
             { id: '1', label: '1', from: 'none', to: 'completed' },
-            { id: '4', label: '4', from: 'completed', to: 'approved' },
+            { id: '2', label: '2', from: 'completed', to: 'approved' },
         ]);
     });
 
     test('sends what Quick Entry sends, minus anything that takes work away', () => {
         const [complete, approveDone, approveNew] = [
             { id: '1', label: '1', from: 'none', to: 'completed' },
-            { id: '4', label: '4', from: 'completed', to: 'approved' },
+            { id: '2', label: '2', from: 'completed', to: 'approved' },
             { id: '1', label: '1', from: 'none', to: 'approved' },
         ];
         const newWork = {
@@ -104,7 +105,7 @@ describe('saving', () => {
         ]);
         // No `approved` field: Quick Entry's `approved: false` could clear a leader approval
         expect(changeBody('9000001', '415', approveDone, dates)[0].requirements).toEqual([
-            { id: 4, counselorApprovedDate: '2026-12-10' },
+            { id: 2, counselorApprovedDate: '2026-12-10' },
         ]);
         expect(changeBody('9000001', '415', approveNew, dates)[0].requirements).toEqual([
             { id: 1, ...newWork, counselorApprovedDate: '2026-12-10' },

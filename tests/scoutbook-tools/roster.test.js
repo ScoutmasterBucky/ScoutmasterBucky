@@ -24,6 +24,8 @@ import {
     toggleCell,
     toggleColumn,
     toggleRow,
+    upgradeItem,
+    isLocked,
     versionMove,
 } from '../../src/assets/admin/scoutbook-tools/merit-badge-signoff/class-roster.ts';
 
@@ -205,12 +207,28 @@ describe('recorded requirements', () => {
                 { id: '4', completed: 'True', dateCompleted: '2026-11-01', counselorApprovedDate: '2026-11-02' },
                 { id: '5', completed: 'True', dateCompleted: '2026-11-01', status: 'Leader Approved' },
                 { id: '6', completed: 'False', dateCompleted: '', status: 'Started' },
+                // Leader screens send approved: true with the leader's date and user ID
+                { id: '7', completed: 'True', dateCompleted: '2026-11-01', approved: 'True', leaderApprovedDate: '2026-11-03', leaderApprovedUserId: '9000077' },
+                // Both approvals: the counselor's counts
+                { id: '8', completed: 'True', dateCompleted: '2026-11-01', leaderApprovedDate: '2026-11-03', counselorApprovedDate: '2026-11-04' },
             ],
         });
 
         expect(recorded.all).toBe(false);
-        expect([...recorded.completed]).toEqual(['1', '2', '5']);
-        expect([...recorded.approved]).toEqual(['3', '4']);
+        expect([...recorded.completed]).toEqual(['1', '2']);
+        expect([...recorded.leader]).toEqual(['5', '7']);
+        expect([...recorded.approved]).toEqual(['3', '4', '8']);
+    });
+
+    test('a leader approved requirement is never counselor approved', () => {
+        const dates = { completionDate: '2026-11-20', today: '2026-12-10' };
+
+        expect(upgradeItem('5', 'leader', 'approved', dates)).toBe(null);
+        expect(upgradeItem('5', 'leader', 'completed', dates)).toBe(null);
+        expect(upgradeItem('2', 'completed', 'approved', dates)).toEqual({
+            id: 2,
+            counselorApprovedDate: '2026-12-10',
+        });
     });
 
     test('a finished badge counts for every requirement, as in Scoutbook', () => {
@@ -236,6 +254,7 @@ describe('ticking', () => {
         progress: 'loaded',
         allRecorded: false,
         completed: new Set(completed),
+        leader: new Set(),
         approved: new Set(approved),
         checked: new Set(),
     });
@@ -339,12 +358,40 @@ const classScout = (memberId, overrides = {}) => ({
     progress: 'loaded',
     allRecorded: false,
     completed: new Set(),
+    leader: new Set(),
     approved: new Set(),
     checked: new Set(),
     ...overrides,
 });
 
 describe('the class grid', () => {
+    test('a leader approved requirement is locked and never sent', () => {
+        const settings = { approve: true, completionDate: '2026-11-20', today: '2026-12-10' };
+        // r1 nothing, r2 completed, r3 leader approved; r3 ticked anyway
+        const scout = classScout('a', {
+            completed: new Set(['r2']),
+            leader: new Set(['r3']),
+            checked: new Set(['r3']),
+        });
+
+        expect(['r1', 'r2', 'r3'].map(id => isLocked(scout, id, true))).toEqual([false, false, true]);
+        expect(isLocked(scout, 'r3', false)).toBe(true);
+        expect(scoutSignOff(scout, settings)).toBe(null);
+
+        const [ticked] = toggleColumn([scout], 'r3', true);
+
+        expect(ticked.checked.has('r3')).toBe(true); // unchanged: nothing to tick
+        expect(columnState([scout], 'r3', true)).toBe('empty');
+
+        const row = toggleRow([{ ...scout, checked: new Set() }], 'a', ['r1', 'r2', 'r3'], true);
+
+        expect([...row[0].checked]).toEqual(['r1', 'r2']);
+        // r1 is new work; r2 was completed, so it gets only the approval
+        expect(scoutSignOff(row[0], settings).requirements.map(item => Object.keys(item).length)).toEqual([
+            6, 2,
+        ]);
+    });
+
     test('a finished badge leaves the grid, from the profile or the record', () => {
         const linked = linkedYouths(
             {
@@ -365,7 +412,7 @@ describe('the class grid', () => {
 
         const read = applyRecord(classScout('a'), {
             progress: 'loaded',
-            recorded: { all: true, completed: new Set(), approved: new Set() },
+            recorded: { all: true, completed: new Set(), leader: new Set(), approved: new Set() },
         });
 
         expect(read).toMatchObject({ section: 'finished', allRecorded: true });

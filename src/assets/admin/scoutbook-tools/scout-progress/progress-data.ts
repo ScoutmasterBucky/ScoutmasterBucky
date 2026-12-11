@@ -353,7 +353,7 @@ function findings(report: ProgressReport): Finding[] {
     if (asLeader.length) {
         result.push({
             level: 'bad',
-            text: `${plural(asLeader.length, 'requirement was', 'requirements were')} approved by the counselor (${who(asLeader[0].leader!)}) as "Approved", which is a leader approval, instead of "Counselor Approved": ${list(asLeader.map(line => line.name))}. Scoutbook's Quick Entry does this when the counselor is also one of the Scout's unit leaders. Tick Approve for these here to add the counselor approval.`,
+            text: `${plural(asLeader.length, 'requirement was', 'requirements were')} approved by the counselor (${who(asLeader[0].leader!)}) as "Approved", which is a leader approval, instead of "Counselor Approved": ${list(asLeader.map(line => line.name))}. Scoutbook's Quick Entry does this when the counselor is also one of the Scout's unit leaders. Scoutbook doesn't let a counselor approve a requirement a leader already approved, so these can't be counselor approved here.`,
         });
     }
 
@@ -362,7 +362,7 @@ function findings(report: ProgressReport): Finding[] {
 
         result.push({
             level: 'bad',
-            text: `${plural(byLeader.length, 'requirement has', 'requirements have')} only a leader approval (by ${list(approvers)}), not a counselor approval: ${list(byLeader.map(line => line.name))}.`,
+            text: `${plural(byLeader.length, 'requirement has', 'requirements have')} only a leader approval (by ${list(approvers)}), not a counselor approval: ${list(byLeader.map(line => line.name))}. Scoutbook doesn't let a counselor approve ${byLeader.length === 1 ? 'it' : 'these'} as well, so ${byLeader.length === 1 ? 'it has' : 'they have'} no Approve box here.`,
         });
     }
 

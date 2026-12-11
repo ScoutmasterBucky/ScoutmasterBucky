@@ -531,8 +531,9 @@ component(
                         Tick what to mark <strong>Complete</strong> (done, still needs
                         approval) or <strong>Approve</strong> (counselor approved, which
                         completes it too), then press Save. Requirements with parts are
-                        worked out by Scoutbook from their parts. Nothing already recorded
-                        is ever removed.
+                        worked out by Scoutbook from their parts. A requirement a leader
+                        already approved can't be counselor approved, since Scoutbook
+                        doesn't allow it. Nothing already recorded is ever removed.
                     </p>
                     <div class="scroll">
                         <table class="reqs">

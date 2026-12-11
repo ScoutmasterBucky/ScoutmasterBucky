@@ -82,6 +82,12 @@ export interface ClassScout {
     allRecorded: boolean;
     /** Requirement ids Scoutbook has as completed (still waiting for approval). */
     completed: Set<string>;
+    /**
+     * Requirement ids a leader approved, without a counselor approval.
+     * Scoutbook doesn't let the counselor approve these, so they're never
+     * sent.
+     */
+    leader: Set<string>;
     /** Requirement ids Scoutbook has as counselor approved (done). */
     approved: Set<string>;
     /** Requirement ids ticked in the grid. */
@@ -91,14 +97,18 @@ export interface ClassScout {
 export interface Recorded {
     all: boolean;
     completed: Set<string>;
+    /** Leader approved, with no counselor approval. */
+    leader: Set<string>;
     approved: Set<string>;
 }
 
 /**
- * Where a requirement stands, lowest to highest. Completed still needs the
- * counselor's approval; counselor approved means it's done.
+ * Where a requirement stands. Completed still needs the counselor's
+ * approval; counselor approved means it's done. Leader approved (a unit
+ * leader's "Approved", with no counselor approval) can't move: Scoutbook
+ * doesn't let the counselor approve a requirement a leader already approved.
  */
-export type RequirementState = 'none' | 'completed' | 'approved';
+export type RequirementState = 'none' | 'completed' | 'leader' | 'approved';
 
 /** The footer's settings for Process. */
 export interface SignOff {
@@ -209,6 +219,7 @@ export function placeScout(
         progress: 'unknown',
         allRecorded: false,
         completed: new Set(),
+        leader: new Set(),
         approved: new Set(),
         checked: new Set(),
     };
@@ -303,6 +314,7 @@ export function recordedRequirements(body: unknown): Recorded {
         findArray(body, item => 'id' in item && ('completed' in item || 'dateCompleted' in item)) ||
         [];
     const completed = new Set<string>();
+    const leader = new Set<string>();
     const approved = new Set<string>();
 
     for (const row of rows) {
@@ -311,6 +323,8 @@ export function recordedRequirements(body: unknown): Recorded {
 
         if (dateOnly(row.counselorApprovedDate) || /counselor approved/i.test(status)) {
             approved.add(id);
+        } else if (leaderApproved(row)) {
+            leader.add(id);
         } else if (
             String(row.completed).toLowerCase() === 'true' ||
             !!dateOnly(row.dateCompleted) ||
@@ -323,8 +337,25 @@ export function recordedRequirements(body: unknown): Recorded {
     return {
         all: isFinished(badgeStatus),
         completed,
+        leader,
         approved,
     };
+}
+
+/**
+ * A unit leader's approval on a requirement row: `leaderApprovedDate` (with
+ * `leaderApprovedUserId` and names), or `approved: true`, which leader
+ * screens send with it. Read only when there's no counselor approval.
+ */
+function leaderApproved(row: Record<string, any>): boolean {
+    const yes = (value: unknown) => value === true || String(value).toLowerCase() === 'true';
+
+    return (
+        !!dateOnly(row.leaderApprovedDate) ||
+        yes(row.leaderApproved) ||
+        yes(row.approved) ||
+        /leader approved/i.test(String(row.status ?? ''))
+    );
 }
 
 /**
@@ -341,7 +372,12 @@ export function recordNotStarted(body: unknown): boolean {
 
     const recorded = recordedRequirements(body);
 
-    return !recorded.all && !recorded.completed.size && !recorded.approved.size;
+    return (
+        !recorded.all &&
+        !recorded.completed.size &&
+        !recorded.leader.size &&
+        !recorded.approved.size
+    );
 }
 
 /** A Scout's record as read for the grid, by userId. */
@@ -371,6 +407,7 @@ export function applyRecord(scout: ClassScout, record: RecordState): ClassScout 
         section: recorded.all && scout.section === 'ready' ? 'finished' : scout.section,
         allRecorded: recorded.all,
         completed: recorded.completed,
+        leader: recorded.leader,
         approved: recorded.approved,
     };
 }
@@ -385,23 +422,33 @@ export function requirementState(scout: ClassScout, columnId: string): Requireme
 
 /** Where one requirement stands in a Scout's record. */
 export function recordedState(
-    recorded: Pick<Recorded, 'completed' | 'approved'>,
+    recorded: Pick<Recorded, 'completed' | 'leader' | 'approved'>,
     id: string
 ): RequirementState {
     if (recorded.approved.has(id)) {
         return 'approved';
     }
 
+    if (recorded.leader.has(id)) {
+        return 'leader';
+    }
+
     return recorded.completed.has(id) ? 'completed' : 'none';
 }
 
-const LEVEL: Record<RequirementState, number> = { none: 0, completed: 1, approved: 2 };
+/**
+ * How far each state is along. Leader approved counts as far as counselor
+ * approved, so nothing is ever sent for it: Scoutbook doesn't let the
+ * counselor approve a requirement a leader already approved.
+ */
+const LEVEL: Record<RequirementState, number> = { none: 0, completed: 1, leader: 2, approved: 2 };
 
 /**
  * One requirement for a write to
  * POST /advancements/v2/youth/meritBadges/{badgeId}/requirements, with only
  * the fields that move it up from `from` to `to`. Null when it's already
- * there, since nothing is ever taken away.
+ * there, since nothing is ever taken away, and always null for a leader
+ * approved requirement.
  *
  * - Not yet completed: started, completed, the completion date and today's
  *   entry date. Scoutbook's Quick Entry also sends `dateStarted` (the
@@ -412,11 +459,11 @@ const LEVEL: Record<RequirementState, number> = { none: 0, completed: 1, approve
 export function upgradeItem(
     id: string,
     from: RequirementState,
-    to: Exclude<RequirementState, 'none'>,
+    to: 'completed' | 'approved',
     dates: { completionDate: string; today: string },
     withStartDate = false
 ): Record<string, unknown> | null {
-    if (LEVEL[from] >= LEVEL[to]) {
+    if (from === 'leader' || LEVEL[from] >= LEVEL[to]) {
         return null;
     }
 
@@ -443,13 +490,14 @@ export function upgradeItem(
 
 /**
  * No checkbox when the requirement already has what Process would give it,
- * or more. Nothing is ever taken away: approving moves none or completed up
- * to approved, and completing moves none up to completed.
+ * or more, or when a leader approved it (Scoutbook doesn't let the counselor
+ * approve it then). Nothing is ever taken away: approving moves none or
+ * completed up to approved, and completing moves none up to completed.
  */
 export function isLocked(scout: ClassScout, columnId: string, approve: boolean): boolean {
     const state = requirementState(scout, columnId);
 
-    return state === 'approved' || (!approve && state === 'completed');
+    return state === 'approved' || state === 'leader' || (!approve && state === 'completed');
 }
 
 /**

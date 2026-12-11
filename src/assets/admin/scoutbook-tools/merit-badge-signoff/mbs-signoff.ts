@@ -63,6 +63,7 @@ import {
     type HeaderGroup,
     type LinkedYouth,
     type RecordState,
+    type RequirementState,
     type Section,
 } from './class-roster';
 
@@ -185,11 +186,17 @@ const LINK_STATE_TEXT: Record<LinkState, string> = {
     noAnswer: 'no answer from Scoutbook',
 };
 
-const MARKS = { none: '', completed: 'C', approved: '✓' };
+const MARKS: Record<RequirementState, string> = {
+    none: '',
+    completed: 'C',
+    leader: '✓',
+    approved: '✓',
+};
 
-const STATE_TEXT = {
+const STATE_TEXT: Record<RequirementState, string> = {
     none: 'nothing recorded',
     completed: 'completed, waiting for approval',
+    leader: "leader approved; Scoutbook doesn't let a counselor approve it",
     approved: 'counselor approved (done)',
 };
 
@@ -350,6 +357,12 @@ component(
                 font-weight: bold;
             }
 
+            .grid td.leader {
+                background: #d6e4f7;
+                color: #1d4ed8;
+                font-weight: bold;
+            }
+
             .grid td.unknown {
                 background: #f2f2f2;
             }
@@ -436,6 +449,11 @@ component(
             .legend .approved {
                 background: #e3f5e1;
                 color: green;
+            }
+
+            .legend .leader {
+                background: #d6e4f7;
+                color: #1d4ed8;
             }
 
             .legend .ticked {
@@ -772,6 +790,9 @@ component(
                     </p>
                     <p class="legend">
                         <span><b class="approved">✓</b>counselor approved (done)</span>
+                        <span>
+                            <b class="leader">✓</b>leader approved (a counselor can't approve it)
+                        </span>
                         <span><b class="completed">C</b>completed, still needs approval</span>
                         <span><b class="ticked">☑</b>ticked to sign off</span>
                     </p>
@@ -2120,7 +2141,12 @@ component(
                     } else if (notStarted) {
                         record = {
                             progress: 'loaded',
-                            recorded: { all: false, completed: new Set(), approved: new Set() },
+                            recorded: {
+                                all: false,
+                                completed: new Set(),
+                                leader: new Set(),
+                                approved: new Set(),
+                            },
                         };
                     } else if (onVersion && onVersion !== item.versionId) {
                         record = {
