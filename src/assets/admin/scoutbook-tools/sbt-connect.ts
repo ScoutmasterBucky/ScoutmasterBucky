@@ -1,6 +1,7 @@
 import { component, css, emit, html } from 'fudgel';
 import relaySource from './bucky-relay.js?raw';
 import { buildBookmarklet } from './bookmarklet';
+import { bookmarksBarHelp } from './bookmarks-bar';
 import type { BridgeStatus } from './bridge-client';
 import { api, bridge } from './scoutbook-api';
 
@@ -27,6 +28,35 @@ component(
             .hint {
                 margin: 0.3em 0;
                 color: var(--palette-severe);
+            }
+
+            .bar-help {
+                margin: 0.4em 0;
+            }
+
+            .bar-help summary {
+                cursor: pointer;
+            }
+
+            .bar-help table {
+                margin: 0.4em 0;
+                border-collapse: collapse;
+            }
+
+            .bar-help th,
+            .bar-help td {
+                padding: 0.2em 0.8em 0.2em 0;
+                text-align: left;
+                vertical-align: top;
+            }
+
+            kbd {
+                padding: 0 0.3em;
+                border: 1px solid var(--palette-light);
+                border-radius: 0.3em;
+                background: var(--palette-white);
+                font: inherit;
+                white-space: nowrap;
             }
 
             .status {
@@ -60,9 +90,41 @@ component(
                             >
                             <p class="hint" *if="showDragHint">
                                 Drag it to your bookmarks bar instead. Clicking
-                                it on this page does nothing. Can't see the
-                                bar? Press Ctrl+Shift+B (Cmd+Shift+B on a Mac).
+                                it on this page does nothing.
                             </p>
+                            <p class="bar-help">
+                                <strong>Don't see a bookmarks bar</strong> under
+                                the address bar? {{ barHelp }}
+                            </p>
+                            <details class="bar-help">
+                                <summary>{{ otherBrowsers }}</summary>
+                                <table>
+                                    <tr>
+                                        <th>Browser</th>
+                                        <th>Windows, Linux, Chromebook</th>
+                                        <th>Mac</th>
+                                    </tr>
+                                    <tr>
+                                        <td>Chrome, Edge, Brave</td>
+                                        <td><kbd>Ctrl + Shift + B</kbd></td>
+                                        <td><kbd>⌘ Command + Shift + B</kbd></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Firefox</td>
+                                        <td><kbd>Ctrl + Shift + B</kbd></td>
+                                        <td><kbd>⌘ Command + Shift + B</kbd></td>
+                                    </tr>
+                                    <tr>
+                                        <td>Safari</td>
+                                        <td></td>
+                                        <td>
+                                            View → Show Favorites Bar
+                                            (<kbd>⌘ Command + Shift + B</kbd>)
+                                        </td>
+                                    </tr>
+                                </table>
+                                <p>The same keys hide the bar again.</p>
+                            </details>
                         </li>
                         <li>
                             <button type="button" @click="openScoutbook()">
@@ -84,6 +146,8 @@ component(
     },
     class {
         bookmarkHref = '';
+        barHelp = '';
+        otherBrowsers = '';
         connected = false;
         name = '';
         showDragHint = false;
@@ -93,6 +157,12 @@ component(
         private unsubscribe: (() => void) | null = null;
 
         onInit() {
+            const help = bookmarksBarHelp(navigator.userAgent, navigator.platform);
+
+            this.barHelp = help.text;
+            this.otherBrowsers = help.browser
+                ? 'Not using ' + help.browser + '? The keys for every browser'
+                : 'The keys for every browser';
             this.bookmarkHref = buildBookmarklet(
                 relaySource,
                 location.origin + location.pathname
