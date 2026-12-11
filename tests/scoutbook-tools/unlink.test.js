@@ -91,17 +91,29 @@ describe('the unlink plan', () => {
         );
 
         expect(plan).toEqual([
-            { memberId: '900000011', name: 'Prototype, Kendall', badgeIds: [], badgeNames: [], removeYouth: true, keys: ['900000011:'] },
+            { memberId: '900000011', name: 'Prototype, Kendall', badgeIds: [], badgeNames: [], emptied: true, removeYouth: true, keys: ['900000011:'] },
             {
                 memberId: '900000002',
                 name: 'Sample, Blake',
                 badgeIds: ['7', '20'],
                 badgeNames: ['Animal Science', 'Camping'],
+                emptied: true,
                 removeYouth: true,
                 keys: ['900000002:7', '900000002:20'],
             },
         ]);
         expect(unlinkPlan(entries, new Set())).toEqual([]);
+    });
+
+    test('can leave Scouts on your list with no badges, as Unassign does', () => {
+        const picks = new Set([rowKey('900000002', '20'), rowKey('900000002', '7'), rowKey('900000011', '')]);
+        const plan = unlinkPlan(entries, picks, false);
+
+        expect(plan.map(step => [step.name, step.emptied, step.removeYouth])).toEqual([
+            // Picked from "No badges with you": coming off the list is all there is
+            ['Prototype, Kendall', true, true],
+            ['Sample, Blake', true, false],
+        ]);
     });
 
     test("sends Scoutbook's own bodies", () => {

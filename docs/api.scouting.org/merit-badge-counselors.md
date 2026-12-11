@@ -149,9 +149,9 @@ POST /advancements/v2/meritBadges/counselors/removeFromYouth
 The first takes a single object; the second takes an array.
 
 - **The dashboard's "Remove Youth" dialog** sends one `youths/removeMeritBadges` with every picked youth and badge. Then it sends `removeFromYouth` for the youth whose every linked badge was removed, which takes them off the counselor's list. Youth left with no badges otherwise stay in the profile's `youths[]` with an empty `meritBadgesCounseling`. Read from the app's code on 2026-12-10.
-- **A row's own remove action** sends `youths/removeMeritBadges` for that one badge.
+- **A row's own "Unassign" button** (the dashboard's per-badge lists and class lists) asks "Do you want to stop counseling this Merit Badge for {name}?" and sends `youths/removeMeritBadges` for that one badge. It never sends `removeFromYouth`, so a Scout whose last badge is unassigned stays on the list with no badges.
 - **Answers:** the page counts any 2xx as success. On failure it shows the body's `errorDesc`. If the second call fails, it says "Merit badges were removed, but unassigning the counselor from the youth(s) failed." The success body was not observed.
-- **Scoutbook Tools' Unlink Scouts** sends the same two calls, one Scout at a time.
+- **Scoutbook Tools' Unlink Scouts** sends the same calls, one Scout at a time. An option decides whether a Scout left with no badges also gets `removeFromYouth` (like Remove Youth) or stays on the list (like Unassign).
 
 ## Counselor classes 📦
 

@@ -130,16 +130,28 @@ export interface UnlinkStep {
     name: string;
     badgeIds: string[];
     badgeNames: string[];
+    /** Every badge they have with you is going. */
+    emptied: boolean;
     /**
-     * Every badge they have with you is going, so they come off your list
-     * too, as Scoutbook's own Remove Youth does.
+     * Take them off your list too (removeFromYouth), as Scoutbook's own
+     * Remove Youth does. Its Unassign button never does.
      */
     removeYouth: boolean;
     keys: string[];
 }
 
-/** What to unlink for each Scout with a row picked, in name order. */
-export function unlinkPlan(entries: ScoutEntry[], picked: Set<string>): UnlinkStep[] {
+/**
+ * What to unlink for each Scout with a row picked, in name order. With
+ * takeOffList, a Scout whose every badge is going comes off your list too,
+ * as with Scoutbook's Remove Youth; without it they stay on your list with
+ * no badges, as with its Unassign. A Scout picked from "No badges with you"
+ * comes off your list either way, as that's all there is to do.
+ */
+export function unlinkPlan(
+    entries: ScoutEntry[],
+    picked: Set<string>,
+    takeOffList = true
+): UnlinkStep[] {
     const steps: UnlinkStep[] = [];
 
     for (const entry of entries) {
@@ -152,6 +164,7 @@ export function unlinkPlan(entries: ScoutEntry[], picked: Set<string>): UnlinkSt
                     name: entry.name,
                     badgeIds: [],
                     badgeNames: [],
+                    emptied: true,
                     removeYouth: true,
                     keys: [key],
                 });
@@ -165,12 +178,15 @@ export function unlinkPlan(entries: ScoutEntry[], picked: Set<string>): UnlinkSt
         );
 
         if (badges.length) {
+            const emptied = badges.length === entry.badges.length;
+
             steps.push({
                 memberId: entry.memberId,
                 name: entry.name,
                 badgeIds: badges.map(badge => badge.badgeId),
                 badgeNames: badges.map(badge => badge.name),
-                removeYouth: badges.length === entry.badges.length,
+                emptied,
+                removeYouth: emptied && takeOffList,
                 keys: badges.map(badge => rowKey(entry.memberId, badge.badgeId)),
             });
         }

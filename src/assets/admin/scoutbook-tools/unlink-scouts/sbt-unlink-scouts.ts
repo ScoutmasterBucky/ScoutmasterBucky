@@ -149,6 +149,15 @@ component(
                 font-weight: bold;
             }
 
+            .option {
+                margin: 0.8em 0 0;
+            }
+
+            .option .detail {
+                display: block;
+                margin-left: 1.6em;
+            }
+
             .actions {
                 display: flex;
                 flex-wrap: wrap;
@@ -292,6 +301,23 @@ component(
                         </table>
                     </div>
 
+                    <div class="option" *if="hasRows">
+                        <label>
+                            <input
+                                type="checkbox"
+                                .checked="takeOffList"
+                                .disabled="busy"
+                                @change="setTakeOffList($event.target.checked)"
+                            />
+                            Take Scouts off my list when they have no badges left with me
+                        </label>
+                        <span class="detail">
+                            Ticked, this works like Scoutbook's Remove Youth. Unticked,
+                            it works like its Unassign button, which leaves them on your
+                            list under "No badges with you".
+                        </span>
+                    </div>
+
                     <div class="actions" *if="hasRows">
                         <button
                             type="button"
@@ -324,10 +350,15 @@ component(
                         <ul>
                             <li *for="line of confirmLines">{{ line.text }}</li>
                         </ul>
-                        <p>
+                        <p *if="takeOffList">
                             Scouts left with no badges with you come off your list too, as
                             when you remove a youth in Scoutbook. To counsel them again,
                             link them again.
+                        </p>
+                        <p *if="!takeOffList">
+                            Scouts left with no badges with you stay on your list, as with
+                            Scoutbook's Unassign button. To counsel them again, link them
+                            again.
                         </p>
                         <div class="confirm">
                             <button type="button" class="save" @click="unlink()">
@@ -378,6 +409,7 @@ component(
         shownText = '';
         stopping = false;
         summary = '';
+        takeOffList = true;
         unlinkLabel = 'Unlink';
         private allRows: UnlinkRow[] = [];
         private badge = '';
@@ -492,6 +524,15 @@ component(
             this.renderRows();
         }
 
+        setTakeOffList(on: boolean) {
+            if (this.busy) {
+                return;
+            }
+
+            this.takeOffList = !!on;
+            this.confirming = false;
+        }
+
         clearPicks() {
             this.picked = new Set();
             this.confirming = false;
@@ -501,7 +542,7 @@ component(
         // ----- Unlinking -----
 
         askUnlink() {
-            const steps = unlinkPlan(this.entries, this.picked);
+            const steps = unlinkPlan(this.entries, this.picked, this.takeOffList);
 
             if (!steps.length || this.busy) {
                 return;
@@ -513,7 +554,7 @@ component(
             this.confirmText = `Unlink ${plural(steps.length, 'Scout')}${badges ? ` from ${plural(badges, 'badge')}` : ''}${leaving ? `, taking ${leaving} off your list` : ''}?`;
             this.confirmLines = steps.map(step => ({
                 text: step.badgeIds.length
-                    ? `${step.name}: ${listNames(step.badgeNames)}${step.removeYouth ? ', then off your list' : ''}`
+                    ? `${step.name}: ${listNames(step.badgeNames)}${step.removeYouth ? ', then off your list' : step.emptied ? ' (stays on your list with no badges)' : ''}`
                     : `${step.name}: no badges with you, so off your list`,
                 cls: '',
             }));
@@ -532,7 +573,7 @@ component(
 
         /** Unlinks each Scout on their own, in name order. */
         async unlink() {
-            const steps = unlinkPlan(this.entries, this.picked);
+            const steps = unlinkPlan(this.entries, this.picked, this.takeOffList);
 
             if (!steps.length || this.busy) {
                 return;
@@ -607,7 +648,7 @@ component(
                     this.setStates(step.keys, 'unlinked', '');
                     results.push({
                         text: step.badgeIds.length
-                            ? `${step.name}: unlinked from ${listNames(step.badgeNames)}${step.removeYouth ? ', and taken off your list' : ''}.`
+                            ? `${step.name}: unlinked from ${listNames(step.badgeNames)}${step.removeYouth ? ', and taken off your list' : step.emptied ? '; still on your list with no badges' : ''}.`
                             : `${step.name}: taken off your list.`,
                         cls: '',
                     });
