@@ -3,7 +3,12 @@
  * and which of your other badges a Scout could be linked to you for.
  */
 import { isFinished } from '../merit-badge-signoff/class-roster';
-import { dateOnly, findArray, type CounselorBadge } from '../merit-badge-signoff/setup-data';
+import {
+    dateOnly,
+    findArray,
+    isNotStarted,
+    type CounselorBadge,
+} from '../merit-badge-signoff/setup-data';
 
 /** One badge a Scout is linked to you for, from the counselor profile. */
 export interface ScoutBadge {
@@ -13,6 +18,8 @@ export interface ScoutBadge {
     version: string;
     versionId: string;
     finished: boolean;
+    /** Linked, but nothing recorded yet, so on no version. */
+    notStarted: boolean;
 }
 
 export interface ScoutEntry {
@@ -84,6 +91,7 @@ export function scoutsWithBadges(profile: unknown): ScoutEntry[] {
                     version: text(entry.version),
                     versionId: text(entry.versionId),
                     finished: isFinished(status),
+                    notStarted: isNotStarted(entry.status, entry.versionId),
                 };
             })
             .filter(badge => badge.badgeId)
@@ -172,7 +180,7 @@ export function linkOptions(
                 badgeId: badge.id,
                 name: badge.name,
                 note: onRecord
-                    ? `${onRecord.status || 'Started'}${onRecord.version ? `, ${onRecord.version} requirements` : ''}, no counselor yet`
+                    ? `${onRecord.status || 'Not started'}${onRecord.version ? `, ${onRecord.version} requirements` : ''}, no counselor yet`
                     : '',
             });
         }

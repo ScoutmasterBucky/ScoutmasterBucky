@@ -6,7 +6,9 @@
 import type { ApiResponse } from '../bridge-client';
 import { readOutcome } from '../write-outcome';
 import type { RequirementNode } from './requirement-tree';
-import { dateOnly, findArray, linkedEntries } from './setup-data';
+import { dateOnly, findArray, isNotStarted, linkedEntries } from './setup-data';
+
+export { isNotStarted };
 import { MEMBER_ID, type PastedScout } from './paste-parser';
 
 export interface Column {
@@ -51,6 +53,8 @@ export interface LinkedYouth {
     versionId: string;
     version: string;
     status: string;
+    /** Linked, but the badge isn't started, so it's on no version yet. */
+    notStarted: boolean;
 }
 
 export interface ClassScout {
@@ -62,6 +66,11 @@ export interface ClassScout {
     versionId: string;
     version: string;
     status: string;
+    /**
+     * The badge isn't started, so the Scout goes with whichever version is
+     * chosen, as in Scoutbook's Bulk Entry. Signing off starts it on that one.
+     */
+    notStarted: boolean;
     /** Scoutbook's message, for the assigned and notFound sections. */
     message: string;
     progress: 'unknown' | 'loading' | 'loaded' | 'failed';
@@ -164,6 +173,7 @@ export function linkedYouths(
             versionId: String(entry.versionId ?? ''),
             version: String(entry.version ?? ''),
             status: String(entry.status ?? ''),
+            notStarted: isNotStarted(entry.status, entry.versionId),
         });
     }
 
@@ -177,6 +187,7 @@ export function placeScout(
     versionId: string
 ): ClassScout {
     const youth = linked.get(scout.memberId);
+    const notStarted = !!youth?.notStarted;
 
     return {
         memberId: scout.memberId,
@@ -187,12 +198,13 @@ export function placeScout(
             ? 'unlinked'
             : isFinished(youth.status)
               ? 'finished'
-              : youth.versionId === versionId
+              : notStarted || youth.versionId === versionId
                 ? 'ready'
                 : 'version',
-        versionId: youth?.versionId || '',
-        version: youth?.version || '',
-        status: youth?.status || '',
+        versionId: notStarted ? versionId : youth?.versionId || '',
+        version: notStarted ? '' : youth?.version || '',
+        status: notStarted ? 'Not started' : youth?.status || '',
+        notStarted,
         message: '',
         progress: 'unknown',
         allRecorded: false,
@@ -282,6 +294,23 @@ export function recordedRequirements(body: unknown): Recorded {
         completed,
         approved,
     };
+}
+
+/**
+ * Whether a Scout's record for a badge (the same GET) shows it not started:
+ * no status or no version, and no requirement with anything recorded. The
+ * last part is a guard, so existing progress is never hidden.
+ */
+export function recordNotStarted(body: unknown): boolean {
+    const record = body as any;
+
+    if (!isNotStarted(record?.status, record?.versionId)) {
+        return false;
+    }
+
+    const recorded = recordedRequirements(body);
+
+    return !recorded.all && !recorded.completed.size && !recorded.approved.size;
 }
 
 /** A Scout's record as read for the grid, by userId. */
@@ -679,22 +708,15 @@ export type EditResult =
     | { problem: string };
 
 /**
- * Fixes a typo in one Scout's last name or member ID, keeping their place in
- * the class. Spaces and dashes in the member ID are dropped, so "123 456-789"
- * works.
+ * Tidies a typed last name and member ID, or says what's wrong with them.
+ * Spaces and dashes in the member ID are dropped, so "123 456-789" works.
  */
-export function editScout(
-    roster: PastedScout[],
-    memberId: string,
-    change: { lastName: string; memberId: string }
-): EditResult {
+export function checkScoutDetails(change: {
+    lastName: string;
+    memberId: string;
+}): { scout: PastedScout } | { problem: string } {
     const lastName = change.lastName.trim().replace(/\s+/g, ' ');
-    const newId = change.memberId.replace(/[\s-]+/g, '');
-    const index = roster.findIndex(scout => scout.memberId === memberId);
-
-    if (index < 0) {
-        return { problem: "That Scout isn't in the class any more." };
-    }
+    const memberId = change.memberId.replace(/[\s-]+/g, '');
 
     if (!lastName) {
         return { problem: 'Enter their last name.' };
@@ -704,19 +726,42 @@ export function editScout(
         return { problem: "A last name can't have digits in it." };
     }
 
-    if (!MEMBER_ID.test(newId)) {
+    if (!MEMBER_ID.test(memberId)) {
         return { problem: 'A member ID is all digits, usually 7 to 10 of them.' };
     }
 
-    const other = roster.find((scout, i) => i !== index && scout.memberId === newId);
+    return { scout: { memberId, lastName } };
+}
+
+/**
+ * Fixes a typo in one Scout's last name or member ID, keeping their place in
+ * the class. See checkScoutDetails for the checks.
+ */
+export function editScout(
+    roster: PastedScout[],
+    memberId: string,
+    change: { lastName: string; memberId: string }
+): EditResult {
+    const index = roster.findIndex(scout => scout.memberId === memberId);
+
+    if (index < 0) {
+        return { problem: "That Scout isn't in the class any more." };
+    }
+
+    const checked = checkScoutDetails(change);
+
+    if ('problem' in checked) {
+        return checked;
+    }
+
+    const scout = checked.scout;
+    const other = roster.find((item, i) => i !== index && item.memberId === scout.memberId);
 
     if (other) {
         return {
-            problem: `Member ID ${newId} is already in the class, as ${other.lastName}.`,
+            problem: `Member ID ${scout.memberId} is already in the class, as ${other.lastName}.`,
         };
     }
-
-    const scout = { memberId: newId, lastName };
 
     return { roster: roster.map((item, i) => (i === index ? scout : item)), scout };
 }

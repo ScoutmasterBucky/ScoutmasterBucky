@@ -3,7 +3,8 @@
  * and see their record requirement by requirement, with anything that looks
  * wrong called out (most often "Approved" used instead of "Counselor
  * Approved"). Requirements can be marked completed or counselor approved
- * here, then saved one at a time.
+ * here, then saved one at a time. A Scout not linked to you for the badge
+ * yet can be linked from the Scout step.
  *
  * Other tools embed it with `.preset` (a badge and a Scout) to show one
  * record without the pickers. It emits `saving` (true or false) around saves.
@@ -14,9 +15,14 @@ import type { BadgeChoice } from '../sbt-badge-picker';
 import { api } from '../scoutbook-api';
 import { debugMode } from '../debug';
 import { plural, why } from '../text';
+import { badgeVersions, defaultVersion, today } from '../merit-badge-signoff/setup-data';
 import {
+    checkScoutDetails,
+    linkBody,
     linkedYouths,
+    linkOutcomes,
     recordedRequirements,
+    recordNotStarted,
     type LinkedYouth,
     type Recorded,
 } from '../merit-badge-signoff/class-roster';
@@ -190,6 +196,35 @@ component(
 
             .scout .detail {
                 font-size: 0.85em;
+            }
+
+            details.link-new {
+                margin: 0.8em 0 0.3em;
+                padding: 0.4em 0.8em;
+                border-left: 4px solid var(--palette-light);
+                background: var(--palette-soft-background);
+            }
+
+            details.link-new summary {
+                font-weight: bold;
+                cursor: pointer;
+            }
+
+            .link-form {
+                display: flex;
+                flex-wrap: wrap;
+                align-items: center;
+                gap: 0.4em 1em;
+                margin: 0.5em 0;
+            }
+
+            .link-form input {
+                margin-left: 0.3em;
+                font: inherit;
+            }
+
+            .link-form .save {
+                font-weight: bold;
             }
 
             .chosen {
@@ -436,13 +471,41 @@ component(
                         </div>
                         <button
                             type="button"
-                            *if="scouts.length > 1"
                             .disabled="saving"
                             @click="changeScout()"
                         >
-                            Choose a different Scout
+                            {{ scouts.length > 1 ? 'Choose a different Scout' : 'Link another Scout' }}
                         </button>
                     </div>
+                    <details class="link-new" *if="choosingScout" .open="linkOpen">
+                        <summary>Link another Scout to you for {{ badgeName }}</summary>
+                        <form class="link-form" @submit="linkScout($event)">
+                            <label>
+                                Last name
+                                <input name="lastName" autocomplete="off" spellcheck="false" />
+                            </label>
+                            <label>
+                                Member ID
+                                <input
+                                    name="memberId"
+                                    inputmode="numeric"
+                                    autocomplete="off"
+                                    size="12"
+                                />
+                            </label>
+                            <button type="submit" class="save" .disabled="linking">
+                                {{ linking ? 'Linking…' : 'Link to you for ' + badgeName }}
+                            </button>
+                        </form>
+                        <p class="note">
+                            Scoutbook checks the member ID against the last name, so
+                            both must match the Scout's record.
+                        </p>
+                        <p class="problem" *if="linkProblem">{{ linkProblem }}</p>
+                    </details>
+                    <p class="outcome {{ linkOutcomeCls }}" *if="linkOutcome">
+                        {{ linkOutcome }}
+                    </p>
                 </div>
 
                 <p *if="loadingText">{{ loadingText }}</p>
@@ -597,7 +660,14 @@ component(
     class {
         claims: Claims | null = null;
         preset: ProgressPreset | null = null;
+        badgeName = '';
         canRetry = false;
+        // Linking another Scout
+        linking = false;
+        linkOpen = false;
+        linkOutcome = '';
+        linkOutcomeCls = '';
+        linkProblem = '';
         choosingScout = true;
         chosenScout: ScoutButton | null = null;
         findings: Finding[] = [];
@@ -711,6 +781,10 @@ component(
             this.scouts = [];
             this.scoutNote = '';
             this.showScouts = !!choice;
+            this.badgeName = choice?.badgeName || '';
+            this.linkOutcome = '';
+            this.linkProblem = '';
+            this.linkOpen = false;
             this.clearRecord();
 
             if (!choice) {
@@ -741,8 +815,8 @@ component(
                         .join(', ');
                     const detail = [
                         youth.memberId,
-                        versionText(youth.version),
-                        youth.status,
+                        youth.notStarted ? 'not started yet' : versionText(youth.version),
+                        youth.notStarted ? '' : youth.status,
                     ]
                         .filter(Boolean)
                         .join(' · ');
@@ -757,7 +831,8 @@ component(
                 });
 
             if (!this.scouts.length) {
-                this.scoutNote = `No Scouts are linked to you for ${choice.badgeName}.`;
+                this.scoutNote = `No Scouts are linked to you for ${choice.badgeName} yet.`;
+                this.linkOpen = true;
             }
 
             this.showChosenScout();
@@ -780,6 +855,107 @@ component(
 
             this.choosingScout = true;
             this.chosenScout = null;
+            this.linkOpen = this.scouts.length < 2;
+        }
+
+        /**
+         * Links a Scout to you for this badge, then opens their record. On a
+         * refusal the typed details stay, so a typo can be fixed and sent again.
+         */
+        async linkScout(event: SubmitEvent) {
+            event.preventDefault();
+
+            const choice = this.choice;
+            const form = event.target as HTMLFormElement;
+            const value = (name: string) =>
+                (form.elements.namedItem(name) as HTMLInputElement | null)?.value || '';
+
+            if (!choice || this.linking || this.saving) {
+                return;
+            }
+
+            const checked = checkScoutDetails({
+                lastName: value('lastName'),
+                memberId: value('memberId'),
+            });
+
+            this.linkOutcome = '';
+
+            if ('problem' in checked) {
+                this.linkProblem = checked.problem;
+
+                return;
+            }
+
+            const scout = checked.scout;
+
+            this.linkProblem = '';
+
+            if (this.linked.has(scout.memberId)) {
+                await this.pickScout(scout.memberId);
+                this.linkOutcome = `Member ID ${scout.memberId} is already linked to you for ${choice.badgeName}, so here is their record.`;
+                this.linkOutcomeCls = '';
+
+                return;
+            }
+
+            this.linking = true;
+            this.lockCls = 'locked';
+            const response = await api.assignToYouth(
+                linkBody(choice.memberId, choice.badgeId, [scout])
+            );
+            const outcome = linkOutcomes(response.body, [scout.memberId]).get(
+                scout.memberId
+            );
+            const unanswered =
+                !outcome &&
+                (!response.status || response.status === 401 || response.status >= 500);
+            const refused = (outcome ? !outcome.processed : !response.ok) && !unanswered;
+
+            if (refused) {
+                this.linking = false;
+                this.lockCls = '';
+                this.linkProblem = `Scoutbook refused to link them: ${outcome?.message || why(response)}. Check the last name and member ID, fix any typo, and try again.`;
+
+                return;
+            }
+
+            // Read who is linked again, even with no answer: it may have worked
+            const profile = await api.counselorProfile(choice.memberId);
+
+            this.linking = false;
+            this.lockCls = '';
+
+            if (choice !== this.choice) {
+                return;
+            }
+
+            if (profile.ok) {
+                this.setBadge({ ...choice, profile });
+            }
+
+            const youth = this.linked.get(scout.memberId);
+
+            if (youth) {
+                if (this.memberId !== scout.memberId) {
+                    await this.pickScout(scout.memberId);
+                }
+
+                this.linkOutcome = `Linked ${[youth.firstName, youth.lastName].filter(Boolean).join(' ')} to you for ${choice.badgeName}.`;
+                this.linkOutcomeCls = '';
+
+                return;
+            }
+
+            if (unanswered) {
+                this.linkOutcome = `Scoutbook didn't answer (${why(response)}), so ${scout.lastName} may or may not be linked.`;
+            } else if (!profile.ok) {
+                this.linkOutcome = `Scoutbook said yes, but your linked Scouts couldn't be read again (${why(profile)}), so ${scout.lastName} isn't listed yet.`;
+            } else {
+                this.linkOutcome = `Scoutbook said yes, but ${scout.lastName} (member ID ${scout.memberId}) doesn't show as linked yet. Try choosing the badge again in a minute.`;
+            }
+
+            this.linkOutcomeCls = 'bad';
         }
 
         async pickScout(memberId: string) {
@@ -819,7 +995,27 @@ component(
                 return;
             }
 
-            const versionId = String(record.body.versionId || youth.versionId || '');
+            // A badge not started yet is on no version: show the current one,
+            // which the first sign-off starts it on (as Scoutbook's Bulk Entry)
+            const notStarted = recordNotStarted(record.body);
+            let versionId = String(record.body.versionId || youth.versionId || '');
+            let shownAs = '';
+
+            if (notStarted) {
+                const current = await this.currentVersion(choice);
+
+                if (token !== this.token) {
+                    return;
+                }
+
+                if (current) {
+                    versionId = current.versionId;
+                    shownAs = `${current.year} requirements, the current version`;
+                } else {
+                    shownAs = 'requirements version Scoutbook named for it';
+                }
+            }
+
             const tree = await this.loadTree(choice.badgeId, versionId);
 
             if (token !== this.token) {
@@ -832,7 +1028,7 @@ component(
                 return;
             }
 
-            this.showReport(record, youth, tree);
+            this.showReport(record, youth, tree, versionId, shownAs);
         }
 
         retry() {
@@ -844,6 +1040,23 @@ component(
             } else {
                 this.setBadge(this.choice);
             }
+        }
+
+        /** The badge's current requirements version, from the catalog. */
+        private async currentVersion(
+            choice: BadgeChoice
+        ): Promise<{ versionId: string; year: string } | null> {
+            const catalog = await choice.catalog();
+
+            if (!catalog.ok) {
+                return null;
+            }
+
+            const versions = badgeVersions(catalog.body, choice.badgeId, today());
+            const versionId = defaultVersion(versions);
+            const found = versions.find(version => version.versionId === versionId);
+
+            return found ? { versionId: found.versionId, year: found.year } : null;
         }
 
         private async loadTree(
@@ -881,10 +1094,17 @@ component(
             return tree;
         }
 
+        /**
+         * Shows the record. notStartedAs describes the version shown for a
+         * badge not started yet ("2026 requirements, the current version"),
+         * or is '' for one that is started.
+         */
         private showReport(
             record: ApiResponse,
             youth: LinkedYouth,
-            tree: RequirementNode[]
+            tree: RequirementNode[],
+            versionId: string,
+            notStartedAs: string
         ) {
             const report = progressReport(tree, record.body, [
                 String(this.claims?.uid ?? ''),
@@ -892,10 +1112,15 @@ component(
             ]);
 
             this.summaryRows = [
-                { name: 'Status', value: report.status || youth.status },
+                {
+                    name: 'Status',
+                    value: notStartedAs ? 'Not started' : report.status || youth.status,
+                },
                 {
                     name: 'Requirements version',
-                    value: versionText(report.version || youth.version),
+                    value: notStartedAs
+                        ? `None yet. Shown with the ${notStartedAs}.`
+                        : versionText(report.version || youth.version),
                 },
                 { name: 'Started', value: report.started },
                 { name: 'Completed', value: report.completed },
@@ -904,9 +1129,17 @@ component(
                 { name: 'Leader signed', value: describe(report.leaderSigned) },
                 { name: 'Awarded', value: describe(report.awarded) },
             ].map(row => ({ ...row, value: row.value || '—' }));
-            this.findings = report.findings;
+            this.findings = notStartedAs
+                ? [
+                      {
+                          level: 'info',
+                          text: `This badge isn't started yet, so it's on no requirements version. Shown with the ${notStartedAs}; the first sign-off starts the badge on them.`,
+                      },
+                      ...report.findings,
+                  ]
+                : report.findings;
             this.youth = youth;
-            this.versionId = String(record.body?.versionId || youth.versionId || '');
+            this.versionId = versionId;
             this.reportLines = report.lines;
             this.recorded = recordedRequirements(record.body);
             this.editable = !this.recorded.all && report.lines.some(line => {

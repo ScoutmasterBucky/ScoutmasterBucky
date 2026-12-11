@@ -63,10 +63,14 @@ const ROLES = [
  * Made-up Scouts and the badges they're linked to you for, with each badge's
  * status. Member IDs start with 9 to stand out as fake.
  */
-const SCOUTS: [number, string, string, [number, number, string, string][]][] = [
+type LinkedBadge = [number, number | null, string | null, string | null];
+
+const SCOUTS: [number, string, string, LinkedBadge[]][] = [
     [1, 'Avery', 'Example', [[7, 415, '2025', 'Started']]],
     [2, 'Blake', 'Sample', [[7, 415, '2025', 'Started'], [20, 382, '2024', 'Started']]],
-    [3, 'Casey', 'Testcase', [[7, 347, '2023', 'Started']]],
+    // Camping is linked but not started: Scoutbook gives it no version or
+    // status until something is recorded, as with any newly linked badge
+    [3, 'Casey', 'Testcase', [[7, 347, '2023', 'Started'], [20, null, null, null]]],
     [4, 'Devon', 'Placeholder', [[20, 382, '2024', 'Started']]],
     [5, 'Emery', 'Van Demo', [[135, 143, '2013', 'Awarded']]],
     [6, 'Finley', 'Mockup', [[20, 382, '2024', 'Started']]],
@@ -99,13 +103,6 @@ const OTHER_BADGES: Record<number, [number, string, string, string, number | nul
     5: [[7, 'Animal Science', '2023', 'Awarded', 8000003]],
 };
 const UNREADABLE = new Set([9000006]);
-
-/** Each demo badge's current version, given to newly linked Scouts. */
-const CURRENT_VERSION: Record<number, [number, string]> = {
-    7: [415, '2025'],
-    20: [382, '2024'],
-    135: [143, '2013'],
-};
 
 const BADGE_NAMES: Record<number, string> = {
     7: 'Animal Science',
@@ -143,8 +140,8 @@ const COUNSELOR_PROFILE = {
             meritBadgeId,
             meritBadgeName: BADGE_NAMES[meritBadgeId],
             status,
-            statusId: STATUS_IDS[status] ?? 1,
-            version: Number(version),
+            statusId: status ? (STATUS_IDS[status] ?? 1) : null,
+            version: version ? Number(version) : null,
             versionId,
         })),
     })),
@@ -261,6 +258,7 @@ function saveRequirements(badgeId: string, body: unknown): ApiResponse {
             const writes = WRITES.get(key) || new Map();
 
             WRITES.set(key, writes);
+            startBadge(String(element.userId), badgeId, String(element.versionId));
 
             return {
                 userId: element.userId,
@@ -276,6 +274,34 @@ function saveRequirements(badgeId: string, body: unknown): ApiResponse {
     );
 }
 
+/** One version of a badge, from the catalog fixture. */
+function catalogVersion(badgeId: string, versionId: string): any {
+    const catalog = (fixtures.catalog as any).meritBadges.find(
+        (item: any) => String(item.id) === badgeId
+    );
+
+    return catalog?.versions?.find((item: any) => String(item.versionId) === versionId);
+}
+
+function linkedEntry(userId: string, badgeId: string) {
+    const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
+
+    return youth?.meritBadgesCounseling.find(item => String(item.meritBadgeId) === badgeId);
+}
+
+/** The first sign-off starts a badge that isn't started, on that version. */
+function startBadge(userId: string, badgeId: string, versionId: string) {
+    const entry = linkedEntry(userId, badgeId);
+    const version = catalogVersion(badgeId, versionId);
+
+    if (entry && !entry.status && version) {
+        entry.status = 'Started';
+        entry.statusId = STATUS_IDS.Started;
+        entry.versionId = Number(version.versionId);
+        entry.version = Number(version.version);
+    }
+}
+
 function youthRecord(userId: string, badgeId: string): ApiResponse {
     const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
     const entry = youth?.meritBadgesCounseling.find(
@@ -284,6 +310,19 @@ function youthRecord(userId: string, badgeId: string): ApiResponse {
 
     if (!youth || !entry) {
         return respond(403, { errorDesc: 'This Scout is not linked to you' });
+    }
+
+    if (!entry.status) {
+        // Linked but not started: no version, no status, nothing recorded
+        return respond(200, {
+            id: Number(badgeId),
+            versionId: null,
+            version: null,
+            status: null,
+            dateStarted: '',
+            dateCompleted: '',
+            requirements: [],
+        });
     }
 
     const found = (fixtures.requirements as Record<string, any>)[
@@ -418,16 +457,16 @@ function assignToYouth(body: unknown): ApiResponse {
             COUNSELOR_PROFILE.youths.push(youth);
         }
 
+        // Like Scoutbook, linking doesn't start the badge: no version or
+        // status until something is recorded
         if (!youth.meritBadgesCounseling.some(entry => entry.meritBadgeId === badgeId)) {
-            const [versionId, version] = CURRENT_VERSION[badgeId] || [0, ''];
-
             youth.meritBadgesCounseling.push({
                 meritBadgeId: badgeId,
                 meritBadgeName: BADGE_NAMES[badgeId],
-                status: 'Started',
-                statusId: STATUS_IDS.Started,
-                version: Number(version),
-                versionId,
+                status: null,
+                statusId: null,
+                version: null,
+                versionId: null,
             });
         }
 
@@ -448,10 +487,10 @@ function youthBadges(userId: string): ApiResponse {
     const mine = youth.meritBadgesCounseling.map(entry => ({
         id: entry.meritBadgeId,
         name: entry.meritBadgeName,
-        version: String(entry.version),
-        versionId: String(entry.versionId),
+        version: entry.version === null ? null : String(entry.version),
+        versionId: entry.versionId === null ? null : String(entry.versionId),
         status: entry.status,
-        dateStarted: '2026-09-01',
+        dateStarted: entry.status ? '2026-09-01' : '',
         assignedCounselorUserId: DEMO_CLAIMS.uid,
         awardedDate: entry.status === 'Awarded' ? '2026-10-15' : null,
     }));
@@ -473,16 +512,8 @@ function youthBadges(userId: string): ApiResponse {
 
 /** Moves a Scout's badge to another version, as the version picker does. */
 function changeVersion(userId: string, badgeId: string, body: any): ApiResponse {
-    const youth = COUNSELOR_PROFILE.youths.find(item => String(item.userId) === userId);
-    const entry = youth?.meritBadgesCounseling.find(
-        item => String(item.meritBadgeId) === badgeId
-    );
-    const catalog = (fixtures.catalog as any).meritBadges.find(
-        (item: any) => String(item.id) === badgeId
-    );
-    const version = catalog?.versions?.find(
-        (item: any) => String(item.versionId) === String(body?.versionId)
-    );
+    const entry = linkedEntry(userId, badgeId);
+    const version = catalogVersion(badgeId, String(body?.versionId));
 
     if (!entry) {
         return respond(403, { errorDesc: 'This Scout is not linked to you' });

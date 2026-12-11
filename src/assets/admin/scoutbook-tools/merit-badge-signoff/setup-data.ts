@@ -25,10 +25,27 @@ export interface BadgeVersion {
 
 export interface LinkedSummary {
     total: number;
+    /** Started badges, by requirements version. */
     byVersion: { versionId: string; year: string; count: number }[];
+    /** Linked, but the badge isn't started, so it's on no version yet. */
+    notStarted: number;
 }
 
 const COUNSELOR = /merit\s*badge\s*counsel/i;
+
+/**
+ * Whether a Scout's badge hasn't been started. Scoutbook's own Bulk Entry
+ * shows "Not Started" when the Scout's record for the badge has no status or
+ * no version, and lists such a Scout under whichever version is chosen. A
+ * badge a counselor was just linked to can be like that until something is
+ * recorded, so its version (if any) means nothing yet.
+ */
+export function isNotStarted(status: unknown, versionId: unknown): boolean {
+    const text = String(status ?? '').trim();
+    const version = String(versionId ?? '').trim();
+
+    return !text || /not\s*started/i.test(text) || !version || version === '0';
+}
 
 /** Today as YYYY-MM-DD in local time. */
 export function today(now = new Date()): string {
@@ -306,8 +323,16 @@ export function linkedSummary(source: unknown, badgeId: string): LinkedSummary {
     const byVersion = new Map<string, { versionId: string; year: string; count: number }>();
     let total = 0;
 
+    let notStarted = 0;
+
     for (const { entry } of linkedEntries(source, badgeId)) {
         total += 1;
+
+        if (isNotStarted(entry.status, entry.versionId)) {
+            notStarted += 1;
+            continue;
+        }
+
         const versionId = String(entry.versionId ?? '');
         const group = byVersion.get(versionId) || {
             versionId,
@@ -321,5 +346,6 @@ export function linkedSummary(source: unknown, badgeId: string): LinkedSummary {
     return {
         total,
         byVersion: [...byVersion.values()].sort((a, b) => b.count - a.count),
+        notStarted,
     };
 }

@@ -19,6 +19,8 @@ const profile = {
             meritBadgesCounseling: [
                 { meritBadgeId: 20, meritBadgeName: 'Camping', status: 'Started', version: 2024, versionId: 382 },
                 { meritBadgeId: 7, meritBadgeName: 'Animal Science', status: 'Counselor Approved', version: 2025, versionId: 415 },
+                // Just linked, so not started: no version or status yet
+                { meritBadgeId: 30, meritBadgeName: 'Communication', versionId: null, version: null, statusId: null, status: null },
             ],
         },
         {
@@ -47,8 +49,9 @@ describe('the Scouts linked to you', () => {
     test('are sorted by name, with badges sorted and finished ones marked', () => {
         expect(scouts.map(scout => scout.name)).toEqual(['Example, Avery', 'Sample, Blake']);
         expect(scouts[1].badges).toEqual([
-            { badgeId: '7', name: 'Animal Science', status: 'Counselor Approved', version: '2025', versionId: '415', finished: true },
-            { badgeId: '20', name: 'Camping', status: 'Started', version: '2024', versionId: '382', finished: false },
+            { badgeId: '7', name: 'Animal Science', status: 'Counselor Approved', version: '2025', versionId: '415', finished: true, notStarted: false },
+            { badgeId: '20', name: 'Camping', status: 'Started', version: '2024', versionId: '382', finished: false, notStarted: false },
+            { badgeId: '30', name: 'Communication', status: '', version: '', versionId: '', finished: false, notStarted: true },
         ]);
         expect(scouts[0].badges).toEqual([]);
     });
@@ -108,4 +111,12 @@ test('lists names the way a sentence does', () => {
     expect(listNames(['Camping'])).toBe('Camping');
     expect(listNames(['Camping', 'Chess'])).toBe('Camping and Chess');
     expect(listNames(['Camping', 'Chess', 'Cooking'])).toBe('Camping, Chess and Cooking');
+});
+
+test('a badge on their record with no status reads as not started', () => {
+    const theirs = theirBadges([{ id: 135, name: 'Chess', version: null, versionId: null, status: null, assignedCounselorUserId: null }]);
+
+    expect(linkOptions([{ id: '135', name: 'Chess', active: true }], { badges: [] }, theirs, '1000001').choices).toEqual([
+        { badgeId: '135', name: 'Chess', note: 'Not started, no counselor yet' },
+    ]);
 });

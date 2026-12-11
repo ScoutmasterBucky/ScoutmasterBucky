@@ -7,6 +7,7 @@ import {
     counselorRegistrations,
     dateOnly,
     defaultVersion,
+    isNotStarted,
     linkedSummary,
 } from '../../src/assets/admin/scoutbook-tools/merit-badge-signoff/setup-data.ts';
 import {
@@ -142,21 +143,36 @@ describe('setup data', () => {
     test('linked Scouts are counted by version for one badge', () => {
         const dashboard = {
             youths: [
-                { memberId: 1, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 20, version: '2026' }] },
-                { memberId: 2, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 10, version: '2019' }] },
-                { memberId: 3, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 20, version: '2026' }, { meritBadgeId: 7 }] },
+                { memberId: 1, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 20, version: '2026', status: 'Started' }] },
+                { memberId: 2, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 10, version: '2019', status: 'Started' }] },
+                { memberId: 3, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: 20, version: '2026', status: 'Leader Signed' }, { meritBadgeId: 7 }] },
                 { memberId: 4, meritBadgesCounseling: [{ meritBadgeId: 7 }] },
+                // Just linked: Scoutbook gives it no version or status yet
+                { memberId: 5, meritBadgesCounseling: [{ meritBadgeId: 3, versionId: null, version: null, statusId: null, status: null }] },
             ],
         };
 
         expect(linkedSummary(dashboard, '3')).toEqual({
-            total: 3,
+            total: 4,
             byVersion: [
                 { versionId: '20', year: '2026', count: 2 },
                 { versionId: '10', year: '2019', count: 1 },
             ],
+            notStarted: 1,
         });
-        expect(linkedSummary(null, '3')).toEqual({ total: 0, byVersion: [] });
+        expect(linkedSummary(null, '3')).toEqual({ total: 0, byVersion: [], notStarted: 0 });
+    });
+
+    test('a badge with no version or no status is not started, as in Bulk Entry', () => {
+        expect(isNotStarted(null, null)).toBe(true);
+        expect(isNotStarted(undefined, undefined)).toBe(true);
+        expect(isNotStarted('Not Started', 464)).toBe(true);
+        expect(isNotStarted('', 464)).toBe(true);
+        expect(isNotStarted('Started', null)).toBe(true);
+        expect(isNotStarted('Started', 0)).toBe(true);
+        expect(isNotStarted('Started', 464)).toBe(false);
+        expect(isNotStarted('Leader Signed', '353')).toBe(false);
+        expect(isNotStarted('Awarded', 372)).toBe(false);
     });
 });
 

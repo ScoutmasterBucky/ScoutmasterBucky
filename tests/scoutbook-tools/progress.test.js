@@ -289,6 +289,7 @@ describe('the Scouts linked to a counselor', () => {
         expect(linkedSummary(profile, '42')).toEqual({
             total: 2,
             byVersion: [{ versionId: '464', year: '2026', count: 2 }],
+            notStarted: 0,
         });
     });
 });
@@ -325,12 +326,14 @@ describe('the counselor dashboard', () => {
                 versionId: '464',
                 version: '2026',
                 status: 'Started',
+                notStarted: false,
             },
         ]);
         expect(linkedYouths(dashboard, '7').size).toBe(0);
         expect(linkedSummary(dashboard, '42')).toEqual({
             total: 1,
             byVersion: [{ versionId: '464', year: '2026', count: 1 }],
+            notStarted: 0,
         });
     });
 });

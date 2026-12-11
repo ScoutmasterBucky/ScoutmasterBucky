@@ -34,6 +34,7 @@ import {
     dropLocked,
     editScout,
     EDITABLE,
+    recordNotStarted,
     gridColumns,
     isFinished,
     isLocked,
@@ -2055,14 +2056,22 @@ component(
                     }
 
                     // The record names the version it's on; ticks are only
-                    // safe when that's the version the grid shows
+                    // safe when that's the version the grid shows. A badge
+                    // not started yet is on no version, and has nothing
+                    // recorded, whatever version it names.
                     const onVersion = String(response.body?.versionId ?? '');
+                    const notStarted = response.ok && recordNotStarted(response.body);
                     let record: RecordState;
 
                     if (!response.ok) {
                         record = {
                             progress: 'failed',
                             message: `Couldn't read their record (${why(response)}).`,
+                        };
+                    } else if (notStarted) {
+                        record = {
+                            progress: 'loaded',
+                            recorded: { all: false, completed: new Set(), approved: new Set() },
                         };
                     } else if (onVersion && onVersion !== item.versionId) {
                         record = {
@@ -2330,16 +2339,17 @@ component(
             this.linkedChoices = youths.map(youth => {
                 const already = inClass.has(youth.memberId);
                 const finished = isFinished(youth.status);
-                const version =
-                    youth.versionId === this.versionId
-                        ? 'this version'
-                        : `${youth.version || 'unknown'} requirements`;
+                const version = youth.notStarted
+                    ? ''
+                    : youth.versionId === this.versionId
+                      ? 'this version'
+                      : `${youth.version || 'unknown'} requirements`;
 
                 return {
                     memberId: youth.memberId,
                     name: nameOf(youth),
                     detail: [
-                        youth.status || 'no status',
+                        youth.notStarted ? 'not started yet' : youth.status || 'no status',
                         version,
                         already ? 'already in the class' : '',
                         finished && !already ? 'nothing left to sign off' : '',
@@ -2403,6 +2413,10 @@ component(
 
                 return `${group.count} on ${name}`;
             });
+
+            if (summary.notStarted) {
+                parts.push(`${summary.notStarted} not started yet`);
+            }
 
             return `${plural(summary.total, 'Scout is', 'Scouts are')} linked to you for this badge: ${parts.join(', ')}.`;
         }

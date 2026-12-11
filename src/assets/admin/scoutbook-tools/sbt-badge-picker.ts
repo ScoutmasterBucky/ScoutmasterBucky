@@ -209,6 +209,7 @@ component(
         private memberId = '';
         private registrationKey = '';
         private token = 0;
+        private announceToken = 0;
 
         onInit() {
             this.claimsChanged();
@@ -343,8 +344,13 @@ component(
             this.badgeNote = this.badgeNote.trim();
         }
 
-        /** Tells the tool about the current choice, once per change. */
-        private announce() {
+        /**
+         * Tells the tool about the current choice, once per change. The
+         * profile is asked for again first: it's normally kept from the first
+         * read, but a tool that linked Scouts made it be read again, and the
+         * new Scouts must show when coming back to a badge.
+         */
+        private async announce() {
             const badge = this.badges.find(item => item.id === this.badgeId);
             const ready = this.showBadges && !!badge;
             const key = ready ? `${this.registrationKey}|${this.badgeId}` : '';
@@ -353,17 +359,36 @@ component(
                 return;
             }
 
+            const token = ++this.announceToken;
+
             this.announced = key;
-            const choice: BadgeChoice | null = ready
-                ? {
-                      memberId: this.memberId,
-                      registrationKey: this.registrationKey,
-                      badgeId: badge!.id,
-                      badgeName: badge!.name,
-                      profile: this.profile,
-                      catalog: () => this.loadCatalog(),
-                  }
-                : null;
+
+            if (!ready) {
+                emit(this, 'badge', null);
+
+                return;
+            }
+
+            if (this.profile?.ok) {
+                const profile = await api.counselorProfile(this.memberId);
+
+                if (token !== this.announceToken) {
+                    return;
+                }
+
+                if (profile.ok) {
+                    this.profile = profile;
+                }
+            }
+
+            const choice: BadgeChoice = {
+                memberId: this.memberId,
+                registrationKey: this.registrationKey,
+                badgeId: badge!.id,
+                badgeName: badge!.name,
+                profile: this.profile,
+                catalog: () => this.loadCatalog(),
+            };
 
             emit(this, 'badge', choice);
         }

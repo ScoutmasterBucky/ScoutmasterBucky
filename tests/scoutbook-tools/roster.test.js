@@ -3,6 +3,7 @@ import {
     applyRecord,
     badgeMarkedComplete,
     columnState,
+    checkScoutDetails,
     dropLocked,
     editScout,
     gridColumns,
@@ -10,6 +11,7 @@ import {
     linkedYouths,
     placeScout,
     recordedRequirements,
+    recordNotStarted,
     refusedSection,
     signOffBody,
     signOffCounts,
@@ -79,6 +81,50 @@ describe('gridColumns', () => {
             { label: '6, Option A—Beef Cattle', span: 2 },
             { label: '6, Option B—Dairy', span: 1 },
         ]);
+    });
+});
+
+describe('a badge that is linked but not started', () => {
+    // As Scoutbook lists a newly linked badge: no version or status at all
+    const profile = {
+        youths: [
+            {
+                memberId: 900000003,
+                userId: 9000003,
+                firstName: 'Casey',
+                lastName: 'Testcase',
+                meritBadgesCounseling: [{ meritBadgeId: 20, versionId: null, version: null, statusId: null, status: null }],
+            },
+        ],
+    };
+    const linked = linkedYouths(profile, '20');
+
+    test('is marked as not started', () => {
+        expect(linked.get('900000003')).toMatchObject({ notStarted: true, versionId: '', status: '' });
+    });
+
+    test('goes with whichever version is chosen, not under "another version"', () => {
+        expect(placeScout({ memberId: '900000003', lastName: 'Testcase' }, linked, '382')).toMatchObject({
+            section: 'ready',
+            versionId: '382',
+            version: '',
+            status: 'Not started',
+            notStarted: true,
+        });
+        expect(placeScout({ memberId: '900000003', lastName: 'Testcase' }, linked, '415')).toMatchObject({
+            section: 'ready',
+            versionId: '415',
+        });
+    });
+
+    test("its record counts as not started only when nothing is recorded", () => {
+        expect(recordNotStarted({ status: null, versionId: null, requirements: [] })).toBe(true);
+        expect(recordNotStarted({ status: 'Started', versionId: '382', requirements: [] })).toBe(false);
+        // A guard: recorded progress is never hidden
+        expect(
+            recordNotStarted({ status: null, versionId: null, requirements: [{ id: '1', completed: 'True', dateCompleted: '2026-12-01' }] })
+        ).toBe(false);
+        expect(recordNotStarted(null)).toBe(true);
     });
 });
 
@@ -467,5 +513,19 @@ describe('fixing a typo in a Scout', () => {
         expect(editScout(roster, '1', { lastName: 'A', memberId: '900000009' }).problem).toMatch(
             /isn't in the class/
         );
+    });
+});
+
+describe('checking typed Scout details', () => {
+    test('tidies spaces and dashes', () => {
+        expect(checkScoutDetails({ lastName: ' Van  Demo ', memberId: '900 000-005' })).toEqual({
+            scout: { memberId: '900000005', lastName: 'Van Demo' },
+        });
+    });
+
+    test('says what is wrong', () => {
+        expect(checkScoutDetails({ lastName: ' ', memberId: '900000005' }).problem).toMatch(/last name/);
+        expect(checkScoutDetails({ lastName: 'Demo5', memberId: '900000005' }).problem).toMatch(/digits/);
+        expect(checkScoutDetails({ lastName: 'Demo', memberId: '' }).problem).toMatch(/all digits/);
     });
 });

@@ -62,8 +62,10 @@ function chip(badge: ScoutBadge, selected: boolean): BadgeChip {
     return {
         badgeId: badge.badgeId,
         name: badge.name,
-        detail: badge.status || 'No status',
-        title: [badge.name, version, badge.status].filter(Boolean).join(', '),
+        detail: badge.notStarted ? 'Not started' : badge.status || 'No status',
+        title: badge.notStarted
+            ? `${badge.name}, not started yet`
+            : [badge.name, version, badge.status].filter(Boolean).join(', '),
         cls: [badge.finished ? 'finished' : '', selected ? 'selected' : '']
             .join(' ')
             .trim(),
@@ -765,7 +767,7 @@ component(
                     return {
                         name: badge.name,
                         detail: [
-                            badge.status,
+                            badge.status || 'Not started',
                             badge.version && `${badge.version} requirements`,
                             counselor,
                         ]
