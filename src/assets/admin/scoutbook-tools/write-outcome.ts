@@ -19,7 +19,8 @@ export function bodyMessage(body: unknown): string {
     }
 
     const record = body as Record<string, unknown> | null;
-    const message = record?.message ?? record?.errorDesc;
+    // errorDesc says more than message, which can be just "Conflict"
+    const message = record?.errorDesc || record?.message;
 
     return typeof message === 'string' ? message : '';
 }

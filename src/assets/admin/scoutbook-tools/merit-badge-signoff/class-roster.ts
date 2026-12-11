@@ -220,30 +220,61 @@ export interface LinkOutcome {
 }
 
 /**
- * Per-Scout results of assignToYouth, by member ID. A whole-request failure
- * ([{errorDesc}]) gives every Scout that message.
+ * Scoutbook's refusal as it wrote it, followed by what it means when we
+ * recognize it.
+ */
+export function refusalText(message: string): string {
+    const said = message.trim();
+
+    if (/no active youth position/i.test(said)) {
+        return `${said.replace(/[.\s]+$/, '')}. That means this member ID has no current youth registration in Scoutbook: it may be mistyped, or the Scout's registration may have lapsed.`;
+    }
+
+    return said;
+}
+
+/**
+ * Per-Scout results of assignToYouth, by member ID. The tools link one Scout
+ * per request, so each refusal belongs to that Scout. A whole-request
+ * failure gives every Scout its message: either a list item with only
+ * `errorDesc`, or (with a 4xx status other than 401) a plain object such as
+ * `{errorCode: "C409", message: "Conflict", errorDesc: "There is no active
+ * youth position for the given memberId - memberId: …"}`. Signed out or a
+ * server error isn't read as a refusal, so callers can treat it as no
+ * answer.
  */
 export function linkOutcomes(
     body: unknown,
-    memberIds: string[]
+    memberIds: string[],
+    status?: number
 ): Map<string, LinkOutcome> {
     const rows = Array.isArray(body) ? body : [];
     const result = new Map<string, LinkOutcome>();
-    const whole = rows.find(row => row && row.errorDesc && !row.youthMemberId);
+    const record =
+        body && typeof body === 'object' && !Array.isArray(body)
+            ? (body as Record<string, unknown>)
+            : null;
+    const refusal =
+        status === undefined || (status >= 400 && status < 500 && status !== 401);
+    const whole =
+        rows.find(row => row && row.errorDesc && !row.youthMemberId) ||
+        (record && refusal && (record.errorDesc || record.message) ? record : null);
 
     for (const row of rows) {
         if (row && row.youthMemberId !== undefined) {
             result.set(String(row.youthMemberId), {
                 processed: row.processed === true || row.processed === 'true',
-                message: String(row.message || ''),
+                message: refusalText(String(row.message || '')),
             });
         }
     }
 
     if (whole) {
+        const message = refusalText(String(whole.errorDesc || whole.message));
+
         for (const id of memberIds) {
             if (!result.has(id)) {
-                result.set(id, { processed: false, message: String(whole.errorDesc) });
+                result.set(id, { processed: false, message });
             }
         }
     }

@@ -99,9 +99,6 @@ export interface ProgressPreset {
 
 const MAX_TEXT = 120;
 
-/** A short rest between writes, so a long list doesn't hammer Scoutbook. */
-const PAUSE_MS = 500;
-
 const SAVE_TEXT: Record<SaveState, string> = {
     queued: 'Waiting',
     saving: 'Saving…',
@@ -122,8 +119,6 @@ function localToday(): string {
 
     return `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`;
 }
-
-const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 /** "2026-11-02, Demo Counselor", or "" when there was no sign-off. */
 function describe(signed: Signoff | null): string {
@@ -904,7 +899,7 @@ component(
             const response = await api.assignToYouth(
                 linkBody(choice.memberId, choice.badgeId, [scout])
             );
-            const outcome = linkOutcomes(response.body, [scout.memberId]).get(
+            const outcome = linkOutcomes(response.body, [scout.memberId], response.status).get(
                 scout.memberId
             );
             const unanswered =
@@ -915,7 +910,9 @@ component(
             if (refused) {
                 this.linking = false;
                 this.lockCls = '';
-                this.linkProblem = `Scoutbook refused to link them: ${outcome?.message || why(response)}. Check the last name and member ID, fix any typo, and try again.`;
+                const reason = (outcome?.message || why(response)).replace(/[.\s]+$/, '');
+
+                this.linkProblem = `Scoutbook refused to link them: ${reason}. Check the last name and member ID, fix any typo, and try again.`;
 
                 return;
             }
@@ -1122,11 +1119,12 @@ component(
                         ? `None yet. Shown with the ${notStartedAs}.`
                         : versionText(report.version || youth.version),
                 },
+                // In the order a badge goes through them in Scoutbook
                 { name: 'Started', value: report.started },
+                { name: 'Leader signed', value: describe(report.leaderSigned) },
                 { name: 'Completed', value: report.completed },
                 { name: 'Counselor approved', value: describe(report.counselor) },
-                { name: 'Approved (leader)', value: describe(report.leader) },
-                { name: 'Leader signed', value: describe(report.leaderSigned) },
+                { name: 'Leader approved', value: describe(report.leader) },
                 { name: 'Awarded', value: describe(report.awarded) },
             ].map(row => ({ ...row, value: row.value || '—' }));
             this.findings = notStartedAs
@@ -1248,10 +1246,6 @@ component(
 
                 this.progressDone = index + 1;
                 this.renderLines();
-
-                if (index < changes.length - 1 && !this.stopping && !stopReason) {
-                    await pause(PAUSE_MS);
-                }
             }
 
             const skipped = changes.filter(

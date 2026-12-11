@@ -9,7 +9,7 @@ import type { ApiResponse, Claims } from '../bridge-client';
 import type { BadgeChoice } from '../sbt-badge-picker';
 import { api } from '../scoutbook-api';
 import { debugMode } from '../debug';
-import { readOutcome } from '../write-outcome';
+import { bodyMessage, readOutcome } from '../write-outcome';
 import { holdPicker, openPicker } from '../select-picker';
 import { plural, why } from '../text';
 import {
@@ -172,13 +172,18 @@ const SECTION_NOTES: Record<Exclude<Section, 'ready'>, string> = {
         "Their badge is already counselor approved, leader approved or awarded, so there's nothing left to sign off.",
 };
 
-/** A short rest between writes, so a big class doesn't hammer Scoutbook. */
-const PAUSE_MS = 500;
-
 /** Records read at once. */
 const READERS = 3;
 
-const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
+/** Where each Scout stands while a class is being linked. */
+type LinkState = 'queued' | 'linking' | 'linked' | 'noAnswer';
+
+const LINK_STATE_TEXT: Record<LinkState, string> = {
+    queued: 'waiting to be linked',
+    linking: 'linking…',
+    linked: 'linked ✓',
+    noAnswer: 'no answer from Scoutbook',
+};
 
 const MARKS = { none: '', completed: 'C', approved: '✓' };
 
@@ -740,6 +745,13 @@ component(
                     <p class="outcome {{ moveOutcomeCls }}" *if="moveOutcome">
                         {{ moveOutcome }}
                     </p>
+                    <div class="progress" *if="linking">
+                        <progress .max="linkTotal" .value="linkDone"></progress>
+                        <span>{{ linkProgressText }}</span>
+                        <button type="button" .disabled="linkStopping" @click="stopLinking()">
+                            {{ linkStopping ? 'Stopping after this one…' : 'Stop after this one' }}
+                        </button>
+                    </div>
                     <p class="outcome {{ linkOutcomeCls }}" *if="linkOutcome">
                         {{ linkOutcome }}
                     </p>
@@ -1045,6 +1057,10 @@ component(
         /** Shows the request bodies and answers; see debug.ts. */
         debug = debugMode();
         linking = false;
+        linkDone = 0;
+        linkProgressText = '';
+        linkStopping = false;
+        linkTotal = 0;
         lockCls = '';
         log = '';
         needsDate = false;
@@ -1070,6 +1086,8 @@ component(
         private profile: ApiResponse | null = null;
         private records = new Map<string, RecordState>();
         private refusals = new Map<string, string>();
+        /** While linking: where each Scout stands, by member ID. */
+        private linkStates = new Map<string, LinkState>();
         private results = new Map<string, Result>();
         /** The class, in the order Scouts were added. Kept across badges. */
         private roster: PastedScout[] = [];
@@ -1465,7 +1483,17 @@ component(
             this.rebuild();
         }
 
-        /** Links the class's unlinked Scouts to you for this badge, in one call. */
+        stopLinking() {
+            this.linkStopping = true;
+            this.render();
+        }
+
+        /**
+         * Links the class's unlinked Scouts to you for this badge, one Scout
+         * per request, so every answer (and every refusal) is that Scout's
+         * own. Each request goes as soon as the one before it is answered.
+         * No answer, signed out or a server error stops the run.
+         */
         async linkUnlinked() {
             const choice = this.choice;
             const unlinked = this.scouts.filter(scout => scout.section === 'unlinked');
@@ -1482,71 +1510,92 @@ component(
             const list = unlinked.map(scout => ({
                 memberId: scout.memberId,
                 lastName: scout.lastName,
+                name: nameOf(scout),
             }));
+            const said = new Set<string>();
+            let refused = 0;
+            let stopReason = '';
 
             this.linking = true;
+            this.linkStopping = false;
             this.linkOutcome = '';
+            this.linkTotal = list.length;
+            this.linkDone = 0;
+            this.linkStates = new Map(list.map(scout => [scout.memberId, 'queued' as LinkState]));
             this.linkLabel = `Linking ${plural(list.length, 'Scout')}…`;
-            this.render();
-            const body = linkBody(choice.memberId, choice.badgeId, list);
-            const response = await api.assignToYouth(body);
-            const outcomes = linkOutcomes(
-                response.body,
-                list.map(scout => scout.memberId)
-            );
+            this.rebuild();
 
-            this.addLog('Link to you', body, response);
-
-            // No answer for each Scout. No answer at all, signed out or a
-            // server error isn't a refusal: they stay "not linked" to try
-            // again. Any other refusal counts for everyone. A plain success
-            // is checked against the profile read next.
-            const unanswered =
-                !outcomes.size &&
-                !response.ok &&
-                (!response.status || response.status === 401 || response.status >= 500);
-
-            if (!outcomes.size && !response.ok && !unanswered) {
-                for (const scout of list) {
-                    outcomes.set(scout.memberId, {
-                        processed: false,
-                        message: `Scoutbook refused (${why(response)})`,
-                    });
-                }
-            }
-
-            const refusals = new Map(this.refusals);
-            let linked = 0;
-            let refused = 0;
-
-            for (const scout of list) {
-                const outcome = outcomes.get(scout.memberId);
-
-                if (unanswered) {
-                    continue;
+            for (const [index, scout] of list.entries()) {
+                if (this.linkStopping || stopReason || badgeToken !== this.badgeToken) {
+                    break;
                 }
 
-                if (outcome && !outcome.processed) {
+                this.linkStates.set(scout.memberId, 'linking');
+                this.linkProgressText = `Linking ${scout.name} (${index + 1} of ${list.length})…`;
+                this.rebuild();
+
+                const body = linkBody(choice.memberId, choice.badgeId, [scout]);
+                const response = await api.assignToYouth(body);
+                const outcome = linkOutcomes(response.body, [scout.memberId], response.status).get(
+                    scout.memberId
+                );
+
+                this.addLog(`Link ${scout.name}`, body, response);
+
+                if (
+                    !outcome &&
+                    !response.ok &&
+                    (!response.status || response.status === 401 || response.status >= 500)
+                ) {
+                    // It may or may not have happened, and the rest would
+                    // likely go the same way
+                    this.linkStates.set(scout.memberId, 'noAnswer');
+                    stopReason = `Scoutbook didn't answer about ${scout.name} (${why(response)}), so they may or may not be linked`;
+                } else if (outcome ? !outcome.processed : !response.ok) {
+                    const detail = bodyMessage(response.body);
+
                     refused += 1;
-                    refusals.set(
+                    this.linkStates.delete(scout.memberId);
+                    this.refusals = new Map(this.refusals).set(
                         scout.memberId,
-                        outcome.message || 'Refused, with no reason given'
+                        outcome?.message ||
+                            `Refused (${why(response)}${detail ? ': ' + detail : ''})`
                     );
                 } else {
-                    refusals.delete(scout.memberId);
-                    linked += 1;
+                    said.add(scout.memberId);
+                    this.linkStates.set(scout.memberId, 'linked');
+
+                    if (this.refusals.has(scout.memberId)) {
+                        const refusals = new Map(this.refusals);
+
+                        refusals.delete(scout.memberId);
+                        this.refusals = refusals;
+                    }
                 }
+
+                // The next one goes as soon as this answer is in: one at a
+                // time, never two at once
+                this.linkDone = index + 1;
+                this.rebuild();
             }
 
+            const notSent = list.filter(
+                scout => this.linkStates.get(scout.memberId) === 'queued'
+            );
+
+            // Read who is linked again: the linked ones move into the grid
+            this.linkProgressText = 'Reading your linked Scouts again…';
+            this.render();
             const profile = await api.counselorProfile(choice.memberId);
 
             this.linking = false;
+            this.linkStopping = false;
+            this.linkProgressText = '';
+            this.linkStates = new Map();
 
             if (badgeToken !== this.badgeToken) {
                 return;
             }
-
-            this.refusals = refusals;
 
             if (profile.ok) {
                 this.profile = profile;
@@ -1555,32 +1604,40 @@ component(
             this.readLinked();
             this.linkedText = this.describeLinked();
             this.rebuild();
-            const stillUnlinked = this.scouts.filter(
-                scout => scout.section === 'unlinked'
+
+            const missing = list.filter(
+                scout =>
+                    said.has(scout.memberId) &&
+                    this.scouts.find(item => item.memberId === scout.memberId)?.section ===
+                        'unlinked'
             ).length;
-            const parts = unanswered
-                ? [
-                      `Scoutbook didn't answer the request to link ${plural(list.length, 'Scout')} (${why(response)}), so it may or may not have linked them.`,
-                  ]
-                : [`Linked ${linked} of ${plural(list.length, 'Scout')}.`];
+            const parts = [`Linked ${said.size} of ${plural(list.length, 'Scout')}.`];
 
             if (refused) {
-                parts.push(`Scoutbook refused ${refused}; see why above.`);
+                parts.push(
+                    `Scoutbook refused ${refused}; each one's reason is by their name, with Edit to fix a typo.`
+                );
+            }
+
+            if (stopReason) {
+                parts.push(`Stopped early: ${stopReason}.`);
+            } else if (notSent.length) {
+                parts.push(`Stopped as asked; ${plural(notSent.length, 'Scout')} not sent.`);
             }
 
             if (!profile.ok) {
                 parts.push(
                     `Couldn't read your linked Scouts again (${why(profile)}), so the class may be out of date.`
                 );
-            } else if (stillUnlinked) {
+            } else if (missing) {
                 parts.push(
-                    `${plural(stillUnlinked, 'Scout')} still ${stillUnlinked === 1 ? "doesn't" : "don't"} show as linked.`
+                    `Scoutbook said yes, but ${plural(missing, 'Scout')} ${missing === 1 ? "doesn't" : "don't"} show as linked yet.`
                 );
             }
 
             this.linkOutcome = parts.join(' ');
             this.linkOutcomeCls =
-                unanswered || refused || !profile.ok || stillUnlinked ? 'bad' : '';
+                refused || stopReason || notSent.length || !profile.ok || missing ? 'bad' : '';
             this.render();
             this.loadRecords();
         }
@@ -1674,10 +1731,6 @@ component(
                             stopReason = outcome.message;
                         }
                     }
-                }
-
-                if (index < list.length - 1 && !stopReason) {
-                    await pause(PAUSE_MS);
                 }
             }
 
@@ -1899,10 +1952,6 @@ component(
 
                 this.progressDone = index + 1;
                 this.render();
-
-                if (index < targets.length - 1 && !this.stopping && !stopReason) {
-                    await pause(PAUSE_MS);
-                }
             }
 
             const skipped = targets.filter(
@@ -2234,6 +2283,11 @@ component(
 
         private sectionDetail(scout: ClassScout): string {
             const parts = [`member ID ${scout.memberId}`];
+            const linkState = scout.section === 'unlinked' && this.linkStates.get(scout.memberId);
+
+            if (linkState) {
+                parts.push(LINK_STATE_TEXT[linkState]);
+            }
 
             if (scout.section === 'finished' && scout.status) {
                 parts.push(scout.status);

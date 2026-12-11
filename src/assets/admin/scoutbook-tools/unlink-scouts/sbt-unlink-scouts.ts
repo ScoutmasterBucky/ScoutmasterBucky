@@ -47,11 +47,6 @@ interface Line {
     cls: string;
 }
 
-/** A short rest between writes. */
-const PAUSE_MS = 500;
-
-const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
 const STATE_TEXT: Record<RowState, string> = {
     queued: 'Waiting',
     working: 'Unlinking…',
@@ -622,10 +617,6 @@ component(
                 }
 
                 if (outcome.ok && step.removeYouth) {
-                    if (step.badgeIds.length) {
-                        await pause(PAUSE_MS);
-                    }
-
                     const body = removeYouthBody(this.memberId, step);
                     const response = await api.removeFromYouth(body);
                     const second = unlinkOutcome(response);
@@ -672,10 +663,6 @@ component(
                 this.progressDone = index + 1;
                 this.results = [...results];
                 this.renderRows();
-
-                if (index < steps.length - 1 && !this.stopping && !stopReason) {
-                    await pause(PAUSE_MS);
-                }
             }
 
             const skipped = steps.filter(

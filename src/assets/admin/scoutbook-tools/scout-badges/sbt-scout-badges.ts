@@ -51,11 +51,6 @@ interface LinkPick extends LinkChoice {
 
 type TheirState = 'loading' | 'loaded' | 'failed';
 
-/** A short rest between writes. */
-const PAUSE_MS = 500;
-
-const pause = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
-
 function chip(badge: ScoutBadge, selected: boolean): BadgeChip {
     const version = badge.version ? `${badge.version} requirements` : '';
 
@@ -824,18 +819,15 @@ component(
             this.linkOutcome = '';
             this.setBusy();
 
+            // One at a time, each as soon as the one before it is answered
             for (const [index, pick] of picked.entries()) {
-                if (index) {
-                    await pause(PAUSE_MS);
-                }
-
                 this.linkProgress = `Linking ${pick.name} (${index + 1} of ${picked.length})…`;
                 const response = await api.assignToYouth(
                     linkBody(this.memberId, pick.badgeId, [
                         { memberId: entry.memberId, lastName: entry.lastName },
                     ])
                 );
-                const outcome = linkOutcomes(response.body, [entry.memberId]).get(
+                const outcome = linkOutcomes(response.body, [entry.memberId], response.status).get(
                     entry.memberId
                 );
 
@@ -855,7 +847,9 @@ component(
                     break;
                 }
 
-                refused.push(`${pick.name} (${outcome?.message || why(response)})`);
+                refused.push(
+                    `${pick.name} (${(outcome?.message || why(response)).replace(/[.\s]+$/, '')})`
+                );
             }
 
             this.linkProgress = 'Reading your linked Scouts again…';

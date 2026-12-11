@@ -95,8 +95,15 @@ const UNLINKED: [number, string, string][] = [
     [8, 'Harper', 'Specimen'],
     [9, 'Indigo', 'Trial'],
     [10, 'Jordan', 'Dummy'],
+    [12, 'Lennon', 'Lapsed'],
 ];
 const TAKEN = new Set([900000009]);
+
+/**
+ * Scouts whose registration isn't current. Scoutbook turns down the whole
+ * link request with a 409 and this body (its real wording).
+ */
+const LAPSED = new Set([900000012]);
 
 /**
  * Badges on the demo Scouts' own records that aren't linked to you, for
@@ -119,10 +126,17 @@ const BADGE_NAMES: Record<number, string> = {
     135: 'Chess',
 };
 
+/**
+ * Badge statuses in Scoutbook's order. 1, 2, 5 and 6 were seen in a real
+ * counselor profile; 3 and 4 follow from the order.
+ */
 const STATUS_IDS: Record<string, number> = {
     Started: 1,
-    'Counselor Approved': 3,
-    Awarded: 5,
+    'Leader Signed': 2,
+    Completed: 3,
+    'Counselor Approved': 4,
+    'Leader Approved': 5,
+    Awarded: 6,
 };
 
 const COUNSELOR_PROFILE = {
@@ -425,6 +439,18 @@ function assignToYouth(body: unknown): ApiResponse {
 
     if (!request || !Array.isArray(request.youths)) {
         return respond(400, [{ errorDesc: 'Expected a counselor and a list of youths' }]);
+    }
+
+    const lapsed = request.youths
+        .map((item: any) => Number(item.youthMemberId))
+        .find((memberId: number) => LAPSED.has(memberId));
+
+    if (lapsed) {
+        return respond(409, {
+            errorCode: 'C409',
+            message: 'Conflict',
+            errorDesc: `There is no active youth position for the given memberId - memberId: ${lapsed}`,
+        });
     }
 
     const known = [

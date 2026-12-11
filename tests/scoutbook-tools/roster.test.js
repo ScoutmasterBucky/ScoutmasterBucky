@@ -164,6 +164,34 @@ describe('linking results', () => {
         expect(refusedSection('Youth already has a counselor')).toBe('assigned');
         expect(refusedSection('Member not found')).toBe('notFound');
     });
+
+    test("a plain error object refuses with Scoutbook's own words", () => {
+        // The shape Scoutbook sends with a 409 for a lapsed registration
+        const body = {
+            errorCode: 'C409',
+            message: 'Conflict',
+            errorDesc: 'There is no active youth position for the given memberId - memberId: 900000012',
+        };
+        const outcome = linkOutcomes(body, ['900000012'], 409).get('900000012');
+
+        expect(outcome.processed).toBe(false);
+        expect(outcome.message).toBe(
+            "There is no active youth position for the given memberId - memberId: 900000012. That means this member ID has no current youth registration in Scoutbook: it may be mistyped, or the Scout's registration may have lapsed."
+        );
+        expect(refusedSection(outcome.message)).toBe('notFound');
+        expect(linkOutcomes({ errorCode: 'C400', message: 'Bad Request' }, ['1'], 400).get('1')).toEqual({
+            processed: false,
+            message: 'Bad Request',
+        });
+    });
+
+    test("signed out or a server error isn't a refusal, so it counts as no answer", () => {
+        const body = { errorDesc: 'Something broke' };
+
+        expect(linkOutcomes(body, ['1'], 401).size).toBe(0);
+        expect(linkOutcomes(body, ['1'], 500).size).toBe(0);
+        expect(linkOutcomes([{ youthMemberId: 1, processed: true }], ['1'], 200).get('1').processed).toBe(true);
+    });
 });
 
 describe('recorded requirements', () => {

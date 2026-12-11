@@ -74,7 +74,7 @@ Reading these records:
 - **A leader approval alone is not a counselor approval.** Rows with only `leaderApprovedDate` were seen, approved by unit leaders other than the counselor.
 - **Don't rely on `counselorApproval`.** It was `"True"` on only a few of the rows that have a `counselorApprovedDate` (about 2%).
 - **Parent rows carry their own completion and approvals,** apart from their parts. A parent can have only a leader approval while every one of its parts is counselor approved.
-- **"Leader Signed"** sets the badge-level `leaderSignedDate` and `leaderSignedUserId`. It was seen on badges whose requirements were not all done, signed by someone other than the counselor. What it records is not confirmed; it doesn't mean the badge is finished.
+- **"Leader Signed"** sets the badge-level `leaderSignedDate` and `leaderSignedUserId`. It comes right after Started and before Completed: a badge's statuses go Started, Leader Signed, Completed, Counselor Approved, Leader Approved, Awarded (the order is from a counselor). It was seen on badges whose requirements were not all done, signed by someone other than the counselor. So it's an early step, not a sign the badge is finished.
 
 ## Bulk reads
 

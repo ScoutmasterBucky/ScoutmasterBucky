@@ -77,7 +77,7 @@ Bulk tools change many youth records at once. A mistake is easy to make and slow
 2. **Show a preview.** List every change: who, what, which date, and anything skipped and why. Let the leader remove rows.
 3. **Confirm deliberately.** scouts-cli makes the user type a random code before any write. A checkbox and a count ("Sign off 4 requirements for 12 Scouts") is the minimum.
 4. **Dry-run mode.** Let the tool build every request without sending it, and show or save the request bodies.
-5. **One request at a time,** with a pause between calls (hexapax uses about 800 ms). Never run writes in parallel.
+5. **One request at a time,** with a pause between calls (hexapax uses about 800 ms). Never run writes in parallel. Scoutbook Tools sends each write as soon as the one before it is answered, with no pause, by the user's choice.
 6. **Check each item, not just the status code.** Bulk requirement writes can return 200 while individual items failed; check `requirements[].status === "Success"` for each youth (see [youth-advancement.md](youth-advancement.md)).
 7. **Handle partial failure.** Keep going on item-level failures, then show a clear list of what worked and what didn't. Stop the whole run on 401, 403 or 5xx.
 8. **No blind retries of writes.** A write that timed out may have succeeded. Re-read the state, then decide.
