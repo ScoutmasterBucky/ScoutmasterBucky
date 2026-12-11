@@ -4,6 +4,7 @@ import '~/assets/theme-smb.css';
 import SmbBannerMenu from '~/components/smb-banner-menu.astro';
 import SmbFooter from '~/components/smb-footer.astro';
 import Comments from '~/components/comments.astro';
+import GoogleAnalytics from '~/components/google-analytics.astro';
 
 interface Props {
     title: string;
@@ -60,17 +61,7 @@ const { title, comments } = Astro.props.frontmatter || Astro.props;
                 padding: 0.5em;
             }
         </style>
-        <script
-            async
-            src="https://www.googletagmanager.com/gtag/js?id=G-WVL0NKPW6Z"
-        ></script><script>
-            window.dataLayer = window.dataLayer || [];
-            function gtag() {
-                dataLayer.push(arguments);
-            }
-            gtag('js', new Date());
-            gtag('config', 'G-WVL0NKPW6Z');
-        </script>
+        <GoogleAnalytics />
     </head>
     <body>
         <div class="page-container theme-smb">

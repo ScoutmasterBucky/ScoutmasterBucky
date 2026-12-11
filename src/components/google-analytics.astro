@@ -1,0 +1,27 @@
+---
+// Google Analytics tag. It is left out of:
+// - the local preview (npm start), so testing doesn't count as visitors
+// - admin pages, which only Bucky uses
+const enabled =
+    import.meta.env.PROD && !Astro.url.pathname.startsWith('/admin/');
+---
+
+{
+    enabled && (
+        <>
+            <script
+                is:inline
+                async
+                src="https://www.googletagmanager.com/gtag/js?id=G-WVL0NKPW6Z"
+            />
+            <script is:inline>
+                window.dataLayer = window.dataLayer || [];
+                function gtag() {
+                    dataLayer.push(arguments);
+                }
+                gtag('js', new Date());
+                gtag('config', 'G-WVL0NKPW6Z');
+            </script>
+        </>
+    )
+}
