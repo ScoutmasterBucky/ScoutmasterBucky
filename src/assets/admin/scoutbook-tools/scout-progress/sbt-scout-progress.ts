@@ -44,7 +44,6 @@ import {
 } from '../merit-badge-signoff/requirement-tree';
 import {
     progressReport,
-    SERIOUS_ISSUES,
     type Finding,
     type RequirementLine,
     type Signoff,
@@ -299,10 +298,6 @@ component(
 
             .reqs tr.issue td {
                 background: #fff6e0;
-            }
-
-            .reqs tr.bad td {
-                background: #fff0f0;
             }
 
             .reqs .pick {
@@ -1315,9 +1310,7 @@ component(
                 let cls = line.note ? 'note' : '';
 
                 if (line.issues.length) {
-                    cls = line.issues.some(issue => SERIOUS_ISSUES.has(issue))
-                        ? 'bad'
-                        : 'issue';
+                    cls = 'issue';
                 }
 
                 const choices = choicesFor(line, recorded);

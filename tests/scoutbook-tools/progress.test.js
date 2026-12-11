@@ -108,7 +108,8 @@ describe('progressReport', () => {
         ]);
         expect(levels(report)).toEqual([
             'info: Not every requirement is done yet. Still needed: 3 (2 of 3 needed, 0 done).',
-            'bad: 2 requirements were approved by the counselor (Demo Counselor) as "Approved", which is a leader approval, instead of "Counselor Approved": 1 and 2a. Scoutbook\'s Quick Entry does this when the counselor is also one of the Scout\'s unit leaders. Scoutbook doesn\'t let a counselor approve a requirement a leader already approved, so these can\'t be counselor approved here.',
+            'good: All 3 requirements done so far are approved.',
+            'info: 2 requirements were approved by the counselor (Demo Counselor) as "Approved", a leader approval, rather than "Counselor Approved": 1 and 2a. Scoutbook\'s Quick Entry does this when the counselor is also one of the Scout\'s unit leaders. They count as approved, and Scoutbook doesn\'t let a counselor approve them again.',
         ]);
     });
 
@@ -124,12 +125,12 @@ describe('progressReport', () => {
 
         expect(report.lines.every(line => !line.issues.length)).toBe(true);
         expect(levels(report)).toEqual([
-            'good: Every requirement the badge needs is done and counselor approved.',
+            'good: Every requirement the badge needs is done and approved.',
             "warn: The badge itself isn't counselor approved yet.",
         ]);
     });
 
-    test('done, but a unit leader approved some instead of the counselor', () => {
+    test('done, with some approved by a leader instead of the counselor', () => {
         const report = progressReport(
             tree,
             {
@@ -144,11 +145,14 @@ describe('progressReport', () => {
             [COUNSELOR]
         );
 
+        // A leader approval counts: Scoutbook doesn't let the counselor add one
         expect(report.met).toBe(true);
-        expect(report.approvedMet).toBe(false);
+        expect(report.approvedMet).toBe(true);
+        expect(report.lines.find(l => l.label === '2a').issues).toEqual(['Approved by a leader, not the counselor']);
         expect(levels(report)).toEqual([
-            "bad: The work is done, but not all of it is counselor approved, so it doesn't count yet. Short of counselor approval: 2 (1 of 2 parts counselor approved) and 3 (2 of 3 needed, 1 counselor approved).",
-            "bad: 2 requirements have only a leader approval (by Riley Leader and Sam Helper), not a counselor approval: 2a and 3c. Scoutbook doesn't let a counselor approve these as well, so they have no Approve box here.",
+            'good: Every requirement the badge needs is done and approved.',
+            "info: 2 requirements were approved by a leader (Riley Leader and Sam Helper) rather than the counselor: 2a and 3c. They count as approved, and Scoutbook doesn't let a counselor approve them as well.",
+            "warn: The badge itself isn't counselor approved yet.",
         ]);
     });
 
@@ -221,7 +225,7 @@ describe('progressReport', () => {
         );
 
         expect(levels(report)).toContain(
-            "bad: The badge is counselor approved, but these requirements aren't: 2 and 3 (2 of 3 needed, 0 counselor approved)."
+            "bad: The badge is counselor approved, but these requirements aren't approved: 2 and 3 (2 of 3 needed, 0 approved)."
         );
     });
 

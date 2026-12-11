@@ -66,9 +66,12 @@ export interface ProgressReport {
     met: boolean;
     /** Top-level requirements that aren't met, with what's missing. */
     missing: string[];
-    /** The rules are met counting only counselor-approved requirements. */
+    /**
+     * The rules are met counting only approved requirements, by the
+     * counselor or a leader.
+     */
     approvedMet: boolean;
-    /** Top-level requirements short of counselor approvals. */
+    /** Top-level requirements short of approvals. */
     unapproved: string[];
     findings: Finding[];
 }
@@ -141,11 +144,10 @@ const optionOf = (group: string) => {
 
 const who = (signed: Signoff) => signed.by || (signed.userId ? `user ${signed.userId}` : 'someone');
 
+// A leader approval counts: Scoutbook doesn't let the counselor approve a
+// requirement a leader already approved. These are only notes.
 const AS_LEADER = 'Approved by the counselor as a leader approval, not as a counselor approval';
-const BY_LEADER = 'Only a leader approval, not a counselor approval';
-
-/** Requirement problems that keep the badge from counting. */
-export const SERIOUS_ISSUES = new Set([AS_LEADER, BY_LEADER]);
+const BY_LEADER = 'Approved by a leader, not the counselor';
 const PARTS_APPROVED = 'Only a leader approval here, but its parts are counselor approved';
 const WAITING = 'Waiting for counselor approval';
 const UNDATED = 'Approved without a completion date';
@@ -223,7 +225,8 @@ export function progressReport(
         return results.filter(Boolean).length >= need;
     };
     const isDone = (line: RequirementLine) => line.done;
-    const isApproved = (line: RequirementLine) => !!line.counselor;
+    const isApproved = (line: RequirementLine) => !!line.counselor || !!line.leader;
+    const isCounselorApproved = (line: RequirementLine) => !!line.counselor;
     // Top-level requirements that fall short, such as "3 (2 of 3 needed, 1 done)"
     const shortOf = (ok: (line: RequirementLine) => boolean, word: string) => {
         const result: string[] = [];
@@ -251,7 +254,7 @@ export function progressReport(
     };
 
     for (const [node, line] of lineByNode) {
-        line.partsApproved = !line.leaf && meets(node, isApproved) === true;
+        line.partsApproved = !line.leaf && meets(node, isCounselorApproved) === true;
 
         if ((line.counselor || line.leader) && !line.completed && line.leaf) {
             line.issues.push(UNDATED);
@@ -269,7 +272,7 @@ export function progressReport(
     }
 
     const missing = shortOf(isDone, 'done');
-    const unapproved = shortOf(isApproved, 'counselor approved');
+    const unapproved = shortOf(isApproved, 'approved');
     const report: ProgressReport = {
         status: String(badge.status ?? ''),
         version: String(badge.version ?? ''),
@@ -324,23 +327,23 @@ function findings(report: ProgressReport): Finding[] {
 
         const done = leaves.filter(line => line.done);
 
-        if (done.length && done.every(line => line.counselor)) {
+        if (done.length && done.every(line => line.counselor || line.leader)) {
             result.push({
                 level: 'good',
                 text: done.length === 1
-                    ? 'The one requirement done so far is counselor approved.'
-                    : `All ${done.length} requirements done so far are counselor approved.`,
+                    ? 'The one requirement done so far is approved.'
+                    : `All ${done.length} requirements done so far are approved.`,
             });
         }
     } else if (report.approvedMet) {
         result.push({
             level: 'good',
-            text: 'Every requirement the badge needs is done and counselor approved.',
+            text: 'Every requirement the badge needs is done and approved.',
         });
     } else {
         result.push({
             level: 'bad',
-            text: `The work is done, but not all of it is counselor approved, so it doesn't count yet. Short of counselor approval: ${list(report.unapproved)}.`,
+            text: `The work is done, but not all of it is approved, so it doesn't count yet. Short of approval: ${list(report.unapproved)}.`,
         });
     }
 
@@ -352,8 +355,8 @@ function findings(report: ProgressReport): Finding[] {
 
     if (asLeader.length) {
         result.push({
-            level: 'bad',
-            text: `${plural(asLeader.length, 'requirement was', 'requirements were')} approved by the counselor (${who(asLeader[0].leader!)}) as "Approved", which is a leader approval, instead of "Counselor Approved": ${list(asLeader.map(line => line.name))}. Scoutbook's Quick Entry does this when the counselor is also one of the Scout's unit leaders. Scoutbook doesn't let a counselor approve a requirement a leader already approved, so these can't be counselor approved here.`,
+            level: 'info',
+            text: `${plural(asLeader.length, 'requirement was', 'requirements were')} approved by the counselor (${who(asLeader[0].leader!)}) as "Approved", a leader approval, rather than "Counselor Approved": ${list(asLeader.map(line => line.name))}. Scoutbook's Quick Entry does this when the counselor is also one of the Scout's unit leaders. ${asLeader.length === 1 ? 'It counts as approved' : 'They count as approved'}, and Scoutbook doesn't let a counselor approve ${asLeader.length === 1 ? 'it' : 'them'} again.`,
         });
     }
 
@@ -361,8 +364,8 @@ function findings(report: ProgressReport): Finding[] {
         const approvers = [...new Set(byLeader.map(line => who(line.leader!)))];
 
         result.push({
-            level: 'bad',
-            text: `${plural(byLeader.length, 'requirement has', 'requirements have')} only a leader approval (by ${list(approvers)}), not a counselor approval: ${list(byLeader.map(line => line.name))}. Scoutbook doesn't let a counselor approve ${byLeader.length === 1 ? 'it' : 'these'} as well, so ${byLeader.length === 1 ? 'it has' : 'they have'} no Approve box here.`,
+            level: 'info',
+            text: `${plural(byLeader.length, 'requirement was', 'requirements were')} approved by a leader (${list(approvers)}) rather than the counselor: ${list(byLeader.map(line => line.name))}. ${byLeader.length === 1 ? 'It counts as approved' : 'They count as approved'}, and Scoutbook doesn't let a counselor approve ${byLeader.length === 1 ? 'it' : 'them'} as well.`,
         });
     }
 
@@ -397,7 +400,7 @@ function findings(report: ProgressReport): Finding[] {
     if (report.counselor && !report.approvedMet) {
         result.push({
             level: 'bad',
-            text: `The badge is counselor approved, but these requirements aren't: ${list(report.unapproved)}.`,
+            text: `The badge is counselor approved, but these requirements aren't approved: ${list(report.unapproved)}.`,
         });
     }
 
