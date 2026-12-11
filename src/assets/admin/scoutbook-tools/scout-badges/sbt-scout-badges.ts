@@ -266,7 +266,9 @@ component(
                     </button>
                 </p>
 
-                <div *if="listing">
+                <!-- Hidden, not removed, while a Scout is open, so the filter and
+                     the place in the list are still there on the way back -->
+                <div .hidden="!listing">
                     <p>{{ summary }}</p>
                     <div class="filters" *if="hasScouts">
                         <input
