@@ -153,3 +153,36 @@ describe('the bridge heartbeat', () => {
         expect(await answer).toMatchObject({ ok: false, error: 'Lost the connection to Scoutbook' });
     });
 });
+
+describe('requests in parallel', () => {
+    test('each answer reaches the request it belongs to, in any order', async () => {
+        const { client, relay } = connected();
+        const requests = [];
+        const post = relay.postMessage;
+
+        relay.postMessage = message => {
+            if (message.type === 'request') {
+                requests.push(message);
+            } else {
+                post(message);
+            }
+        };
+
+        const calls = ['/a', '/b', '/c', '/d', '/e'].map(path => client.request('POST', path, { path }));
+
+        expect(new Set(requests.map(request => request.id)).size).toBe(5);
+
+        // Scoutbook answers the slowest write last, whatever order they went in
+        for (const request of [...requests].reverse()) {
+            client.onMessage({
+                origin: SCOUTBOOK,
+                source: relay,
+                data: { bucky: 1, type: 'response', id: request.id, ok: true, status: 200, body: { echo: request.path } },
+            });
+        }
+
+        const answers = await Promise.all(calls);
+
+        expect(answers.map(answer => answer.body.echo)).toEqual(['/a', '/b', '/c', '/d', '/e']);
+    });
+});

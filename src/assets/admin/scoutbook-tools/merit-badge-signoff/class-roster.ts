@@ -31,7 +31,8 @@ export interface HeaderGroup {
  * version: linked to you on another version of the badge.
  * finished: the badge is already counselor approved, leader approved or
  *   awarded, so there's nothing to sign off (Scoutbook's Class Entry won't
- *   select them either).
+ *   select them either). They stay in the grid, every requirement checked,
+ *   with nothing to tick.
  * unlinked: not linked to you for this badge yet.
  * assigned: Scoutbook refused because someone else counsels them.
  * notFound: Scoutbook refused for another reason, usually a mistyped ID.
@@ -43,6 +44,11 @@ const FINISHED = /counselor approved|leader approved|awarded/i;
 
 export function isFinished(status: string): boolean {
     return FINISHED.test(status);
+}
+
+/** Scouts shown in the grid: those to sign off, and those already finished. */
+export function inGrid(scout: Pick<ClassScout, 'section'>): boolean {
+    return scout.section === 'ready' || scout.section === 'finished';
 }
 
 export interface LinkedYouth {
@@ -198,6 +204,8 @@ export function placeScout(
 ): ClassScout {
     const youth = linked.get(scout.memberId);
     const notStarted = !!youth?.notStarted;
+    // A finished badge counts for every requirement, so there's no record to read
+    const finished = !!youth && isFinished(youth.status);
 
     return {
         memberId: scout.memberId,
@@ -206,7 +214,7 @@ export function placeScout(
         lastName: youth?.lastName || scout.lastName,
         section: !youth
             ? 'unlinked'
-            : isFinished(youth.status)
+            : finished
               ? 'finished'
               : notStarted || youth.versionId === versionId
                 ? 'ready'
@@ -216,8 +224,8 @@ export function placeScout(
         status: notStarted ? 'Not started' : youth?.status || '',
         notStarted,
         message: '',
-        progress: 'unknown',
-        allRecorded: false,
+        progress: finished ? 'loaded' : 'unknown',
+        allRecorded: finished,
         completed: new Set(),
         leader: new Set(),
         approved: new Set(),
@@ -775,6 +783,41 @@ export function scoutOutcome(response: ApiResponse, ids: string[]): ScoutOutcome
 }
 
 /**
+ * Splits one Scout's sign-off into writes of at most `size` requirements, in
+ * grid order. A badge such as Emergency Preparedness has dozens of them, and
+ * Scoutbook is quicker to answer a few at a time.
+ */
+export function signOffParts(element: ScoutSignOff, size: number): ScoutSignOff[] {
+    const parts: ScoutSignOff[] = [];
+
+    for (let start = 0; start < element.requirements.length; start += size) {
+        parts.push({ ...element, requirements: element.requirements.slice(start, start + size) });
+    }
+
+    return parts;
+}
+
+/**
+ * A Scout's record with the requirements Scoutbook just saved moved up, so
+ * the grid shows them before the record is read again.
+ */
+export function withSaved(recorded: Recorded, ids: string[], approve: boolean): Recorded {
+    const completed = new Set(recorded.completed);
+    const approved = new Set(recorded.approved);
+
+    for (const id of ids) {
+        if (approve) {
+            approved.add(id);
+            completed.delete(id);
+        } else if (!approved.has(id) && !recorded.leader.has(id)) {
+            completed.add(id);
+        }
+    }
+
+    return { ...recorded, completed, approved };
+}
+
+/**
  * The body for POST /advancements/v2/meritBadges/counselors/assignToYouth,
  * shaped like the counselor's own "Bulk Actions → Add Youths": one counselor,
  * one badge, any number of Scouts by member ID and last name.
@@ -907,16 +950,16 @@ export interface SectionGroup {
     scouts: ClassScout[];
 }
 
-const SECTION_TITLES: Record<Exclude<Section, 'ready' | 'version'>, string> = {
+const SECTION_TITLES: Record<Exclude<Section, 'ready' | 'version' | 'finished'>, string> = {
     unlinked: 'Not linked to you for this badge yet',
     assigned: 'Linked to another counselor',
     notFound: "Couldn't be linked",
-    finished: 'Already finished',
 };
 
 /**
  * The Scouts outside the grid, in the order they're shown: one group per
- * other version, then not linked, refused, and finished.
+ * other version, then not linked and refused. Finished Scouts are in the
+ * grid.
  */
 export function sectionGroups(scouts: ClassScout[]): SectionGroup[] {
     const result: SectionGroup[] = [];
@@ -944,7 +987,7 @@ export function sectionGroups(scouts: ClassScout[]): SectionGroup[] {
         });
     }
 
-    for (const section of ['unlinked', 'assigned', 'notFound', 'finished'] as const) {
+    for (const section of ['unlinked', 'assigned', 'notFound'] as const) {
         const list = scouts.filter(scout => scout.section === section);
 
         if (list.length) {

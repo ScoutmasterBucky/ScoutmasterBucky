@@ -7,6 +7,9 @@ import {
     dropLocked,
     editScout,
     gridColumns,
+    inGrid,
+    canTick,
+    requirementState,
     linkOutcomes,
     linkedYouths,
     placeScout,
@@ -21,6 +24,8 @@ import {
     scoutOutcome,
     scoutSignOff,
     sectionGroups,
+    signOffParts,
+    withSaved,
     toggleCell,
     toggleColumn,
     toggleRow,
@@ -392,7 +397,7 @@ describe('the class grid', () => {
         ]);
     });
 
-    test('a finished badge leaves the grid, from the profile or the record', () => {
+    test('a finished badge stays in the grid, done, from the profile or the record', () => {
         const linked = linkedYouths(
             {
                 youths: [
@@ -408,7 +413,10 @@ describe('the class grid', () => {
             '7'
         );
 
-        expect(placeScout({ memberId: '900000007', lastName: 'Fixture' }, linked, '415').section).toBe('finished');
+        const placed = placeScout({ memberId: '900000007', lastName: 'Fixture' }, linked, '415');
+
+        // No record to read: the badge's status says every requirement is done
+        expect(placed).toMatchObject({ section: 'finished', allRecorded: true, progress: 'loaded' });
 
         const read = applyRecord(classScout('a'), {
             progress: 'loaded',
@@ -416,6 +424,15 @@ describe('the class grid', () => {
         });
 
         expect(read).toMatchObject({ section: 'finished', allRecorded: true });
+
+        for (const scout of [placed, read]) {
+            expect(inGrid(scout)).toBe(true);
+            expect(canTick(scout)).toBe(false);
+            expect(requirementState(scout, 'r1')).toBe('approved');
+            expect(rowState(scout, ['r1', 'r2'], true)).toBe('empty');
+        }
+
+        expect(inGrid(classScout('b', { section: 'version' }))).toBe(false);
     });
 
     test("nothing can be ticked until the Scout's record is read", () => {
@@ -506,7 +523,7 @@ describe('the class grid', () => {
         ]);
     });
 
-    test('Scouts outside the grid are grouped by version, then by section', () => {
+    test('Scouts outside the grid are grouped by version, then by section; finished ones stay in the grid', () => {
         const groups = sectionGroups([
             classScout('ready'),
             classScout('z', { section: 'version', versionId: '347', version: '2023' }),
@@ -520,7 +537,6 @@ describe('the class grid', () => {
             ['On the 2023 requirements', ['y', 'z']],
             ['Not linked to you for this badge yet', ['w']],
             ["Couldn't be linked", ['v']],
-            ['Already finished', ['x']],
         ]);
     });
 });
@@ -602,5 +618,43 @@ describe('checking typed Scout details', () => {
         expect(checkScoutDetails({ lastName: ' ', memberId: '900000005' }).problem).toMatch(/last name/);
         expect(checkScoutDetails({ lastName: 'Demo5', memberId: '900000005' }).problem).toMatch(/digits/);
         expect(checkScoutDetails({ lastName: 'Demo', memberId: '' }).problem).toMatch(/all digits/);
+    });
+});
+
+describe('signing off in parts', () => {
+    test('a long badge goes in writes of at most the part size, in grid order', () => {
+        const element = {
+            userId: 9000001,
+            versionId: 415,
+            requirements: Array.from({ length: 23 }, (_, index) => ({ id: index + 1 })),
+        };
+        const parts = signOffParts(element, 10);
+
+        expect(parts.map(part => part.requirements.length)).toEqual([10, 10, 3]);
+        expect(parts.every(part => part.userId === 9000001 && part.versionId === 415)).toBe(true);
+        expect(parts.flatMap(part => part.requirements.map(item => item.id))).toEqual(
+            element.requirements.map(item => item.id)
+        );
+        expect(signOffParts({ ...element, requirements: element.requirements.slice(0, 4) }, 10)).toHaveLength(1);
+    });
+
+    test('saved requirements show as recorded before the record is read again', () => {
+        const recorded = {
+            all: false,
+            completed: new Set(['r1']),
+            leader: new Set(['r3']),
+            approved: new Set(),
+        };
+        const approved = withSaved(recorded, ['r1', 'r2'], true);
+
+        expect([...approved.approved].sort()).toEqual(['r1', 'r2']);
+        expect([...approved.completed]).toEqual([]);
+
+        const completed = withSaved(recorded, ['r2', 'r3'], false);
+
+        expect([...completed.completed].sort()).toEqual(['r1', 'r2']);
+        expect([...completed.leader]).toEqual(['r3']);
+        // The record it came from is left alone
+        expect([...recorded.completed]).toEqual(['r1']);
     });
 });

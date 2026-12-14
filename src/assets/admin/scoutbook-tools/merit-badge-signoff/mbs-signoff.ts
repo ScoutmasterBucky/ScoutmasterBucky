@@ -2,7 +2,8 @@
  * Merit Badge Class: pick a badge and version, add the Scouts in the class
  * (pasted member IDs and last names, or Scouts already linked to you), link
  * any that aren't linked yet, then tick what each Scout finished in a grid
- * and sign it off, one Scout at a time.
+ * and sign it off: a few Scouts at a time, each in small writes, each read
+ * again as soon as it's sent.
  */
 import { component, css, html } from 'fudgel';
 import type { ApiResponse, Claims } from '../bridge-client';
@@ -36,6 +37,7 @@ import {
     EDITABLE,
     recordNotStarted,
     gridColumns,
+    inGrid,
     isFinished,
     isLocked,
     linkBody,
@@ -52,11 +54,13 @@ import {
     sectionGroups,
     signOffBody,
     signOffCounts,
+    signOffParts,
     ticksFor,
     toggleCell,
     toggleColumn,
     toggleRow,
     versionMove,
+    withSaved,
     type ClassScout,
     type Column,
     type ColumnState,
@@ -152,6 +156,58 @@ interface Result {
     message: string;
 }
 
+/** One run of Process, shared by the Scouts being signed off at once. */
+interface SignOffRun {
+    badgeId: string;
+    /** The badge choice when the run started; a later choice drops late answers. */
+    badgeToken: number;
+    settings: { approve: boolean; completionDate: string; today: string };
+    labels: Map<string, string>;
+    saved: number;
+    failed: number;
+    notSent: number;
+    scoutsDone: number;
+    /** Set when a write says the rest would fail too: signed out, refused, no answer. */
+    stopReason: string;
+    /** Scouts being signed off right now. */
+    active: Set<string>;
+}
+
+/** How one Scout's sign-off went, for the grid's status column. */
+function scoutResult(
+    saved: string[],
+    failed: { id: string; message: string }[],
+    notSent: number,
+    labels: Map<string, string>
+): Result {
+    const tail = notSent ? `${notSent} not sent` : '';
+
+    if (failed.length) {
+        const messages = [...new Set(failed.map(item => item.message))];
+        const which = failed.map(item => labels.get(item.id) || item.id);
+
+        return {
+            state: 'failed',
+            message: [
+                saved.length ? `${saved.length} saved` : '',
+                `${which.join(', ')} failed: ${messages.join('; ')}`,
+                tail,
+            ]
+                .filter(Boolean)
+                .join('; '),
+        };
+    }
+
+    if (!saved.length) {
+        return { state: 'skipped', message: '' };
+    }
+
+    return {
+        state: 'saved',
+        message: [plural(saved.length, 'requirement'), tail].filter(Boolean).join('; '),
+    };
+}
+
 const RESULT_TEXT: Record<ResultState, string> = {
     queued: 'Waiting',
     saving: 'Saving…',
@@ -160,7 +216,7 @@ const RESULT_TEXT: Record<ResultState, string> = {
     skipped: 'Not sent',
 };
 
-const SECTION_NOTES: Record<Exclude<Section, 'ready'>, string> = {
+const SECTION_NOTES: Record<Exclude<Section, 'ready' | 'finished'>, string> = {
     version:
         'Scoutbook signs off one requirements version at a time. To sign these Scouts off, choose their version in step 3.',
     unlinked:
@@ -169,12 +225,16 @@ const SECTION_NOTES: Record<Exclude<Section, 'ready'>, string> = {
         'Scoutbook refused to link them. Its answer is shown for each Scout. If a member ID was mistyped, fix it with Edit and link them again.',
     notFound:
         'Scoutbook refused to link them, most often because of a mistyped member ID or last name. Fix it with Edit, then link them again.',
-    finished:
-        "Their badge is already counselor approved, leader approved or awarded, so there's nothing left to sign off.",
 };
 
 /** Records read at once. */
 const READERS = 3;
+
+/** Scouts signed off at once. Each Scout's own writes go one after another. */
+const SENDERS = 5;
+
+/** Requirements in one write, so a long badge goes in several quick writes. */
+const PART_SIZE = 10;
 
 /** Where each Scout stands while a class is being linked. */
 type LinkState = 'queued' | 'linking' | 'linked' | 'noAnswer';
@@ -939,7 +999,7 @@ component(
                             <progress .max="progressTotal" .value="progressDone"></progress>
                             <span>{{ progressText }}</span>
                             <button type="button" .disabled="stopping" @click="stop()">
-                                {{ stopping ? 'Stopping after this one…' : 'Stop after this one' }}
+                                {{ stopping ? 'Stopping after the writes in progress…' : 'Stop' }}
                             </button>
                         </div>
                         <details class="preview" *if="debug && !processing && preview">
@@ -1874,7 +1934,12 @@ component(
             this.render();
         }
 
-        /** Sends each Scout's sign-off on its own, in grid order. */
+        /**
+         * Signs off up to SENDERS Scouts at once, in grid order. Each Scout's
+         * requirements go in writes of PART_SIZE, one after another, and the
+         * grid shows each part as it's saved. A Scout's record is read again
+         * as soon as their last part is answered, then the next Scout starts.
+         */
         async process() {
             const choice = this.choice;
 
@@ -1894,86 +1959,49 @@ component(
                 (sum, scout) => sum + ticksFor(scout, settings.approve).length,
                 0
             );
-            const labels = new Map(this.columns.map(column => [column.id, column.label]));
-            let saved = 0;
-            let failed = 0;
-            let stopReason = '';
+            const run: SignOffRun = {
+                badgeId: choice.badgeId,
+                badgeToken: this.badgeToken,
+                settings,
+                labels: new Map(this.columns.map(column => [column.id, column.label])),
+                saved: 0,
+                failed: 0,
+                notSent: 0,
+                scoutsDone: 0,
+                stopReason: '',
+                active: new Set(),
+            };
 
             this.confirming = false;
             this.processing = true;
             this.stopping = false;
             this.outcome = '';
             this.log = '';
-            this.progressTotal = targets.length;
+            this.progressTotal = total;
             this.progressDone = 0;
             this.results = new Map(
                 targets.map(scout => [scout.memberId, { state: 'queued', message: '' }])
             );
-            this.render();
+            this.showProgress(run, targets.length);
 
-            for (const [index, scout] of targets.entries()) {
-                if (this.stopping || stopReason) {
-                    break;
+            const queue = [...targets];
+            const sender = async () => {
+                while (queue.length && !this.stopping && !run.stopReason) {
+                    const target = queue.shift()!;
+                    // The latest copy, in case a record was read since
+                    const scout =
+                        this.scouts.find(item => item.memberId === target.memberId) || target;
+
+                    run.active.add(scout.memberId);
+                    this.showProgress(run, targets.length);
+                    await this.signOffScout(scout, run, targets.length);
+                    run.active.delete(scout.memberId);
+                    run.scoutsDone += 1;
+                    this.showProgress(run, targets.length);
                 }
+            };
 
-                const element = scoutSignOff(scout, settings);
-
-                if (!element) {
-                    this.results.set(scout.memberId, { state: 'skipped', message: '' });
-                    continue;
-                }
-
-                const ids = element.requirements.map(item => String(item.id));
-
-                this.results.set(scout.memberId, { state: 'saving', message: '' });
-                this.progressText = `Saving ${nameOf(scout)} (${index + 1} of ${targets.length})…`;
-                this.render();
-                const response = await api.saveBadgeRequirements(choice.badgeId, [element]);
-                const outcome = scoutOutcome(response, ids);
-
-                this.addLog(nameOf(scout), [element], response);
-                saved += outcome.saved.length;
-                failed += outcome.failed.length;
-
-                if (outcome.failed.length) {
-                    const messages = [...new Set(outcome.failed.map(item => item.message))];
-                    const which = outcome.failed.map(item => labels.get(item.id) || item.id);
-                    const partly = outcome.saved.length
-                        ? `${outcome.saved.length} saved; `
-                        : '';
-
-                    this.results.set(scout.memberId, {
-                        state: 'failed',
-                        message: `${partly}${which.join(', ')} failed: ${messages.join('; ')}`,
-                    });
-                } else {
-                    this.results.set(scout.memberId, {
-                        state: 'saved',
-                        message: plural(outcome.saved.length, 'requirement'),
-                    });
-                }
-
-                // Saved ticks are done with; failed ones stay ticked
-                const done = new Set(outcome.saved);
-
-                this.scouts = this.scouts.map(item =>
-                    item.memberId === scout.memberId
-                        ? {
-                              ...item,
-                              checked: new Set(
-                                  [...item.checked].filter(id => !done.has(id))
-                              ),
-                          }
-                        : item
-                );
-
-                if (outcome.stop) {
-                    stopReason = outcome.failed[0]?.message || 'Scoutbook stopped answering';
-                }
-
-                this.progressDone = index + 1;
-                this.render();
-            }
+            await Promise.all(Array.from({ length: Math.min(SENDERS, targets.length) }, sender));
 
             const skipped = targets.filter(
                 scout => this.results.get(scout.memberId)?.state === 'queued'
@@ -1981,45 +2009,168 @@ component(
 
             for (const scout of skipped) {
                 this.results.set(scout.memberId, { state: 'skipped', message: '' });
+                run.notSent += ticksFor(scout, settings.approve).length;
             }
 
             const parts = [
-                `Saved ${saved} of ${plural(total, 'requirement')} for ${plural(targets.length, 'Scout')}.`,
+                `Saved ${run.saved} of ${plural(total, 'requirement')} for ${plural(targets.length, 'Scout')}.`,
             ];
 
-            if (failed) {
-                parts.push(`${failed} failed; the reasons are by each Scout's name.`);
+            if (run.failed) {
+                parts.push(`${run.failed} failed; the reasons are by each Scout's name.`);
             }
 
-            if (stopReason) {
+            if (run.stopReason) {
                 parts.push(
-                    `Stopped early (${stopReason}), because the rest would likely fail the same way.`
+                    `Stopped early (${run.stopReason}), because the rest would likely fail the same way; ${plural(run.notSent, 'requirement')} not sent.`
                 );
-            } else if (skipped.length) {
-                parts.push(`Stopped as asked; ${plural(skipped.length, 'Scout')} not sent.`);
+            } else if (run.notSent) {
+                parts.push(`Stopped as asked; ${plural(run.notSent, 'requirement')} not sent.`);
             }
 
-            if (failed || skipped.length) {
+            if (run.failed || run.notSent) {
                 parts.push(
                     "What wasn't saved is still ticked, so you can check and sign off again."
                 );
             }
 
             this.outcome = parts.join(' ');
-            this.outcomeCls = failed || stopReason ? 'bad' : '';
+            this.outcomeCls = run.failed || run.stopReason ? 'bad' : '';
             this.processing = false;
             this.stopping = false;
             this.progressText = '';
+            this.render();
+        }
 
-            // Read the records again, so the grid shows what Scoutbook has now
-            for (const scout of targets) {
-                if (this.results.get(scout.memberId)?.state !== 'skipped') {
-                    this.records.delete(recordKey(scout));
+        /**
+         * One Scout's sign-off, part by part, then their record read again.
+         * Stops between parts when asked to, or when another Scout's write
+         * says the rest would fail too.
+         */
+        private async signOffScout(scout: ClassScout, run: SignOffRun, scoutCount: number) {
+            const element = scoutSignOff(scout, run.settings);
+
+            if (!element) {
+                this.results.set(scout.memberId, { state: 'skipped', message: '' });
+
+                return;
+            }
+
+            const parts = signOffParts(element, PART_SIZE);
+            const count = element.requirements.length;
+            const saved: string[] = [];
+            const failed: { id: string; message: string }[] = [];
+            let sent = 0;
+
+            for (const [index, part] of parts.entries()) {
+                if (this.stopping || run.stopReason) {
+                    break;
                 }
+
+                const ids = part.requirements.map(item => String(item.id));
+
+                this.results.set(scout.memberId, {
+                    state: 'saving',
+                    message: sent ? `${sent} of ${count} sent` : '',
+                });
+                this.render();
+
+                const response = await api.saveBadgeRequirements(run.badgeId, [part]);
+                const outcome = scoutOutcome(response, ids);
+
+                sent += ids.length;
+                this.addLog(
+                    parts.length > 1
+                        ? `${nameOf(scout)}, part ${index + 1} of ${parts.length}`
+                        : nameOf(scout),
+                    [part],
+                    response
+                );
+                saved.push(...outcome.saved);
+                failed.push(...outcome.failed);
+                run.saved += outcome.saved.length;
+                run.failed += outcome.failed.length;
+                this.progressDone += ids.length;
+                this.markSaved(scout, outcome.saved, run);
+
+                if (outcome.stop && !run.stopReason) {
+                    run.stopReason =
+                        outcome.failed[0]?.message || 'Scoutbook stopped answering';
+                }
+
+                this.showProgress(run, scoutCount);
+            }
+
+            const notSent = count - sent;
+
+            run.notSent += notSent;
+            this.results.set(scout.memberId, scoutResult(saved, failed, notSent, run.labels));
+
+            if (!sent) {
+                this.render();
+
+                return;
+            }
+
+            // Read their record again, so the grid shows what Scoutbook has now
+            const result = this.results.get(scout.memberId)!;
+
+            this.results.set(scout.memberId, {
+                ...result,
+                message: [result.message, 'reading their record again…'].filter(Boolean).join('; '),
+            });
+            this.render();
+
+            const record = await this.readRecord(scout, run.badgeId);
+
+            this.results.set(scout.memberId, result);
+
+            if (run.badgeToken === this.badgeToken) {
+                this.records.set(recordKey(scout), record);
             }
 
             this.rebuild();
-            await this.loadRecords();
+        }
+
+        /**
+         * Shows saved requirements as recorded straight away, and drops their
+         * ticks. Failed ones stay ticked.
+         */
+        private markSaved(scout: ClassScout, ids: string[], run: SignOffRun) {
+            if (!ids.length || run.badgeToken !== this.badgeToken) {
+                return;
+            }
+
+            const key = recordKey(scout);
+            const record = this.records.get(key);
+
+            if (record?.progress === 'loaded') {
+                this.records.set(key, {
+                    progress: 'loaded',
+                    recorded: withSaved(record.recorded, ids, run.settings.approve),
+                });
+            }
+
+            const done = new Set(ids);
+
+            this.scouts = this.scouts.map(item =>
+                item.memberId === scout.memberId
+                    ? { ...item, checked: new Set([...item.checked].filter(id => !done.has(id))) }
+                    : item
+            );
+            this.rebuild();
+        }
+
+        private showProgress(run: SignOffRun, scoutCount: number) {
+            const names = this.scouts
+                .filter(scout => run.active.has(scout.memberId))
+                .sort(byName)
+                .map(nameOf);
+
+            this.progressText = names.length
+                ? `Signing off ${names.join(', ')} (${run.scoutsDone} of ${plural(scoutCount, 'Scout')} done)…`
+                : `${run.scoutsDone} of ${plural(scoutCount, 'Scout')} done.`;
+            this.render();
         }
 
         // ----- Building the view -----
@@ -2116,49 +2267,10 @@ component(
             const reader = async () => {
                 while (queue.length) {
                     const item = queue.shift()!;
-                    const response = await api.youthBadgeRequirements(
-                        item.userId,
-                        choice.badgeId
-                    );
+                    const record = await this.readRecord(item, choice.badgeId);
 
                     if (badgeToken !== this.badgeToken) {
                         return;
-                    }
-
-                    // The record names the version it's on; ticks are only
-                    // safe when that's the version the grid shows. A badge
-                    // not started yet is on no version, and has nothing
-                    // recorded, whatever version it names.
-                    const onVersion = String(response.body?.versionId ?? '');
-                    const notStarted = response.ok && recordNotStarted(response.body);
-                    let record: RecordState;
-
-                    if (!response.ok) {
-                        record = {
-                            progress: 'failed',
-                            message: `Couldn't read their record (${why(response)}).`,
-                        };
-                    } else if (notStarted) {
-                        record = {
-                            progress: 'loaded',
-                            recorded: {
-                                all: false,
-                                completed: new Set(),
-                                leader: new Set(),
-                                approved: new Set(),
-                            },
-                        };
-                    } else if (onVersion && onVersion !== item.versionId) {
-                        record = {
-                            progress: 'failed',
-                            message:
-                                'Their record is on another requirements version than your linked Scouts list says. Reload this page to read both again.',
-                        };
-                    } else {
-                        record = {
-                            progress: 'loaded',
-                            recorded: recordedRequirements(response.body),
-                        };
                     }
 
                     this.records.set(recordKey(item), record);
@@ -2169,8 +2281,51 @@ component(
             await Promise.all(Array.from({ length: READERS }, reader));
         }
 
+        /** Reads one Scout's record for the badge, as the grid needs it. */
+        private async readRecord(
+            item: { userId: string; versionId: string },
+            badgeId: string
+        ): Promise<RecordState> {
+            const response = await api.youthBadgeRequirements(item.userId, badgeId);
+
+            if (!response.ok) {
+                return {
+                    progress: 'failed',
+                    message: `Couldn't read their record (${why(response)}).`,
+                };
+            }
+
+            // The record names the version it's on; ticks are only safe when
+            // that's the version the grid shows. A badge not started yet is
+            // on no version, and has nothing recorded, whatever version it
+            // names.
+            if (recordNotStarted(response.body)) {
+                return {
+                    progress: 'loaded',
+                    recorded: {
+                        all: false,
+                        completed: new Set(),
+                        leader: new Set(),
+                        approved: new Set(),
+                    },
+                };
+            }
+
+            const onVersion = String(response.body?.versionId ?? '');
+
+            if (onVersion && onVersion !== item.versionId) {
+                return {
+                    progress: 'failed',
+                    message:
+                        'Their record is on another requirements version than your linked Scouts list says. Reload this page to read both again.',
+                };
+            }
+
+            return { progress: 'loaded', recorded: recordedRequirements(response.body) };
+        }
+
         private gridScouts(): ClassScout[] {
-            return this.scouts.filter(scout => scout.section === 'ready').sort(byName);
+            return this.scouts.filter(inGrid).sort(byName);
         }
 
         /** Rebuilds everything shown from the class, ticks and results. */
@@ -2197,7 +2352,7 @@ component(
             this.sectionViews = sectionGroups(this.scouts).map(group => ({
                 key: group.key,
                 title: group.title,
-                note: SECTION_NOTES[group.section as Exclude<Section, 'ready'>],
+                note: SECTION_NOTES[group.section as Exclude<Section, 'ready' | 'finished'>],
                 canLink: group.section === 'unlinked',
                 scouts: group.scouts.map(scout => ({
                     memberId: scout.memberId,
@@ -2257,9 +2412,12 @@ component(
             let status = '';
 
             if (result) {
+                // "Saving… 10 of 36 sent", "Saved: 36 requirements"
                 status = [RESULT_TEXT[result.state], result.message]
                     .filter(Boolean)
-                    .join(': ');
+                    .join(result.state === 'saving' ? ' ' : ': ');
+            } else if (scout.section === 'finished') {
+                status = this.finishedText(scout);
             } else if (scout.progress === 'failed') {
                 status = scout.message;
             } else if (!loaded) {
@@ -2294,17 +2452,32 @@ component(
                     const state = requirementState(scout, column.id);
                     const tickable = !isLocked(scout, column.id, approve);
                     const checked = tickable && scout.checked.has(column.id);
+                    const stateText = scout.allRecorded
+                        ? 'done, because the badge itself is finished'
+                        : STATE_TEXT[state];
 
                     return {
                         id: column.id,
                         cls: `${state}${checked ? ' ticked' : ''}`,
                         mark: MARKS[state],
-                        title: `${nameOf(scout)}, ${column.label}: ${STATE_TEXT[state]}`,
+                        title: `${nameOf(scout)}, ${column.label}: ${stateText}`,
                         tickable,
                         checked,
                     };
                 }),
             };
+        }
+
+        /** "Already finished: Awarded, on the 2023 requirements" */
+        private finishedText(scout: ClassScout): string {
+            const status = isFinished(scout.status) ? scout.status : '';
+            const otherVersion =
+                scout.version && scout.versionId !== this.versionId
+                    ? `on the ${scout.version} requirements`
+                    : '';
+            const detail = [status, otherVersion].filter(Boolean).join(', ');
+
+            return `Already finished${detail ? ': ' + detail : ''}`;
         }
 
         private sectionDetail(scout: ClassScout): string {
@@ -2313,10 +2486,6 @@ component(
 
             if (linkState) {
                 parts.push(LINK_STATE_TEXT[linkState]);
-            }
-
-            if (scout.section === 'finished' && scout.status) {
-                parts.push(scout.status);
             }
 
             if (scout.message) {
@@ -2436,9 +2605,10 @@ component(
                     ]
                         .filter(Boolean)
                         .join(', '),
-                    cls: already || finished ? 'old' : '',
+                    cls: already ? 'old' : '',
                     checked: already || this.linkedPicks.has(youth.memberId),
-                    disabled: already || finished,
+                    // Finished Scouts can join the class; the grid shows them done
+                    disabled: already,
                 };
             });
             const open = this.linkedChoices.filter(choice => !choice.disabled);

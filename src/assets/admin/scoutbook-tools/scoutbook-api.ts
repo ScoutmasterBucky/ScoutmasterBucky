@@ -122,17 +122,17 @@ export class ScoutbookApi {
     }
 
     /**
-     * One Scout's record for one badge: the badge's status and approvals,
-     * plus each requirement's completion and approvals.
-     */
-    /**
-     * Every merit badge on a Scout's record, with any counselor. Whether a
-     * counselor may read this for a Scout linked to them is not yet known.
+     * Every merit badge on a Scout's record, with any counselor. A counselor
+     * can read it for a Scout linked to them.
      */
     youthBadges(userId: number | string): Promise<ApiResponse<any>> {
         return this.call('GET', '/advancements/v2/youth/{userId}/meritBadges', { userId });
     }
 
+    /**
+     * One Scout's record for one badge: the badge's status and approvals,
+     * plus each requirement's completion and approvals.
+     */
     youthBadgeRequirements(
         userId: number | string,
         badgeId: number | string
@@ -148,6 +148,7 @@ export class ScoutbookApi {
      * Records requirement work on one merit badge: the counselor Bulk Entry
      * write, a list of `{userId, versionId, requirements}`. Scoutbook answers
      * with a `status` for each requirement, which may say "Fail" even on 200.
+     * Merit Badge Class sends one Scout and at most 10 requirements per call.
      */
     saveBadgeRequirements(
         badgeId: number | string,
