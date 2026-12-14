@@ -8,7 +8,121 @@ interface RedirectSuggestion {
     title: string;
     description?: string;
     date?: Date;
+    // Catch-all entries are only listed as suggestions. Every other entry
+    // sends the visitor straight to its url.
+    suggestOnly?: boolean;
 }
+
+// Turns an old name like "Personal-Management" or "Small-Boat Sailing" into
+// the slug used today, "personal-management" or "small-boat-sailing".
+const slugify = (name: string) =>
+    name
+        .replace(/([a-z])([A-Z])/g, '$1-$2')
+        .replace(/\s+/g, '-')
+        .toLowerCase();
+
+// Addresses from the old website and earlier site layouts. Each gives the
+// places that content could live now, best first. A candidate is used only
+// when a redirect entry covers it or the page exists.
+const rewrites: Array<[RegExp, (m: RegExpMatchArray) => string[]]> = [
+    [/^\/merit-badge\/(.*)$/, (m) => [`/merit-badges/${m[1]}`]],
+    [/^\/test-lab\/(.*)$/, (m) => [`/test-labs/${m[1]}`]],
+    [
+        /^\/merit-badges\/([^/]+)\/history\/?$/,
+        (m) => [`/history/${m[1]}/`, `/merit-badges/${m[1]}/`],
+    ],
+    [/^\/merit-badges\/([^/]+)-tl\/.*$/, (m) => [`/test-labs/${m[1]}/`]],
+    [
+        /^\/Scoutmaster-Bucky-Merit-Badges-(.+)-History\.html?$/i,
+        (m) => [`/history/${slugify(m[1])}/`, `/merit-badges/${slugify(m[1])}/`],
+    ],
+    [
+        /^\/Scoutmaster-Bucky-Merit-Badges-(.+?)(-ClassPrep|-Requirements)?\.html?$/i,
+        (m) => [`/merit-badges/${slugify(m[1])}/`],
+    ],
+    [
+        /^\/Scoutmaster-Bucky-Ranks-(.+?)-Rank.*\.html?$/i,
+        (m) => [`/scout-ranks/${slugify(m[1])}/`],
+    ],
+    [/^\/scout-ranks\/\d+([A-Za-z]+)\/?$/, (m) => [`/scout-ranks/${slugify(m[1])}/`]],
+    [
+        /^\/documents\/SMBWorkbooks\/Scoutmaster Bucky - (.+) Merit Badge Workbook\.pdf$/i,
+        (m) => {
+            const slug = slugify(m[1]);
+
+            return [`/merit-badges/${slug}/${slug}-workbook.pdf`];
+        },
+    ],
+];
+
+const findRedirect = (path: string): RedirectSuggestion | undefined =>
+    redirects.find(
+        (redirect: RedirectSuggestion) =>
+            !redirect.suggestOnly &&
+            globToRegExp(redirect.match).test(path)
+    );
+
+// Pages on this site are checked first, so a redirect never lands on another
+// missing page (or loops back here).
+const pageExists = async (url: string) => {
+    try {
+        return (await fetch(url, { method: 'HEAD' })).ok;
+    } catch {
+        return false;
+    }
+};
+
+const resolve = async (path: string): Promise<string | null> => {
+    const redirect = findRedirect(path);
+    const url = redirect?.url ?? (path.endsWith('/') ? path : null);
+
+    if (!url || url === window.location.pathname) {
+        return null;
+    }
+
+    if (url.startsWith('/') && !(await pageExists(url))) {
+        return null;
+    }
+
+    return url;
+};
+
+const findNewLocation = async (
+    urlFull: string,
+    urlPath: string
+): Promise<string | null> => {
+    let decodedPath = urlPath;
+
+    try {
+        decodedPath = decodeURIComponent(urlPath);
+    } catch {
+        // Leave a badly encoded address as it is.
+    }
+
+    for (const [pattern, candidates] of rewrites) {
+        const match = decodedPath.match(pattern);
+
+        if (match) {
+            for (const candidate of candidates(match)) {
+                const url = await resolve(candidate);
+
+                if (url) {
+                    return url;
+                }
+            }
+        }
+    }
+
+    for (const path of [urlFull, urlPath, decodedPath]) {
+        const redirect = findRedirect(path);
+
+        if (redirect) {
+            return resolve(path);
+        }
+    }
+
+    return null;
+};
 
 component(
     'offer-suggestions',
@@ -108,6 +222,13 @@ component(
                     return regexp.test(urlFull) || regexp.test(urlPath);
                 }
             );
+
+            // When the content has a known new home, go straight there.
+            findNewLocation(urlFull, urlPath).then((url) => {
+                if (url) {
+                    window.location.replace(url);
+                }
+            });
         }
     }
 );

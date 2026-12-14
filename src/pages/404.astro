@@ -5,6 +5,8 @@ import DefaultLayout from '~/layouts/default-layout.astro';
 <script>
     fetch('https://filestore.scoutmasterbucky.com/api/', {
         method: 'POST',
+        // Still logged when the page sends the visitor to the new address.
+        keepalive: true,
         headers: {
             'Content-Type': 'application/json',
         },

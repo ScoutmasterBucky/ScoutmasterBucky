@@ -72,18 +72,22 @@ content += `# Documents
   url: /merit-badges/
   date: 2025-12-11
   title: Merit Badges - Index
+  suggestOnly: true
 - match: /other-awards/*
   url: /other-awards/
   date: 2025-12-11
   title: Other Awards - Index
+  suggestOnly: true
 - match: /test-labs/*
   url: /test-labs/
   date: 2025-12-11
   title: Test Labs - Index
+  suggestOnly: true
 - match: /*
   url: /
   date: 2025-12-11
   title: Home Page
   description: If you can't find it anywhere else, try here
+  suggestOnly: true
 `
 fs.writeFileSync('./redirects-2.yaml', content, 'utf8');

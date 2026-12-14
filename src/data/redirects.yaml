@@ -4,6 +4,51 @@
   date: 2026-01-01
   title: Indian Lore merit badge renamed to American Indian Culture
 
+# Test Labs that became merit badges
+- match: /test-labs/competitive-gaming/*
+  url: /merit-badges/competitive-gaming/
+  date: 2026-12-11
+  title: Competitive Gaming is now a merit badge
+- match: /test-labs/military-service-and-veterans/*
+  url: /merit-badges/military-service-and-veterans/
+  date: 2026-12-11
+  title: Military Service and Veterans is now a merit badge
+- match: /test-labs/wildland-fire-management/*
+  url: /merit-badges/wildland-fire-management/
+  date: 2026-12-11
+  title: Wildland Fire Management is now a merit badge
+
+# Moved pages
+- match: /index.htm*
+  url: /
+  date: 2026-12-11
+  title: Home Page
+- match: /Scoutmaster-Bucky-Merit-Badges.htm*
+  url: /merit-badges/
+  date: 2026-12-11
+  title: Merit Badges - Index
+- match: /workbooks*
+  url: /merit-badges/
+  date: 2026-12-11
+  title: Merit Badges - Index
+  description: Each merit badge's page has its workbook
+- match: /other-awards/kayaking-bsa/*
+  url: /other-awards/kayaking/
+  date: 2026-12-11
+  title: Kayaking BSA
+- match: /other-awards/scuba-bsa/*
+  url: /other-awards/scuba/
+  date: 2026-12-11
+  title: Scuba BSA
+- match: /other-awards/snorkeling-bsa/*
+  url: /other-awards/snorkeling/
+  date: 2026-12-11
+  title: Snorkeling BSA
+- match: /other-awards/bsa-stand-up-paddleboarding/*
+  url: /other-awards/stand-up-paddleboarding/
+  date: 2026-12-11
+  title: Stand Up Paddleboarding BSA
+
 # Generated: American Business
 - match: /merit-badges/american-business/american-business-cpp.pdf
   url: https://filestore.scoutmasterbucky.com/merit-badges/american-business/american-business-cpp.pdf
@@ -270,7 +315,7 @@
   date: 2025-12-11
   title: Artificial Intelligence merit badge class preparation page
 - match: /merit-badges/artificial-intelligence/artificial-intelligence-pamphlet.pdf
-  url: https://filestore.scoutmasterbucky.com/merit-badges/artificial-intelligence/artificial-intelligence-pamphlet.pdf
+  url: /merit-badges/artificial-intelligence/
   date: 2025-12-11
   title: Artificial Intelligence merit badge pamphlet
 - match: /merit-badges/artificial-intelligence/artificial-intelligence-workbook.pdf
@@ -874,7 +919,7 @@
   date: 2025-12-11
   title: Cybersecurity merit badge class preparation page
 - match: /merit-badges/cybersecurity/cybersecurity-pamphlet.pdf
-  url: https://filestore.scoutmasterbucky.com/merit-badges/cybersecurity/cybersecurity-pamphlet.pdf
+  url: /merit-badges/cybersecurity/
   date: 2025-12-11
   title: Cybersecurity merit badge pamphlet
 - match: /merit-badges/cybersecurity/cybersecurity-workbook.pdf
@@ -2490,7 +2535,7 @@
   date: 2025-12-11
   title: Plant Science merit badge pamphlet
 - match: /merit-badges/plant-science/plant-science-workbook.pdf
-  url: https://filestore.scoutmasterbucky.com/merit-badges/plant-science/plant-science-workbook.pdf
+  url: /merit-badges/plant-science/
   date: 2025-12-11
   title: Plant Science merit badge workbook
 - match: /merit-badges/plant-science/plant-science-workbook-*
@@ -3685,16 +3730,20 @@
   url: /merit-badges/
   date: 2025-12-11
   title: Merit Badges - Index
+  suggestOnly: true
 - match: /other-awards/*
   url: /other-awards/
   date: 2025-12-11
   title: Other Awards - Index
+  suggestOnly: true
 - match: /test-labs/*
   url: /test-labs/
   date: 2025-12-11
   title: Test Labs - Index
+  suggestOnly: true
 - match: /*
   url: /
   date: 2025-12-11
   title: Home Page
   description: If you can't find it anywhere else, try here
+  suggestOnly: true
