@@ -1,11 +1,11 @@
 # Sources and method
 
-Where each fact in these pages came from, and how it was checked. Research was done on 2026-12-08.
+Where each fact in these pages came from, and how it was checked. Research was done on 2026-12-08. Checks signed in as a merit badge counselor followed from 2026-12-10 to 2026-12-14.
 
 ## Ground rules followed
 
-- **No sign-in.** Nothing was tested with a password or token. Everything marked ✔ was checked with an unauthenticated request.
-- **No writes.** Only `GET` requests were sent to Scouting America hosts. Every write body in these pages comes from the official web apps' code or from open-source clients.
+- **No sign-in during the research.** Nothing was tested with a password or token on 2026-12-08. The later signed-in checks are listed under [Checked signed in as a counselor](#checked-signed-in-as-a-counselor); everything else marked ✔ was checked with an unauthenticated request.
+- **No writes during the research.** Only `GET` requests were sent on 2026-12-08. The only writes ever sent are the ones in [Checked signed in as a counselor](#checked-signed-in-as-a-counselor). Every other write body in these pages comes from the official web apps' code or from open-source clients.
 - **No personal data.** Example IDs and names are made up. Several community repositories contain captured responses with real names and IDs; only field names and shapes were taken from them.
 - **Own words.** Projects without a license, or under the GPL, were used for facts only. No code was copied from any project.
 
@@ -43,6 +43,28 @@ About 250 `GET` requests on 2026-12-08:
 - the public helpers on other hosts (ZIP to council, scoutconnect-api, the iCal feed with a non-existent unit ID).
 
 Requests were sent one at a time with a pause between them. Results are in [endpoints.json](endpoints.json) (`verified`) and [public-response-shapes.md](public-response-shapes.md).
+
+### Checked signed in as a counselor
+
+From 2026-12-10 to 2026-12-14, a merit badge counselor signed in on advancements.scouting.org and sent these calls through a [bookmarklet bridge](building-tools.md#the-bookmarklet-bridge), for real Scouts linked to them. Every one worked.
+
+| Call | What was checked |
+|---|---|
+| `GET /persons/v2/{userId}/personprofile` | Their own profile |
+| `GET /persons/{personGuid}/roleTypes?includeParentRoles=true&includeScoutbookRoles=true` | Their own registrations, including Merit Badge Counselor |
+| `GET /advancements/v2/meritBadges/counselors/{memberId}/profile` | Their own profile: badges counseled and linked Scouts |
+| `GET /advancements/v2/meritBadges/counselors/{memberId}/dashboard` | Their own dashboard (lists only some linked Scouts; see [merit-badge-counselors.md](merit-badge-counselors.md#counselor-profile-and-dashboard)) |
+| `GET /advancements/v2/meritBadges?status=all` | The catalog, signed in |
+| `GET /advancements/meritBadges/{meritBadgeId}/requirements?versionId={versionId}` | Requirements of current and older versions |
+| `GET /advancements/v2/youth/{userId}/meritBadges` | Every badge of a Scout linked to them |
+| `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements` | A linked Scout's record for one badge, three Scouts at a time |
+| `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` | Completions and counselor approvals for linked Scouts: one Scout per call with a whole badge's requirements, and one requirement per call |
+| `PUT /advancements/v2/{userId}/meritBadges/{meritBadgeId}/version` | Moving a linked Scout ahead one version |
+| `POST /advancements/v2/meritBadges/counselors/assignToYouth` | Linking Scouts to themselves, one Scout per call |
+| `POST /advancements/v2/meritBadges/counselors/youths/removeMeritBadges` | Unlinking a Scout from some of their badges |
+| `POST /advancements/v2/meritBadges/counselors/removeFromYouth` | Taking a Scout off their list |
+
+Writes were sent one after another with no pause. Several writes at once were not tried.
 
 ## Community projects
 

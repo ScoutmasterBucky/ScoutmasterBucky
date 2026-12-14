@@ -7,7 +7,7 @@ Area pages explain request and response bodies for the endpoints that matter mos
 
 - **public ✔**: answered without a token in an unauthenticated probe on 2026-12-08.
 - **no token at gateway ✔**: reached the backend without a token; the answer for a real ID was not checked.
-- **JWT**: needs `Authorization: bearer <jwt>`. For GETs this was confirmed by a 401 response. For writes it is inferred, because no writes were sent.
+- **JWT**: needs `Authorization: bearer <jwt>`. For GETs this was confirmed by a 401 response. For writes it is inferred, except the few sent signed in (see [sources.md](sources.md#checked-signed-in-as-a-counselor)).
 - **JWT?**: a GET that was not probed.
 - **password / cookie / Precisely token**: see [authentication.md](authentication.md).
 

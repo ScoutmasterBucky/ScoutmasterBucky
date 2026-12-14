@@ -41,6 +41,7 @@ It is meant for building tools for Scoutmaster Bucky's site, such as bulk merit 
 - **Auth:** a JWT obtained from `https://auth.scouting.org/api/users/{username}/authenticate`, sent as `Authorization: bearer <jwt>`. Tokens usually last about 8 hours, though one project reports 30–60 minutes. Repeated failed sign-ins can get an account flagged, so a tool should reuse the token from the user's own browser session instead of asking for a password. See [authentication.md](authentication.md).
 - **Public without login:** the advancement catalog (merit badges, ranks, adventures, awards, Sea Scout electives and their requirements), nearly all `/lookups/*` lists, the council for a ZIP code, and unit calendar iCal feeds. Everything else about people, units and progress needs a token.
 - **Browser calls from another site are blocked.** CORS allows only `https://advancements.scouting.org`, so a page on scoutmasterbucky.com cannot call the API directly. [building-tools.md](building-tools.md) lists the options.
+- **Checked signed in:** 13 calls, reads and writes, work for a merit badge counselor (2026-12-10 to 2026-12-14). [sources.md](sources.md#checked-signed-in-as-a-counselor) lists them.
 - **Bulk writes already exist.** One `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` call can mark requirements complete, counselor-approve or leader-approve them for many youth at once. The official counselor "Bulk Entry" and "Class Entry" pages use it. See [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md).
 - **Scoutbook Plus can't add a youth to a unit.** Membership is created by the registration back end that my.scouting.org uses: online applications, transfers, renewals, and council CSV uploads. Those calls involve fees and council records; see [registration.md](registration.md). Once someone is on the roster, the API can place youth in dens and patrols, add them to a counselor's class, and assign counselors in bulk. See [workflows/bulk-roster-setup.md](workflows/bulk-roster-setup.md).
 
@@ -72,15 +73,15 @@ The non-production hosts exist in the app's configuration. They were not tested.
 
 | Mark | Meaning |
 |---|---|
-| ✔ verified | An unauthenticated request on 2026-12-08 confirmed the behavior described |
+| ✔ verified | A real request confirmed the behavior described: unauthenticated on 2026-12-08, or signed in as a merit badge counselor from 2026-12-10 to 2026-12-14 (see [sources.md](sources.md#checked-signed-in-as-a-counselor)) |
 | 🔒 needs token | A request without a token returned 401. Under `/advancements`, `/organizations`, `/persons`, `/commissioners`, `/registrations` and `/events` the token check happens before routing, so a 401 does not prove the path exists |
 | 📦 from web app | Taken from the official web app's code: the request shape is what the app sends, but the server was not exercised with a token |
 | 📚 from community | Taken from an open-source project's spec or client; see [sources.md](sources.md) |
-| 👀 seen signed in | A merit badge counselor's own read-only requests (GET only) on 2026-12-10 showed this, through the Scoutbook Tools bridge |
+| 👀 seen signed in | A merit badge counselor's own read-only requests (GET only) on 2026-12-10 showed this, through a bookmarklet bridge |
 
 Facts taken from Scouting America's own help articles say so in the text, with the date they were read.
 
-No write request (POST, PUT, DELETE) was ever sent while researching. Every write-body description comes from the web app's code or from open-source clients.
+The only write requests (POST, PUT, DELETE) ever sent are the ones listed in [sources.md](sources.md#checked-signed-in-as-a-counselor). Every other write-body description comes from the web app's code or from open-source clients.
 
 ## Conventions in examples
 

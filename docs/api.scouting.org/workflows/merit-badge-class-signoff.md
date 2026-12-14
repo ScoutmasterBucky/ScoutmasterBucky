@@ -60,7 +60,7 @@ POST /advancements/v2/meritBadges/counselors/assignToYouth
 ```
 
 - One call covers the whole class. The official guide says counselors may connect themselves with the Scout's last name and member ID.
-- **The counselor's own pages send no `effectiveDt`.** "Add Youth" and "Bulk Actions → Add Youths" on the counselor dashboard send only `youthMemberId`, `youthLastName` and `meritBadgesCounseling` (read from the app's code on 2026-12-10). The leader's "Bulk Assign Counselor to Youth" page adds `effectiveDt`. Scoutbook Tools copies the counselor's form.
+- **The counselor's own pages send no `effectiveDt`.** "Add Youth" and "Bulk Actions → Add Youths" on the counselor dashboard send only `youthMemberId`, `youthLastName` and `meritBadgesCounseling` (read from the app's code on 2026-12-10). The leader's "Bulk Assign Counselor to Youth" page adds `effectiveDt`. The counselor's form, without `effectiveDt`, works for a counselor ✔ (2026-12).
 - Read the per-Scout result (`processed: true` or `false` with a `message`). A mismatched last name or member ID shows up here. Report those rows to the counselor and leave them out of later steps.
 - **207 means some were refused.** The app counts only 200 as success, and on 207 shows the refused rows from the per-Scout list. A message containing "active youth position" gets its own wording in the app ("no youth position"). The bulk Add Youths form drops badges a Scout is already linked to for before sending.
 - Already-connected Scouts: the behavior was not observed. Reading the linked Scouts (step 4) before assigning, and skipping Scouts already listed, avoids the question.
@@ -131,7 +131,12 @@ POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements
   - When approving, a requirement with nothing gets the completion fields and `counselorApprovedDate`. One already completed gets only `{id, counselorApprovedDate}`, keeping its own completion date. One already approved, by the counselor or a leader, is left out.
   - When only recording completion, a requirement with nothing gets the completion fields. One already completed or approved is left out.
   - Never send `completed: false` or blank dates: this workflow doesn't take anything away.
-- **One call per version group,** and split very large classes into batches of about 25 Scouts so a failure is easy to isolate (a cautious choice, not a known limit). Scoutbook Tools goes further and sends **one call per Scout**, so each Scout's result and the progress show as it goes, and a failure touches one Scout.
+- **One call per version group,** and split very large classes into batches of about 25 Scouts so a failure is easy to isolate (a cautious choice, not a known limit).
+- **Smaller calls work too** ✔: one Scout per call, and one requirement per call (2026-12-10 to 2026-12-14).
+  - A whole badge for one Scout can be slow when the badge has many requirements, such as Emergency Preparedness (reported 2026-12-14). Splitting a Scout's requirements into calls of about 10 keeps each one quick, and each Scout's result can be shown as it comes back.
+  - Send one Scout's calls one after another. Calls for several Scouts at once have not been tested.
+  - Once a Scout's last call is answered, read their record again (step 5's call) to confirm what was saved.
+- **Stop on an answer that means the rest would fail too** (401, 403, 5xx or no answer): let calls already sent finish, and send nothing more.
 
 Then check every `requirements[].status` in the response, even on a 200 (see [youth-advancement.md](../youth-advancement.md#responses-from-bulk-writes)). Show the counselor a per-Scout summary, and do not resend the batch.
 

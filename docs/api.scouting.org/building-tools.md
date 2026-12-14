@@ -16,7 +16,7 @@ How a Scoutmaster Bucky tool could use the APIs described in this folder, and wh
 | **Generate a file to import** | The tool builds a file; the leader uploads it in Scoutbook Plus | Merit badge class sign-off (camp import), vendor-style advancement import | No API calls and no token at all. File layouts are only partly known (see [imports.md](imports.md)); processing is slow |
 | **Userscript or browser extension** on `advancements.scouting.org` | Code runs inside the official site's origin, so CORS allows it. It reads the token the app already stores (`localStorage.LOGIN_DATA`, as scouts-cli does) | Bulk sign-off, bulk den or patrol setup, bulk leadership positions | The user must install something. Breaks if the app changes how it stores the token |
 | **Bookmarklet** | Like a userscript, but run by clicking a bookmark while on the site | One-off bulk jobs | Size limits; harder to update; same breakage risk |
-| **Bookmarklet bridge** ✔ (used by Scoutbook Tools) | The tool page lives on our site. A small bookmarklet on the signed-in advancements.scouting.org tab answers the page's `postMessage` requests by calling the API there, then posts the results back. See [The bookmarklet bridge](#the-bookmarklet-bridge) | Tools with a real UI that we want to update by deploying our site | The user drags a bookmark once and clicks it once per session; the Scoutbook tab must stay open; desktop browsers only |
+| **Bookmarklet bridge** ✔ | The tool page lives on our site. A small bookmarklet on the signed-in advancements.scouting.org tab answers the page's `postMessage` requests by calling the API there, then posts the results back. See [The bookmarklet bridge](#the-bookmarklet-bridge) | Tools with a real UI that we want to update by deploying our site | The user drags a bookmark once and clicks it once per session; the Scoutbook tab must stay open; desktop browsers only |
 | **Local command-line tool** | Runs on the leader's computer with a token they paste in, like scouts-cli | Power users | Not friendly for most leaders |
 | **Server-side proxy** on Scoutmaster Bucky | The browser sends the user's token to our server, which calls the API | Nothing that the other options can't do | Our server would hold people's tokens. A token is full access to the account, including youth records, so this carries real risk and responsibility. Not recommended |
 
@@ -24,7 +24,7 @@ How a Scoutmaster Bucky tool could use the APIs described in this folder, and wh
 
 ## The bookmarklet bridge
 
-Proven end to end on 2026-12-10 in Chrome, signed in to a real account. The code is `src/assets/admin/scoutbook-tools/` (`bucky-relay.js` is the bookmarklet; `bridge-client.ts` is the page side).
+Proven end to end on 2026-12-10 in Chrome, signed in to a real account.
 
 What makes it work, checked on 2026-12-08 and 2026-12-10:
 
@@ -33,9 +33,10 @@ What makes it work, checked on 2026-12-08 and 2026-12-10:
 
 How it is kept safe:
 
-- The relay answers only messages whose origin is scoutmasterbucky.com (a bookmark made on the dev server also accepts `http://localhost:4321`) and only from the window it is connected to.
+- The relay answers only messages from the tool site's own origin, and only from the window it is connected to.
 - It only calls paths on `https://api.scouting.org` with GET, POST, PUT or DELETE.
 - It reads the token from `localStorage.LOGIN_DATA` for each request and never sends it to the page; the page gets the JWT's `uid`, `mid`, `pgu` and `exp` claims only.
+- **Requests in parallel:** each request carries an ID, and the relay answers with the same ID as soon as its own fetch finishes. Several requests can be in flight at once and their answers can come back in any order; the page matches each answer to its request by ID. Three reads at a time have worked ✔. Several writes at once have not been tried against Scoutbook yet.
 - **Heartbeat:** the page sends a ping every 5 s and treats a ping unanswered for 15 s as a lost connection.
   - Time it from when the ping went out, not from the last answer. Chrome slows the timers of a tab hidden for five minutes to once a minute, so answers can arrive a minute apart while the relay is fine. Timing from the last answer dropped the connection every time the tool tab sat in the background.
   - After a drop, the page keeps sending `ready` to the same Scoutbook tab while it's open. A relay still running there (the tab was only slow or frozen) answers with `hello` and the connection comes back on its own. After a reload of that tab there is no relay, and the bookmark has to be clicked again.
@@ -48,6 +49,8 @@ Staying signed in:
 - The sign-in token still expires on its own (about 8 hours; see `exp`), and then the person has to sign in again.
 
 Seen through the bridge: `GET /advancements/v2/meritBadges/counselors/{memberId}/profile` starts with top-level `memberId`, `personGuid`, `userId`, `firstName`, `middleName` and `lastName`, and `GET /persons/v2/{userId}/personprofile` has `profile`, `currentProgramsAndRanks`, `currentCouncils`, `parentsGuardiansInfo`, `advancementInfo` and `extendedProfile`. The counselor dashboard and a Scout's merit badge record are described in [merit-badge-counselors.md](merit-badge-counselors.md#counselor-profile-and-dashboard) and [youth-advancement.md](youth-advancement.md#merit-badge-requirement-records-).
+
+Every call checked through the bridge, signed in as a merit badge counselor, is listed in [sources.md](sources.md#checked-signed-in-as-a-counselor).
 
 ## Token handling
 
@@ -77,7 +80,7 @@ Bulk tools change many youth records at once. A mistake is easy to make and slow
 2. **Show a preview.** List every change: who, what, which date, and anything skipped and why. Let the leader remove rows.
 3. **Confirm deliberately.** scouts-cli makes the user type a random code before any write. A checkbox and a count ("Sign off 4 requirements for 12 Scouts") is the minimum.
 4. **Dry-run mode.** Let the tool build every request without sending it, and show or save the request bodies.
-5. **One request at a time,** with a pause between calls (hexapax uses about 800 ms). Never run writes in parallel. Scoutbook Tools sends each write as soon as the one before it is answered, with no pause, by the user's choice.
+5. **Keep the load modest.** Other projects send one request at a time with a pause between calls (hexapax uses about 800 ms). Writes sent back to back with no pause, and reads three at a time, have worked ✔. Keep each write small: a whole badge for one Scout in one call can be slow when the badge has many requirements, such as Emergency Preparedness (reported 2026-12-14), so split it into calls of about 10 requirements. Several writes in flight at once have not been tested.
 6. **Check each item, not just the status code.** Bulk requirement writes can return 200 while individual items failed; check `requirements[].status === "Success"` for each youth (see [youth-advancement.md](youth-advancement.md)).
 7. **Handle partial failure.** Keep going on item-level failures, then show a clear list of what worked and what didn't. Stop the whole run on 401, 403 or 5xx.
 8. **No blind retries of writes.** A write that timed out may have succeeded. Re-read the state, then decide.
@@ -102,9 +105,9 @@ Bulk tools change many youth records at once. A mistake is easy to make and slow
 
 | Tool | Best approach | Main calls | Page |
 |---|---|---|---|
-| Bulk sign-off for a merit badge class | Camp-format file import, or userscript running the counselor Bulk Entry calls | `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` | [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md) |
+| Bulk sign-off for a merit badge class | Bookmarklet bridge running the counselor Bulk Entry calls ✔, or a camp-format file import | `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` | [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md) |
 | Bulk "add youth" | Membership is created only by the registration system (applications, transfers, council CSV upload), which moves money and changes council records; not recommended for automation. Bulk den/patrol placement and positions are possible | sub-unit youth adds, leadership positions | [workflows/bulk-roster-setup.md](workflows/bulk-roster-setup.md), [registration.md](registration.md) |
-| Counselor assignment for a class | Userscript | `assignToYouth` | [merit-badge-counselors.md](merit-badge-counselors.md) |
+| Counselor assignment for a class | Bookmarklet bridge ✔ | `assignToYouth` | [merit-badge-counselors.md](merit-badge-counselors.md) |
 | Activity log for a campout or service project | Userscript | `POST /advancements/v2/activities/add` | [calendar-activities-messages.md](calendar-activities-messages.md#activity-logs) |
 | Find a council by ZIP code | Can run anywhere through a small server-side fetch, since it is public | `GET /organizations/v2/zip/{zip}/council` | [organizations-and-rosters.md](organizations-and-rosters.md#finding-units-and-other-organizations) |
 | Merit badge requirement viewer | Already possible without a token (the site does this today) | catalog endpoints | [advancement-catalog.md](advancement-catalog.md) |

@@ -63,7 +63,7 @@ Counselors are identified by **memberId** everywhere on this page, and youth too
   - **`meritBadges[]`** holds the Scout's record for in-progress badges connected to this counselor, and is often empty.
   - **Each badge entry** has `meritBadgeId`, `name`, `versionId` (a number), `version` (the year, a string), `status`, `statusId`, `dateStarted`, `dateCompleted`, `percentCompleted` (a fraction such as `0.83`), `isEagleRequired`, `assignedCounselorUserId`, `leaderSignedDate`, `leaderSignedUserId`, `checkedRecordedDate`, `checkedRecordedUserId`, `poid`, `akelaId`, `requirements` (seen empty), and the `markedCompleted*`, `counselorApproved*`, `leaderApproved*` and `awarded*` fields (each a date, user ID, first and last name). Unset values are `null`.
   - **Status values seen:** `Started` and `Leader Signed`. See [youth-advancement.md](youth-advancement.md#merit-badge-requirement-records-) for what "Leader Signed" may mean.
-  - For requirement-by-requirement detail, read each Scout's record with `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements`. A counselor's token could read it for every Scout linked to them.
+  - For requirement-by-requirement detail, read each Scout's record with `GET /advancements/v2/youth/{userId}/meritBadges/{meritBadgeId}/requirements`. A counselor's token can read it for every Scout linked to them ✔.
 
 ## Searching counselors 📦
 
@@ -132,7 +132,7 @@ POST /advancements/v2/meritBadges/counselors/assignToYouth
 - **Counselors linking themselves** ("Add Youth", "Bulk Actions → Add Youths" and the dashboard's Assign button) send the same body **without `effectiveDt`**, with their own member ID as `counselorMemberId`. The bulk form leaves out badges a youth is already linked to. Read from the app's code on 2026-12-10.
 - **Status 207:** the app counts only 200 as success. A 207 means some youth were refused, and the body is the per-youth list below.
 - **Errors:** on failure the body is an array of per-youth results, `[{youthMemberId, processed: false, message}]`. Successful youth have `processed: true`. A body of `[{errorDesc}]` is a whole-request failure.
-- **No current registration:** a member ID with no current youth registration fails the whole request with a 409 and a plain object, not an array: `{"errorCode": "C409", "message": "Conflict", "errorDesc": "There is no active youth position for the given memberId - memberId: <id>"}`. The answer has no per-youth rows, so with several Scouts in one request it can't say who else was or wasn't linked (only seen with one Scout so far). Scoutbook Tools therefore links one Scout per request, each sent as soon as the one before is answered, and shows `errorDesc` (the useful part) by that Scout's name.
+- **No current registration:** a member ID with no current youth registration fails the whole request with a 409 and a plain object, not an array: `{"errorCode": "C409", "message": "Conflict", "errorDesc": "There is no active youth position for the given memberId - memberId: <id>"}`. The answer has no per-youth rows, so with several Scouts in one request it can't say who else was or wasn't linked (only seen with one Scout so far). Linking works for a counselor one Scout per request ✔ (2026-12), which keeps each refusal tied to its Scout; `errorDesc` is the useful part to show.
 - **Eligibility:** the page lists some youth as "Not Eligible", for example youth outside the unit or without the right registration. Read the dashboard or roster first.
 
 Reading assignments: `POST …/counselors/youths/assigned`. The body is built by the caller; it was not traced.
@@ -152,7 +152,7 @@ The first takes a single object; the second takes an array.
 - **The dashboard's "Remove Youth" dialog** sends one `youths/removeMeritBadges` with every picked youth and badge. Then it sends `removeFromYouth` for the youth whose every linked badge was removed, which takes them off the counselor's list. Youth left with no badges otherwise stay in the profile's `youths[]` with an empty `meritBadgesCounseling`. Read from the app's code on 2026-12-10.
 - **A row's own "Unassign" button** (the dashboard's per-badge lists and class lists) asks "Do you want to stop counseling this Merit Badge for {name}?" and sends `youths/removeMeritBadges` for that one badge. It never sends `removeFromYouth`, so a Scout whose last badge is unassigned stays on the list with no badges.
 - **Answers:** the page counts any 2xx as success. On failure it shows the body's `errorDesc`. If the second call fails, it says "Merit badges were removed, but unassigning the counselor from the youth(s) failed." The success body was not observed.
-- **Scoutbook Tools' Unlink Scouts** sends the same calls, one Scout at a time. An option decides whether a Scout left with no badges also gets `removeFromYouth` (like Remove Youth) or stays on the list (like Unassign).
+- **Both calls work for a counselor** ✔, sent for one Scout at a time (2026-12).
 
 ## Counselor classes 📦
 
