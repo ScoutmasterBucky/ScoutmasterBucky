@@ -87,7 +87,7 @@ A family pays an entry by card through Stripe:
 
 Units set up Stripe through the `stripe/profile` and `stripe/onboardURL` calls. `GET …/stripe/profile` without a token returns `C401` from the backend rather than the gateway's `M401`, which shows the gateway lets that route through without a token check.
 
-A Scoutmaster Bucky tool should not take or move money. Recording a charge in the ledger is the most it should do.
+A tool should not take or move money. Recording a charge in the ledger is the most it should do.
 
 ## Purchase orders and the Scout Shop
 

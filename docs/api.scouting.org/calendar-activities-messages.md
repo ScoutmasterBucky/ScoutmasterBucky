@@ -289,7 +289,7 @@ The body is `multipart/form-data`:
 
 ### Guardrails
 
-scouts-cli requires a typed, random confirmation code before every send, and records each attempt in a local audit log (see [building-tools.md](building-tools.md)). A Scoutmaster Bucky tool that emails families should do at least as much:
+scouts-cli requires a typed, random confirmation code before every send, and records each attempt in a local audit log (see [building-tools.md](building-tools.md)). A tool that emails families should do at least as much:
 
 - preview the message;
 - show the recipient count;

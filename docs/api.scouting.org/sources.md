@@ -39,7 +39,7 @@ About 250 `GET` requests on 2026-12-08:
 
 - every GET path in the inventory without a path parameter, plus catalog paths with known public IDs;
 - every lookup (84 paths);
-- CORS preflights from `https://advancements.scouting.org`, `https://scoutmasterbucky.com` and a `null` origin;
+- CORS preflights from `https://advancements.scouting.org`, another website's origin and a `null` origin;
 - the public helpers on other hosts (ZIP to council, scoutconnect-api, the iCal feed with a non-existent unit ID).
 
 Requests were sent one at a time with a pause between them. Results are in [endpoints.json](endpoints.json) (`verified`) and [public-response-shapes.md](public-response-shapes.md).

@@ -4,9 +4,10 @@ This folder documents the HTTP APIs behind Scoutbook Plus (advancements.scouting
 
 - the JavaScript of the official web app,
 - several open-source projects that call the API,
-- unauthenticated test requests against the live servers.
+- unauthenticated test requests against the live servers,
+- a merit badge counselor's own signed-in requests.
 
-It is meant for building tools for Scoutmaster Bucky's site, such as bulk merit badge signoff for a class or bulk roster setup. [sources.md](sources.md) explains where each fact came from and how it was checked.
+It is meant for anyone building tools on these APIs, such as bulk merit badge signoff for a class or bulk roster setup. [sources.md](sources.md) explains where each fact came from and how it was checked.
 
 **Last researched:** 2026-12-08, against advancements.scouting.org build `main.4b146597debc19fefd24.js` (app version 1.101.0) and my.scouting.org build `2f0cc5e44778a1fad4de`. The index lists 856 endpoints; about 100 were confirmed public.
 
@@ -16,7 +17,7 @@ It is meant for building tools for Scoutmaster Bucky's site, such as bulk merit 
 |---|---|
 | [authentication.md](authentication.md) | Logging in, the JWT, refresh, required headers, CORS, roles |
 | [conventions.md](conventions.md) | IDs, data types, dates, errors, versions, pagination, rate limits |
-| [building-tools.md](building-tools.md) | How a Scoutmaster Bucky tool could reach the API, safety guardrails, terms of use |
+| [building-tools.md](building-tools.md) | How a tool could reach the API, safety guardrails, terms of use |
 | [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md) | Step-by-step: sign off a merit badge class in bulk |
 | [workflows/bulk-roster-setup.md](workflows/bulk-roster-setup.md) | Step-by-step: what "bulk add youth" can and cannot mean |
 | [advancement-catalog.md](advancement-catalog.md) | Public merit badge, rank, adventure and award definitions and requirements |
@@ -40,7 +41,7 @@ It is meant for building tools for Scoutmaster Bucky's site, such as bulk merit 
 - **Base URL:** `https://api.scouting.org`. It is a MuleSoft gateway behind nginx; response headers include `x-esb-version` and `x-esb-environment: pd`.
 - **Auth:** a JWT obtained from `https://auth.scouting.org/api/users/{username}/authenticate`, sent as `Authorization: bearer <jwt>`. Tokens usually last about 8 hours, though one project reports 30–60 minutes. Repeated failed sign-ins can get an account flagged, so a tool should reuse the token from the user's own browser session instead of asking for a password. See [authentication.md](authentication.md).
 - **Public without login:** the advancement catalog (merit badges, ranks, adventures, awards, Sea Scout electives and their requirements), nearly all `/lookups/*` lists, the council for a ZIP code, and unit calendar iCal feeds. Everything else about people, units and progress needs a token.
-- **Browser calls from another site are blocked.** CORS allows only `https://advancements.scouting.org`, so a page on scoutmasterbucky.com cannot call the API directly. [building-tools.md](building-tools.md) lists the options.
+- **Browser calls from another site are blocked.** CORS allows only `https://advancements.scouting.org`, so a page on any other site cannot call the API directly. [building-tools.md](building-tools.md) lists the options.
 - **Checked signed in:** 13 calls, reads and writes, work for a merit badge counselor (2026-12-10 to 2026-12-14). [sources.md](sources.md#checked-signed-in-as-a-counselor) lists them.
 - **Bulk writes already exist.** One `POST /advancements/v2/youth/meritBadges/{meritBadgeId}/requirements` call can mark requirements complete, counselor-approve or leader-approve them for many youth at once. The official counselor "Bulk Entry" and "Class Entry" pages use it. See [workflows/merit-badge-class-signoff.md](workflows/merit-badge-class-signoff.md).
 - **Scoutbook Plus can't add a youth to a unit.** Membership is created by the registration back end that my.scouting.org uses: online applications, transfers, renewals, and council CSV uploads. Those calls involve fees and council records; see [registration.md](registration.md). Once someone is on the roster, the API can place youth in dens and patrols, add them to a counselor's class, and assign counselors in bulk. See [workflows/bulk-roster-setup.md](workflows/bulk-roster-setup.md).

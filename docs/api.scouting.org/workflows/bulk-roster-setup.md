@@ -31,7 +31,7 @@ A tool cannot skip registration. What it can do:
   - a Unit Key 3 pays the unit's renewal;
   - a council registrar uploads a CSV of new members or builds a recharter batch.
 
-  They take fees, run validation and change the council's records, so they are out of scope for a Scoutmaster Bucky tool unless Scouting America approves it. A tool can still read: for example, list who is due for renewal from `orgYouths` with `includeRegistrationDetails: true` and remind the families.
+  They take fees, run validation and change the council's records, so they are out of scope for an outside tool unless Scouting America approves it. A tool can still read: for example, list who is due for renewal from `orgYouths` with `includeRegistrationDetails: true` and remind the families.
 
 After registration is processed, the new member appears in the unit's roster in Scoutbook Plus. A tool should then pick up from Part 2.
 

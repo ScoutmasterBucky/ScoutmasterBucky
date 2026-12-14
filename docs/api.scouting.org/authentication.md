@@ -107,7 +107,7 @@ Notes:
 | `api.scouting.org` | `https://advancements.scouting.org` only | `Access-Control-Allow-Origin: https://advancements.scouting.org` with `Access-Control-Allow-Credentials: true`. Exposed headers: `x-correlation-id`, `x-esb-build`, `x-esb-host`. Preflight allows `authorization`, `content-type` and `x-esb-url`, and caches for 30 s. |
 | `auth.scouting.org` | `https://advancements.scouting.org` only | Preflight from advancements gets 204 with `POST` allowed. Preflight from another origin gets 400. |
 
-- A request from any other origin, such as `https://scoutmasterbucky.com` or a `null` origin, gets no `Access-Control-Allow-Origin` header.
+- A request from any other origin, such as another website or a `null` origin, gets no `Access-Control-Allow-Origin` header.
 - So a web page on another site cannot read API responses, public or not. [building-tools.md](building-tools.md) covers the workarounds.
 
 ## Roles, permissions and choosing a unit

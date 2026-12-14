@@ -125,6 +125,6 @@ This repository's `download-updates.ts` already reads the merit badge catalog fr
 
 ## Using the catalog in tools
 
-- **Caching:** the catalog changes a few times a year. Cache it on the Scoutmaster Bucky server; the site already downloads it for its merit badge pages.
+- **Caching:** the catalog changes a few times a year. Cache it (for example on the tool's server) instead of reading it again for every user.
 - **Which version a youth is on:** a youth's own record says which `versionId` they are working on. For any write, read that version's requirement IDs, because requirement IDs differ between versions. See [youth-advancement.md](youth-advancement.md).
 - **Checking a version for a class:** before a class signoff, confirm that each selected requirement ID belongs to the `versionId` you are writing. The server rejects mismatches per requirement (see [youth-advancement.md](youth-advancement.md#responses-from-bulk-writes)).

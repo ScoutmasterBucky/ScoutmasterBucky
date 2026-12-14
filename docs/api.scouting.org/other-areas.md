@@ -49,7 +49,7 @@ Address fields use a third-party service, Precisely:
 1. `GET https://api.scouting.org/registrations/v2/precisely/token` 🔒 returns a short-lived Precisely token.
 2. `POST https://api.cloud.precisely.com/v1/autocomplete` or `/v2/express-autocomplete` with that token and an `x-transaction-id` header returns address suggestions.
 
-A Scoutmaster Bucky tool has no reason to call this.
+A unit or counselor tool has no reason to call this.
 
 ## Council and location services
 

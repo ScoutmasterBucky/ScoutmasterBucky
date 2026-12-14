@@ -1,10 +1,10 @@
 # Building tools on these APIs
 
-How a Scoutmaster Bucky tool could use the APIs described in this folder, and what to watch out for. This page is advice drawn from the research, not something Scouting America publishes.
+How a tool could use the APIs described in this folder, and what to watch out for. This page is advice drawn from the research, not something Scouting America publishes.
 
 ## The hard constraints
 
-1. **CORS blocks other sites.** `api.scouting.org` and `auth.scouting.org` only allow the origin `https://advancements.scouting.org` (verified; see [authentication.md](authentication.md#cors--verified)). JavaScript on `scoutmasterbucky.com` cannot read any response, public or not.
+1. **CORS blocks other sites.** `api.scouting.org` and `auth.scouting.org` only allow the origin `https://advancements.scouting.org` (verified; see [authentication.md](authentication.md#cors--verified)). JavaScript on any other site cannot read any response, public or not.
 2. **There is no API key or OAuth for third parties.** The only credential is the user's own session token, which acts with all of that person's rights.
 3. **Sign-in is protected.** The sign-in page has a reCAPTCHA, the my.scouting.org sign-in endpoint is broken, and repeated failed sign-ins can get an account flagged (see [authentication.md](authentication.md#what-other-community-projects-report-)).
 4. **The API is unofficial for outside use.** It is the private back end of Scouting America's own apps. It can change without notice, and the field names, versions and even paths have changed before (v1 to v2, the my.scouting.org sign-in). Read Scouting America's terms of use before publishing a tool, and tell users the tool is not endorsed.
@@ -16,11 +16,11 @@ How a Scoutmaster Bucky tool could use the APIs described in this folder, and wh
 | **Generate a file to import** | The tool builds a file; the leader uploads it in Scoutbook Plus | Merit badge class sign-off (camp import), vendor-style advancement import | No API calls and no token at all. File layouts are only partly known (see [imports.md](imports.md)); processing is slow |
 | **Userscript or browser extension** on `advancements.scouting.org` | Code runs inside the official site's origin, so CORS allows it. It reads the token the app already stores (`localStorage.LOGIN_DATA`, as scouts-cli does) | Bulk sign-off, bulk den or patrol setup, bulk leadership positions | The user must install something. Breaks if the app changes how it stores the token |
 | **Bookmarklet** | Like a userscript, but run by clicking a bookmark while on the site | One-off bulk jobs | Size limits; harder to update; same breakage risk |
-| **Bookmarklet bridge** ✔ | The tool page lives on our site. A small bookmarklet on the signed-in advancements.scouting.org tab answers the page's `postMessage` requests by calling the API there, then posts the results back. See [The bookmarklet bridge](#the-bookmarklet-bridge) | Tools with a real UI that we want to update by deploying our site | The user drags a bookmark once and clicks it once per session; the Scoutbook tab must stay open; desktop browsers only |
+| **Bookmarklet bridge** ✔ | The tool page lives on the tool's own site. A small bookmarklet on the signed-in advancements.scouting.org tab answers the page's `postMessage` requests by calling the API there, then posts the results back. See [The bookmarklet bridge](#the-bookmarklet-bridge) | Tools with a real UI that can be updated by redeploying the tool's site | The user drags a bookmark once and clicks it once per session; the Scoutbook tab must stay open; desktop browsers only |
 | **Local command-line tool** | Runs on the leader's computer with a token they paste in, like scouts-cli | Power users | Not friendly for most leaders |
-| **Server-side proxy** on Scoutmaster Bucky | The browser sends the user's token to our server, which calls the API | Nothing that the other options can't do | Our server would hold people's tokens. A token is full access to the account, including youth records, so this carries real risk and responsibility. Not recommended |
+| **Server-side proxy** on the tool's server | The browser sends the user's token to the tool's server, which calls the API | Nothing that the other options can't do | The server would hold people's tokens. A token is full access to the account, including youth records, so this carries real risk and responsibility. Not recommended |
 
-**Recommendation:** use the bookmarklet bridge for tools on scoutmasterbucky.com, and file generation where an import exists (merit badge class results → camp import). Both keep the user's token inside their own browser and the official site.
+**Recommendation:** use the bookmarklet bridge for tools hosted on their own site, and file generation where an import exists (merit badge class results → camp import). Both keep the user's token inside their own browser and the official site.
 
 ## The bookmarklet bridge
 

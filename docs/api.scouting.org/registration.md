@@ -9,7 +9,7 @@ Everything on this page comes from the my.scouting.org app's code (build `2f0cc5
 - **Units can:** accept or decline online applications, transfer members in, move members between units, and pay a unit renewal. Each needs a specific role (see [Who can do what](#who-can-do-what)).
 - **Only councils can:** register people from a CSV file ("Additional Registration"), build recharter and new-unit batches, merge duplicate people and set up coming-soon units.
 - **Almost every write moves money or changes the council's official records.** Payments, fees, Youth Protection rules and background checks are enforced here. A mistake can't be undone from Scoutbook Plus.
-- **Recommendation:** a Scoutmaster Bucky tool should at most read (for example, who is up for renewal) and send the leader to the right my.scouting.org page. It should not submit applications, payments or batches. Scouting America's approval would be the minimum before automating any of it.
+- **Recommendation:** a tool should at most read (for example, who is up for renewal) and send the leader to the right my.scouting.org page. It should not submit applications, payments or batches. Scouting America's approval would be the minimum before automating any of it.
 - **Nothing here is a shortcut around registration.** Even the council CSV upload runs every person through fee calculation, validation and payment.
 
 ## How the my.scouting.org app calls the API
@@ -162,7 +162,7 @@ The app writes the CSV itself. Booleans are `TRUE`/`FALSE` (except `isform28573`
 | Adults and participants | `council_number`; applicant name, address (3 lines), city, state, ZIP, county, phone, date of birth, gender, country, ethnicity; `ssn`, `occupation`, `employer`, `email`; `eagle_scout`, `eagle_scout_date_earned`, `ypt_completion_date`; `position`, `applicant_member_id`, `bl_subscription`, `org_guid`, `term_effective_date`, `term_expiration_date`, `is_multiple`, `cbc_auth_date`, `isform28573`, `transfer_member_id`, `paid_transfer`, `advancepay_recharter` |
 | Youth | The applicant columns, `youth_grade`, `youth_school`; a parent block (`parent_member_id`, names, address, phone, gender, date of birth, occupation, employer, email, relationship); an adult partner block (`ap_…`); `bl_subscription`, `ap_bl_subscription`, `advancepay_recharter` |
 
-The adult file has a Social Security number column (for background checks). A Scoutmaster Bucky tool must never collect or handle it.
+The adult file has a Social Security number column (for background checks). A tool must never collect or handle it.
 
 ### Adding rows to a recharter
 
