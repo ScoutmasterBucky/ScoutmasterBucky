@@ -341,7 +341,8 @@ const V = {
     const by = { soon: 'Soonest', ...(F.zip && F.f !== 'on' ? { near: 'Nearest' } : {}), ...(n > 1 ? { most: 'Most of my badges' } : {}) }, so = by[sort] ? sort : 'soon';
     const L = curL = sub.c === 'cal' && !F.day ? null : listData(so);
     let rows = L ? L.items : [];
-    if (so === 'most') rows = [...rows].sort((a, b) => hits(b.e) - hits(a.e) || a.d.localeCompare(b.d) || (b.e.k || 0) - (a.e.k || 0));
+    /* most of my badges: Scoutmaster Bucky events lead each group, then the API's own order (date, then start time) */
+    if (so === 'most') rows = rows.map((r, i) => [r, i]).sort(([a, i], [b, j]) => hits(b.e) - hits(a.e) || (b.e.k || 0) - (a.e.k || 0) || i - j).map(x => x[0]);
     /* all of them are loaded to sort them, but they still show 20 at a time */
     const LL = so === 'most' && L ? { ...L, next: rows.length > mostN ? 'here' : null, total: rows.length } : L, shown = so === 'most' ? rows.slice(0, mostN) : rows;
     const pinAt = F.pin && rows[0]?.e, place = F.pin ? `at the map pin${pinAt?.l ? ` near ${esc(pinAt.l.split(', ').slice(-2).join(', '))}` : ''}` : F.zip ? `within ${F.mi} miles of ${esc(F.zip)}` : F.st ? `in ${esc(STN[F.st])}` : '';
