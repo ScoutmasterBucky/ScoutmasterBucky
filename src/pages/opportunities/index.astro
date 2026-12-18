@@ -1,0 +1,26 @@
+---
+import DefaultLayout from '~/layouts/default-layout.astro';
+import meritBadges from '~/data/merit-badges.yaml';
+import map from '~/data/opportunities-map.json';
+import '~/assets/opportunities/opportunities.css';
+
+// Badge names for the page. Pictures are small copies in /opportunities/badges/.
+const badges = Object.fromEntries(Object.entries(meritBadges as Record<string, { name: string }>).map(([id, b]) => [id, b.name]));
+const data = JSON.stringify({ badges, states: map.states }).replace(/</g, '\\u003c');
+---
+
+<DefaultLayout title="Merit Badge Opportunities">
+    <div id="opp" class="opp">
+        <div id="opp-app">
+            <h1>Merit Badge Opportunities</h1>
+            <p>Loading merit badge classes…</p>
+            <noscript><p>This page needs JavaScript to search for classes.</p></noscript>
+        </div>
+        <dialog id="opp-dlg" aria-label="Event details"></dialog>
+    </div>
+    <script type="application/json" id="opp-data" set:html={data} />
+</DefaultLayout>
+
+<script>
+    import '~/assets/opportunities/opportunities.js';
+</script>

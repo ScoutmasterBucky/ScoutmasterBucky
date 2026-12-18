@@ -95,6 +95,11 @@ component(
                         src="/images/merit-badges-icon.png"
                     ></menu-button>
                     <menu-button
+                        href="/opportunities/"
+                        title="Opportunities"
+                        src="/images/opportunities-icon.png"
+                    ></menu-button>
+                    <menu-button
                         href="/test-labs/"
                         title="Test Lab"
                         src="/images/test-lab-icon.webp"
