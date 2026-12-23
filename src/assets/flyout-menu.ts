@@ -95,14 +95,14 @@ component(
                         src="/images/merit-badges-icon.png"
                     ></menu-button>
                     <menu-button
-                        href="/opportunities/"
-                        title="Opportunities"
-                        src="/images/opportunities-icon.png"
-                    ></menu-button>
-                    <menu-button
                         href="/test-labs/"
                         title="Test Lab"
                         src="/images/test-lab-icon.webp"
+                    ></menu-button>
+                    <menu-button
+                        href="/opportunities/"
+                        title="Opportunities"
+                        src="/images/opportunities-icon.png"
                     ></menu-button>
                     <menu-button
                         href="/scout-ranks/"
@@ -113,6 +113,11 @@ component(
                         href="/other-awards/"
                         title="Other Awards"
                         src="/images/other-awards-icon.png"
+                    ></menu-button>
+                    <menu-button
+                        href="/history/"
+                        title="History"
+                        src="/images/history-icon.png"
                     ></menu-button>
                 </div>
             </div>

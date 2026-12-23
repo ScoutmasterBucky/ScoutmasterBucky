@@ -38,9 +38,17 @@ a:hover {
     flex-shrink: 0;
 }
 
-@media (min-width: 480.0001px) and (max-width: 768px) {
+/* Six buttons across: hide icons on tablets, keep them close to the text above that */
+@media (min-width: 480.0001px) and (max-width: 820px) {
     .icon-wrapper {
         display: none;
+    }
+}
+
+@media (min-width: 820.0001px) {
+    .icon-wrapper {
+        width: 43px; /* Includes 8px padding */
+        padding-right: 8px;
     }
 }
 
