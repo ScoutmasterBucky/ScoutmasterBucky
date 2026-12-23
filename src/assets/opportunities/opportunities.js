@@ -10,9 +10,11 @@ const D = JSON.parse(document.getElementById('opp-data').textContent);
 const { badges: BN, states: SP } = D;
 const API = (import.meta.env.PUBLIC_EVENTS_API || (location.hostname === 'localhost' ? 'http://localhost:3100' : 'https://events-api.scoutmasterbucky.com')).replace(/\/$/, '');
 const BUCKYIMG = '/opportunities/bucky.webp';
-const TH = b => `/opportunities/badges/${b}.webp`;
+const TH = b => `/opportunities/badges/${encodeURIComponent(b)}.webp`;
 const $ = (s, r = root) => r.querySelector(s);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+/* only web links from the API are shown, so a listing can't carry a javascript: link */
+const webUrl = u => { try { const p = new URL(u); return /^https?:$/.test(p.protocol) ? p.href : ''; } catch { return ''; } };
 const EAGLE = 'camping,citizenship-in-the-community,citizenship-in-the-nation,citizenship-in-the-world,communication,cooking,cycling,emergency-preparedness,environmental-science,family-life,first-aid,hiking,lifesaving,personal-fitness,personal-management,sustainability,swimming'.split(',');
 const STN = { ...Object.fromEntries(SP.map(s => [s.a, s.n])), OS: 'Overseas (military)' };
 
@@ -102,7 +104,7 @@ const EVS = new Map();
 function ev(x) {
   let e = EVS.get(x.id);
   if (!e) {
-    e = { i: x.id, t: x.title, h: x.host, c: x.kind, f: x.format === 'online' ? 'on' : 'in', st: x.state, l: x.format === 'online' ? 'Online' : x.place, ll: x.lat != null ? [x.lat, x.lon] : null, ap: x.approximateLoc, b: x.badges, s: x.sessions.map(s => [s.start, s.end, s.time]), u: x.url, p: x.price, note: x.note, k: x.bucky ? 1 : 0 };
+    e = { i: x.id, t: x.title, h: x.host, c: x.kind, f: x.format === 'online' ? 'on' : 'in', st: x.state, l: x.format === 'online' ? 'Online' : x.place, ll: x.lat != null ? [x.lat, x.lon] : null, ap: x.approximateLoc, b: (x.badges || []).filter(b => Object.hasOwn(BN, b)), s: x.sessions.map(s => [s.start, s.end, s.time]), u: webUrl(x.url), p: x.price, note: x.note, k: x.bucky ? 1 : 0 };
     EVS.set(x.id, e);
   }
   return e;
@@ -432,8 +434,8 @@ async function openEv(id) {
   let e = EVS.get(id);
   if (!e) { try { e = ev((await getJSON(`/v1/events/${encodeURIComponent(id)}`, {})).event); } catch { return; } }
   const dates = e.s.filter(s => s[1] >= TODAY), m = awayMi(e);
-  dlg.innerHTML = `<div class="dh"><h2>${esc(e.t)}</h2><button class="x" data-close>Close</button></div><div class="db">${e.k ? `<p><span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span></p>` : ''}<dl><dt>When</dt><dd>${dates.slice(0, dates.length > 9 ? 8 : 9).map(s => esc(niceY(s[0]) + (s[1] > s[0] ? ' to ' + nice(s[1]) : '') + (s[2] ? ', ' + clock(e, s) : ''))).join('<br>')}${dates.length > 9 ? `<br>and ${dates.length - 8} more dates` : ''}</dd><dt>Where</dt><dd>${e.f === 'on' ? 'Online, join from anywhere' : esc(e.l || 'To be announced') + (m != null ? `<br><b>${away(e)}</b> in a straight line${e.ap ? ', measured to the town' : ''}` : '')}</dd><dt>Host</dt><dd>${esc(e.h)}</dd>${e.p ? `<dt>Cost</dt><dd>${e.p === 'Free' ? 'Free' : `From ${esc(e.p)}. Check the event page for the full price.`}</dd>` : ''}${e.note ? `<dt>Note</dt><dd>${esc(e.note)}.</dd>` : ''}<dt>Badges</dt><dd>${e.b.length ? `<p class="prep">${e.k ? '' : `<b>This is not a Scoutmaster Bucky class.</b> `}Badge links open requirements and resources on ScoutmasterBucky.com. They can help you prepare for any merit badge, but your counselor may prefer other resources.</p><div class="blist">${e.b.map(b => `<a href="/merit-badges/${b}/" target="_blank" rel="noopener" title="${bname(b)} requirements and resources">${patch(b)}${bname(b)}</a>`).join('')}</div>` : unlisted(e) + '.'}</dd></dl>
-<div class="acts"><a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">${/facebook\.com/.test(e.u) ? 'Event page on Facebook' : 'Event page and sign-up'}</a><button class="btn sec" data-ics="${e.i}">Add to my calendar</button></div></div>`;
+  dlg.innerHTML = `<div class="dh"><h2>${esc(e.t)}</h2><button class="x" data-close>Close</button></div><div class="db">${e.k ? `<p><span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span></p>` : ''}<dl><dt>When</dt><dd>${dates.slice(0, dates.length > 9 ? 8 : 9).map(s => esc(niceY(s[0]) + (s[1] > s[0] ? ' to ' + nice(s[1]) : '') + (s[2] ? ', ' + clock(e, s) : ''))).join('<br>')}${dates.length > 9 ? `<br>and ${dates.length - 8} more dates` : ''}</dd><dt>Where</dt><dd>${e.f === 'on' ? 'Online, join from anywhere' : esc(e.l || 'To be announced') + (m != null ? `<br><b>${away(e)}</b> in a straight line${e.ap ? ', measured to the town' : ''}` : '')}</dd><dt>Host</dt><dd>${esc(e.h)}</dd>${e.p ? `<dt>Cost</dt><dd>${e.p === 'Free' ? 'Free' : `From ${esc(e.p)}. Check the event page for the full price.`}</dd>` : ''}${e.note ? `<dt>Note</dt><dd>${esc(e.note)}.</dd>` : ''}<dt>Badges</dt><dd>${e.b.length ? `<p class="prep">${e.k ? '' : `<b>This is not a Scoutmaster Bucky class.</b> `}Badge links open requirements and resources on ScoutmasterBucky.com. They can help you prepare for any merit badge, but your counselor may prefer other resources.</p><div class="blist">${e.b.map(b => `<a href="/merit-badges/${encodeURIComponent(b)}/" target="_blank" rel="noopener" title="${bname(b)} requirements and resources">${patch(b)}${bname(b)}</a>`).join('')}</div>` : unlisted(e) + '.'}</dd></dl>
+<div class="acts">${e.u ? `<a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">${/facebook\.com/.test(e.u) ? 'Event page on Facebook' : 'Event page and sign-up'}</a>` : ''}<button class="btn sec" data-ics="${e.i}">Add to my calendar</button></div></div>`;
   dlg.showModal();
 }
 function ics(e) {

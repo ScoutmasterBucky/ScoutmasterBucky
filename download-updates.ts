@@ -14,7 +14,7 @@ import {
     writeFile,
     unlink,
 } from 'node:fs/promises';
-import { Driver, Element } from 'cloud-one';
+import { parseHTML } from 'linkedom';
 import debug from 'debug';
 import { dump } from 'js-yaml';
 import {
@@ -23,7 +23,6 @@ import {
     existingHash,
 } from './requirements-from-api.ts';
 
-type DOM = Window & typeof globalThis & { requestUrl: string };
 type UpdatedSingle = Record<string, number>;
 type UpdatedAll = Record<string, UpdatedSingle>;
 interface Downloader {
@@ -42,23 +41,18 @@ interface Args {
     ['--filter']?: string;
     TARGET: string[];
 }
-// Response headers recorded when a file was downloaded. Only Last-Modified and
-// Content-Length are used because they are readable on cross-origin responses;
-// the file server does not expose ETag to scripts.
+// Response headers recorded when a file was downloaded, used to tell if the
+// file has changed since then.
 interface HttpCacheEntry {
     url: string;
     lastModified: string;
     contentLength: string | null;
 }
 type HttpCache = Record<string, HttpCacheEntry>;
-interface ResponseInfo {
-    status: number;
-    lastModified?: string | null;
-    contentLength?: string | null;
-    size?: number;
-}
-
-const driver = new Driver();
+// The most recently loaded page. Several selectors are usually run against the
+// same page, so this avoids fetching it again.
+let currentPage: { url: string; finalUrl: string; document: Document } | null =
+    null;
 let errorsDetected = false;
 
 const downloadables: Downloader[] = [
@@ -146,16 +140,45 @@ function safeName(name: string) {
     return safe;
 }
 
-const debugGetHtmlDom = debug('getHtmlDom');
-async function getHtmlDom(url: string, selector: string) {
-    if (driver.url !== url) {
-        debugGetHtmlDom('Navigating to %s', url);
-        await driver.get(url, { bypassCloudflare: true });
-    } else {
-        debugGetHtmlDom('Already at %s, not navigating', url);
+async function fetchOk(url: string) {
+    const response = await fetch(url);
+
+    if (response.headers.get('cf-mitigated') === 'challenge') {
+        throw new Error(`Blocked by a Cloudflare challenge: ${url}`);
     }
 
-    const result = await driver.selectAll(selector);
+    const retryAfter = response.headers.get('retry-after');
+
+    if (!response.ok && retryAfter) {
+        throw new Error(
+            `HTTP ${response.status}, the site is limiting requests. Retry after ${retryAfter}: ${url}`
+        );
+    }
+
+    if (!response.ok) {
+        throw new Error(`HTTP ${response.status} while downloading ${url}`);
+    }
+
+    return response;
+}
+
+const debugGetHtmlDom = debug('getHtmlDom');
+async function getHtmlDom(url: string, selector: string) {
+    if (currentPage?.url !== url) {
+        debugGetHtmlDom('Fetching %s', url);
+        // scouting.org blocks an address for an hour if it loads pages too fast
+        if (currentPage) {
+            await sleep(1000);
+        }
+
+        const response = await fetchOk(url);
+        const { document } = parseHTML(await response.text());
+        currentPage = { url, finalUrl: response.url || url, document };
+    } else {
+        debugGetHtmlDom('Already loaded %s, not fetching', url);
+    }
+
+    const result = [...currentPage.document.querySelectorAll(selector)];
     debugGetHtmlDom(
         'Found %d elements for selector "%s" on %s',
         result.length,
@@ -263,37 +286,29 @@ async function isUnchanged(url: string, destPath: string) {
         return false;
     }
 
-    // A HEAD request with no custom headers needs no CORS preflight, which
-    // filestore.scouting.org rejects. That's why If-None-Match and
-    // If-Modified-Since can't be sent from the page.
-    const head = await driver.tab.evaluate<ResponseInfo>(
-        `async (url) => {
-            try {
-                const response = await fetch(url, { method: 'HEAD', cache: 'no-store' });
+    let head: Response;
 
-                return {
-                    status: response.status,
-                    lastModified: response.headers.get('last-modified'),
-                    contentLength: response.headers.get('content-length'),
-                };
-            } catch (err) {
-                return { status: 0 };
-            }
-        }`,
-        [url]
-    );
+    try {
+        head = await fetch(url, { method: 'HEAD' });
+    } catch (err) {
+        debugIsUnchanged('HEAD %s failed: %s', url, err);
+        return false;
+    }
+
+    const lastModified = head.headers.get('last-modified');
+    const contentLength = head.headers.get('content-length');
     debugIsUnchanged(
         'HEAD %s: status %d, Last-Modified %s, Content-Length %s',
         url,
         head.status,
-        head.lastModified,
-        head.contentLength
+        lastModified,
+        contentLength
     );
 
     return (
         head.status === 200 &&
-        head.lastModified === cached.lastModified &&
-        head.contentLength === cached.contentLength
+        lastModified === cached.lastModified &&
+        contentLength === cached.contentLength
     );
 }
 
@@ -304,55 +319,9 @@ async function saveBinaryFile(url: string, destPath: string) {
         return;
     }
 
-    // Fetch from inside the current page so the request uses the browser
-    // session that already passed Cloudflare. This avoids Chrome's PDF viewer
-    // and download manager entirely. Files are either same-origin or on
-    // filestore.scouting.org, which allows CORS.
-    debugSaveBinaryFile('Fetching %s from within %s', url, driver.url);
-    const info = await driver.tab.evaluate<ResponseInfo>(
-        `async (url) => {
-            const response = await fetch(url, { cache: 'no-store' });
-
-            if (!response.ok) {
-                return { status: response.status };
-            }
-
-            window.__download = new Uint8Array(await response.arrayBuffer());
-
-            return {
-                status: response.status,
-                lastModified: response.headers.get('last-modified'),
-                contentLength: response.headers.get('content-length'),
-                size: window.__download.length,
-            };
-        }`,
-        [url]
-    );
-
-    if (info.size === undefined) {
-        throw new Error(`HTTP ${info.status} while downloading ${url}`);
-    }
-
-    // Transfer in chunks to keep each CDP message a reasonable size
-    const chunkSize = 8 * 1024 * 1024;
-    const chunks: Buffer[] = [];
-
-    for (let offset = 0; offset < info.size; offset += chunkSize) {
-        debugSaveBinaryFile(
-            'Transferring bytes %d-%d of %d',
-            offset,
-            Math.min(offset + chunkSize, info.size),
-            info.size
-        );
-        const base64 = await driver.tab.evaluate<string>(
-            '(offset, length) => window.__download.subarray(offset, offset + length).toBase64()',
-            [offset, chunkSize]
-        );
-        chunks.push(Buffer.from(base64, 'base64'));
-    }
-
-    await driver.tab.evaluate('() => { delete window.__download; }');
-    const body = Buffer.concat(chunks);
+    debugSaveBinaryFile('Fetching %s', url);
+    const response = await fetchOk(url);
+    const body = Buffer.from(await response.arrayBuffer());
     debugSaveBinaryFile('Writing %d bytes to %s', body.length, destPath);
     await writeFile(destPath, body);
 
@@ -369,17 +338,59 @@ async function saveBinaryFile(url: string, destPath: string) {
     // run downloads this file again next time
     const cache = await loadHttpCache();
 
-    if (info.lastModified) {
+    const lastModified = response.headers.get('last-modified');
+
+    if (lastModified) {
         cache[destPath] = {
             url,
-            lastModified: info.lastModified,
-            contentLength: info.contentLength ?? null,
+            lastModified,
+            contentLength: response.headers.get('content-length'),
         };
     } else {
         delete cache[destPath];
     }
 
     await writeJson(httpCacheFile, cache);
+}
+
+const voidElements = new Set(
+    'area base br col embed hr img input link meta source track wbr'.split(' ')
+);
+const rawTextElements = new Set(['script', 'style']);
+
+function escapeHtml(text: string) {
+    return text.replace(/&/g, '&amp;').replace(/\u00a0/g, '&nbsp;');
+}
+
+// Writes HTML the way browsers do. linkedom's innerHTML writes entities and
+// empty elements differently, which makes unchanged pages look like updates.
+function innerHtml(parent: Element): string {
+    let html = '';
+
+    for (const node of parent.childNodes) {
+        if (node.nodeType === 3) {
+            const text = node.textContent ?? '';
+            html += rawTextElements.has(parent.localName)
+                ? text
+                : escapeHtml(text).replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        } else if (node.nodeType === 8) {
+            html += `<!--${node.textContent}-->`;
+        } else if (node.nodeType === 1) {
+            const element = node as Element;
+            const name = element.localName;
+            const attributes = [...element.attributes].map(
+                ({ name, value }) =>
+                    ` ${name}="${escapeHtml(value).replace(/"/g, '&quot;')}"`
+            );
+            html += `<${name}${attributes.join('')}>`;
+
+            if (!voidElements.has(name)) {
+                html += `${innerHtml(element)}</${name}>`;
+            }
+        }
+    }
+
+    return html;
 }
 
 const debugSaveHtml = debug('saveHtml');
@@ -405,16 +416,16 @@ async function saveHtml(url: string, destHtml: string, selector: string) {
         );
     }
 
-    const content = (await result[0].getHtml()).replace(/\r\n?/g, '\n');
+    const content = innerHtml(result[0]).replace(/\r\n?/g, '\n');
     const pretty = await prettier.format(content, { parser: 'html' });
     debugSaveHtml('Writing pretty HTML to %s', destHtml);
     await writeFile(destHtml, pretty);
 }
 
 const debugResolveUrl = debug('resolveUrl');
-async function resolveUrl(link: Element, base: string): Promise<string> {
+function resolveUrl(link: Element, base: string): string {
     debugResolveUrl('Resolving URL from link element with base "%s"', base);
-    const str = await link.getAttribute('href');
+    const str = link.getAttribute('href');
     debugResolveUrl(
         'Resolving URL from link with href "%s" and base "%s"',
         str,
@@ -483,10 +494,16 @@ async function downloadCounselorInformation(updated: UpdatedSingle) {
             selector: '[data-id="09c2081"] a',
         },
         {
+            key: 'disabilities-awareness-counselor-guide',
+            url: indexUrl,
+            dest: 'download/disabilities-awareness-counselor-guide.pdf',
+            selector: '[data-id="6665cc4"] a',
+        },
+        {
             key: 'electricity-counselor-guide',
             url: indexUrl,
             dest: 'download/electricity-counselor-guide.pdf',
-            selector: '[data-id="6665cc4"] a',
+            selector: '[data-id="345560f"] a',
         },
         {
             key: 'emergency-preparedness-counselor-guide',
@@ -822,7 +839,7 @@ async function downloadMeritBadges(updated: UpdatedSingle, args: Args) {
                 chalk.red(`Multiple pamphlet links found for ${badgeName}:`)
             );
             console.log(
-                links.map(link => (link as unknown as HTMLElement).outerHTML)
+                links.map(link => link.outerHTML)
             );
             errorsDetected = true;
             return;
@@ -833,7 +850,7 @@ async function downloadMeritBadges(updated: UpdatedSingle, args: Args) {
                 'Pamphlet link found for %s, resolving URL',
                 badgeName
             );
-            const pamphletUrl = await resolveUrl(links[0], linkResolved);
+            const pamphletUrl = resolveUrl(links[0], linkResolved);
             console.log(`[Pamphlet] ${badgeName}: ${pamphletUrl}`);
             const pamphletDest = `download/${badgeName}-pamphlet.pdf`;
             await saveBinaryFile(pamphletUrl.toString(), pamphletDest);
@@ -879,8 +896,8 @@ async function downloadMeritBadges(updated: UpdatedSingle, args: Args) {
     const resolvedLinks: [string, string][] = [];
 
     for (const link of links) {
-        const url = await resolveUrl(link, driver.url);
-        const text = await link.getText();
+        const url = resolveUrl(link, currentPage!.finalUrl);
+        const text = link.textContent ?? '';
         resolvedLinks.push([url, text]);
     }
 
@@ -919,7 +936,7 @@ async function downloadList(
             updated[item.key] = Date.now();
             await saveHtml(item.url, item.dest, item.selector || 'html');
 
-            return;
+            continue;
         }
 
         debugDownloadList(
@@ -931,7 +948,7 @@ async function downloadList(
 
         if (links.length !== 1) {
             for (const link of links) {
-                console.log(await link.getOuterHtml());
+                console.log(link.outerHTML);
             }
             throw new Error(
                 `Expected 1 link and found ${links.length}: ${item.url} ${item.selector}`
@@ -939,7 +956,7 @@ async function downloadList(
         }
 
         debugDownloadList('Resolving URL for item with key "%s"', item.key);
-        const url = await resolveUrl(links[0], driver.url);
+        const url = resolveUrl(links[0], currentPage!.finalUrl);
         console.log(`${item.key}: ${url}`);
         updated[item.key] = Date.now();
         await saveBinaryFile(url, item.dest);
@@ -1103,8 +1120,8 @@ async function downloadTestLab(updated: UpdatedSingle, args: Args) {
     const resolvedLinks: [string, string][] = [];
 
     for (const link of links) {
-        const url = await resolveUrl(link, driver.url);
-        const text = await link.getText();
+        const url = resolveUrl(link, currentPage!.finalUrl);
+        const text = link.textContent ?? '';
         resolvedLinks.push([url, text]);
     }
 
@@ -1127,22 +1144,6 @@ async function main() {
     process.chdir(scriptDir);
 
     let errors = false;
-    debugMain('Starting browser');
-
-    // Launching Chrome will change the debug flags
-    // This is because of lighthouse-logger overriding the debug settings
-    const saved = process.env.DEBUG;
-    (debug as any).save();
-    const saved2 = process.env.DEBUG || saved;
-    await driver.start();
-    (debug as any).save();
-    const saved3 = process.env.DEBUG;
-    const combined = [saved2, saved3].filter(Boolean).join(',');
-    console.log(combined);
-    debug.enable(combined);
-
-    debugMain('Browser started');
-    await driver.get('https://www.scouting.org/', { bypassCloudflare: true });
 
     for (const target of args.TARGET) {
         let found = false;
@@ -1195,8 +1196,6 @@ async function main() {
         console.error(chalk.red('Errors were detected during processing.'));
         process.exit(1);
     }
-
-    driver.close();
 }
 
 // Only run when called directly, so the API download can be imported
