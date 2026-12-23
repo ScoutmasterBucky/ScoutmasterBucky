@@ -512,6 +512,12 @@ async function downloadCounselorInformation(updated: UpdatedSingle) {
             selector: '[data-id="e947112"] a',
         },
         {
+            key: 'engineering-counselor-guide',
+            url: indexUrl,
+            dest: 'download/engineering-counselor-guide.pdf',
+            selector: '[data-id="128807c"] a',
+        },
+        {
             key: 'environmental-science-counselor-guidelines',
             url: indexUrl,
             dest: 'download/environmental-science-counselor-guidelines.pdf',

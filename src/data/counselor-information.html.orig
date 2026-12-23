@@ -8,7 +8,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-6853bf4 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-6853bf4 elementor-section-boxed elementor-section-height-default"
       data-id="6853bf4"
       data-element_type="section"
       data-e-type="section"
@@ -41,7 +41,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-6255299 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-6255299 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="6255299"
       data-element_type="section"
       data-e-type="section"
@@ -71,7 +71,7 @@
             <div
               data-particle_enable="false"
               data-particle-mobile-disabled="false"
-              class="elementor-element elementor-element-4c30b61 e-ecs-flex e-flex e-con-boxed e-con e-parent e-lazyloaded"
+              class="elementor-element elementor-element-4c30b61 e-ecs-flex e-flex e-con-boxed e-con e-parent"
               data-id="4c30b61"
               data-element_type="container"
               data-e-type="container"
@@ -155,7 +155,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-4c08d08 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-4c08d08 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="4c08d08"
       data-element_type="section"
       data-e-type="section"
@@ -189,7 +189,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-09fe375 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-09fe375 elementor-section-boxed elementor-section-height-default"
       data-id="09fe375"
       data-element_type="section"
       data-e-type="section"
@@ -252,7 +252,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-d809ec3 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-d809ec3 elementor-section-boxed elementor-section-height-default"
       data-id="d809ec3"
       data-element_type="section"
       data-e-type="section"
@@ -308,7 +308,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-381d484 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-381d484 elementor-section-boxed elementor-section-height-default"
       data-id="381d484"
       data-element_type="section"
       data-e-type="section"
@@ -365,7 +365,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-9dca5bb linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-9dca5bb linkJump elementor-section-boxed elementor-section-height-default"
       data-id="9dca5bb"
       data-element_type="section"
       data-e-type="section"
@@ -421,7 +421,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-6968dc2 elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-6968dc2 elementor-section-boxed elementor-section-height-default"
       data-id="6968dc2"
       data-element_type="section"
       data-e-type="section"
@@ -469,7 +469,9 @@
                     href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Citizenship-in-Society-Merit-Badge-Counselor-Guide-2021.pdf"
                   >
                     <span class="elementor-button-content-wrapper">
-                      <span class="elementor-button-text">Counselor Guide</span>
+                      <span class="elementor-button-text"
+                        >Download Document</span
+                      >
                     </span>
                   </a>
                 </div>
@@ -504,11 +506,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-50c3ff2 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-50c3ff2 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="50c3ff2"
       data-element_type="section"
       data-e-type="section"
-      id="mbcenvironmentalscience"
+      id="mbcdisablitiesawareness"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -527,7 +529,7 @@
             >
               <div class="elementor-widget-container">
                 <h5 class="elementor-heading-title elementor-size-default">
-                  Electricity
+                  Disabilities Awareness.
                 </h5>
               </div>
             </div>
@@ -550,10 +552,15 @@
                 >
                   <div class="elementor-widget-container">
                     <p>
-                      Guidance for Electricity merit badge counselors, including
-                      safety considerations for circuits, household wiring, and
-                      electrical emergencies, plus teaching tips and resources
-                      to help Scouts understand and use electricity safely.
+                      The Note to Counselor document explains that the badge’s
+                      main risks are emotional and social rather than physical.
+                      Counselors should follow Youth Protection and the Guide to
+                      Safe Scouting, get parent approval for visits, interviews,
+                      and online research, and review any simulation beforehand.
+                      It also stresses respect and privacy (no Scout is required
+                      to disclose a disability), accessible spaces, and teaching
+                      tips for each requirement, including person-first
+                      language, etiquette, site visits, and advocacy.
                     </p>
                   </div>
                 </div>
@@ -569,6 +576,99 @@
                   <div
                     class="elementor-element elementor-element-6665cc4 elementor-widget__width-auto elementor-widget elementor-widget-button"
                     data-id="6665cc4"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Disability-Awareness-Counselor-note.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-7a52599 linkJump elementor-section-boxed elementor-section-height-default"
+      data-id="7a52599"
+      data-element_type="section"
+      data-e-type="section"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-9b08f62"
+          data-id="9b08f62"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-f0e85e5 elementor-widget elementor-widget-heading"
+              data-id="f0e85e5"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Electricity
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-2389b16 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="2389b16"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-a168516 elementor-widget elementor-widget-text-editor"
+                  data-id="a168516"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      Guidance for Electricity merit badge counselors, including
+                      safety considerations for circuits, household wiring, and
+                      electrical emergencies, plus teaching tips and resources
+                      to help Scouts understand and use electricity safely.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-89ad52a e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="89ad52a"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-345560f elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="345560f"
                     data-element_type="widget"
                     data-e-type="widget"
                     data-widget_type="button.default"
@@ -598,10 +698,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-2eb4ba8 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-2eb4ba8 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="2eb4ba8"
       data-element_type="section"
       data-e-type="section"
+      id="mbcemergencypreparedness"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -691,7 +792,103 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-ccf92a5 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-c4a5573 linkJump elementor-section-boxed elementor-section-height-default"
+      data-id="c4a5573"
+      data-element_type="section"
+      data-e-type="section"
+      id="mbcengineering"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-daa3fa2"
+          data-id="daa3fa2"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-c09ad4f elementor-widget elementor-widget-heading"
+              data-id="c09ad4f"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Engineering
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-d645cd2 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="d645cd2"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-959bbca elementor-widget elementor-widget-text-editor"
+                  data-id="959bbca"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      The Engineering counselor notes clarify the badge’s
+                      intent, support consistent counseling, flag safety
+                      considerations, suggest ways to adapt activities to each
+                      Scout, and point to helpful resources. For Engineering, it
+                      keeps the focus on the design process and hands-on
+                      learning rather than a perfect final result.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-55b9ede e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="55b9ede"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-128807c elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="128807c"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Engineering_Counselor_Note.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-ccf92a5 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="ccf92a5"
       data-element_type="section"
       data-e-type="section"
@@ -771,7 +968,7 @@
                         >
                           <span class="elementor-button-content-wrapper">
                             <span class="elementor-button-text"
-                              >Counselor Guidelines</span
+                              >Download Document</span
                             >
                           </span>
                         </a>
@@ -810,11 +1007,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-87d304d linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-87d304d linkJump elementor-section-boxed elementor-section-height-default"
       data-id="87d304d"
       data-element_type="section"
       data-e-type="section"
-      id="mbcgeocaching"
+      id="mbcfiresafety"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -904,10 +1101,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-810054c linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-810054c linkJump elementor-section-boxed elementor-section-height-default"
       data-id="810054c"
       data-element_type="section"
       data-e-type="section"
+      id="mbcgardening"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1005,10 +1203,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-d938523 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-d938523 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="d938523"
       data-element_type="section"
       data-e-type="section"
+      id="mbcgeocaching"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1083,7 +1282,7 @@
                         >
                           <span class="elementor-button-content-wrapper">
                             <span class="elementor-button-text"
-                              >Counselor Guide</span
+                              >Download Document</span
                             >
                           </span>
                         </a>
@@ -1100,7 +1299,7 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-d805810 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-d805810 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="d805810"
       data-element_type="section"
       data-e-type="section"
@@ -1197,10 +1396,205 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-e7ab1cc linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-691e3ec linkJump elementor-section-boxed elementor-section-height-default"
+      data-id="691e3ec"
+      data-element_type="section"
+      data-e-type="section"
+      id="mbcinventing"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-ba672c7"
+          data-id="ba672c7"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-6ff80a0 elementor-widget elementor-widget-heading"
+              data-id="6ff80a0"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Inventing
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-9c282d5 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="9c282d5"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-348233f elementor-widget elementor-widget-text-editor"
+                  data-id="348233f"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      The counselor notes help the Inventing merit badge
+                      counselors guide Scouts through the full invention
+                      process, from identifying a problem and talking to users
+                      to sketching, modeling, and testing a prototype. It
+                      stresses managing risk on each project through adult
+                      supervision, tool training, protective gear, and review of
+                      plans before building starts.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-3513bad e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="3513bad"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-ff57a78 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="ff57a78"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Note%20to%20Counselor%20-%20Inventing.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-dc9c9f8 linkJump elementor-section-boxed elementor-section-height-default"
+      data-id="dc9c9f8"
+      data-element_type="section"
+      data-e-type="section"
+      id="mbclifesaving"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6619d12"
+          data-id="6619d12"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-c6b7c74 elementor-widget elementor-widget-heading"
+              data-id="c6b7c74"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Lifesaving
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-cc6c704 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="cc6c704"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-a22c805 elementor-widget elementor-widget-text-editor"
+                  data-id="a22c805"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      The counselor notes for the Lifesaving merit badge guide
+                      counselors in qualifying, preparing, and teaching Scouts
+                      to perform water rescues safely. It covers counselor
+                      credentials, safety practices such as Safe Swim Defense
+                      and two-deep leadership, and teaching tips that emphasize
+                      in-water practice and following the requirements as
+                      written. It closes with helpful resources.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-38de8c3 e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="38de8c3"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-eedd6b9 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="eedd6b9"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Lifesaving%20Counselor%20Note.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-e7ab1cc linkJump elementor-section-boxed elementor-section-height-default"
       data-id="e7ab1cc"
       data-element_type="section"
       data-e-type="section"
+      id="mbcpainting"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1296,10 +1690,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-96a75e0 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-96a75e0 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="96a75e0"
       data-element_type="section"
       data-e-type="section"
+      id="mbcplumbing"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1390,10 +1785,105 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-8d7ba68 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-a1c9229 linkJump elementor-section-boxed elementor-section-height-default"
+      data-id="a1c9229"
+      data-element_type="section"
+      data-e-type="section"
+      id="mbcreading"
+    >
+      <div class="elementor-container elementor-column-gap-default">
+        <div
+          class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-0394214"
+          data-id="0394214"
+          data-element_type="column"
+          data-e-type="column"
+        >
+          <div class="elementor-widget-wrap elementor-element-populated">
+            <div
+              class="elementor-element elementor-element-0da77be elementor-widget elementor-widget-heading"
+              data-id="0da77be"
+              data-element_type="widget"
+              data-e-type="widget"
+              data-widget_type="heading.default"
+            >
+              <div class="elementor-widget-container">
+                <h5 class="elementor-heading-title elementor-size-default">
+                  Reading
+                </h5>
+              </div>
+            </div>
+            <div
+              data-particle_enable="false"
+              data-particle-mobile-disabled="false"
+              class="elementor-element elementor-element-6a2efe6 e-ecs-flex e-flex e-con-boxed e-con e-parent"
+              data-id="6a2efe6"
+              data-element_type="container"
+              data-e-type="container"
+              data-settings='{"ecs_container_type":"flex"}'
+            >
+              <div class="e-con-inner">
+                <div
+                  class="elementor-element elementor-element-652c9f6 elementor-widget elementor-widget-text-editor"
+                  data-id="652c9f6"
+                  data-element_type="widget"
+                  data-e-type="widget"
+                  data-widget_type="text-editor.default"
+                >
+                  <div class="elementor-widget-container">
+                    <p>
+                      The Reading counselor notes are meant to help merit badge
+                      counselors keep Scouts safe and guide them through each
+                      requirement while building a lasting appreciation for
+                      reading.
+                    </p>
+                  </div>
+                </div>
+                <div
+                  data-particle_enable="false"
+                  data-particle-mobile-disabled="false"
+                  class="elementor-element elementor-element-2c0930e e-con-full e-ecs-flex e-flex e-con e-child"
+                  data-id="2c0930e"
+                  data-element_type="container"
+                  data-e-type="container"
+                  data-settings='{"ecs_container_type":"flex"}'
+                >
+                  <div
+                    class="elementor-element elementor-element-88ed566 elementor-widget__width-auto elementor-widget elementor-widget-button"
+                    data-id="88ed566"
+                    data-element_type="widget"
+                    data-e-type="widget"
+                    data-widget_type="button.default"
+                  >
+                    <div class="elementor-widget-container">
+                      <div class="elementor-button-wrapper">
+                        <a
+                          class="elementor-button elementor-button-link elementor-size-sm"
+                          href="https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Reading_Counselor_Notes.pdf"
+                        >
+                          <span class="elementor-button-content-wrapper">
+                            <span class="elementor-button-text"
+                              >Download Document</span
+                            >
+                          </span>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section
+      data-particle_enable="false"
+      data-particle-mobile-disabled="false"
+      class="elementor-section elementor-top-section elementor-element elementor-element-8d7ba68 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="8d7ba68"
       data-element_type="section"
       data-e-type="section"
+      id="mbcswimming"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1472,7 +1962,7 @@
                         >
                           <span class="elementor-button-content-wrapper">
                             <span class="elementor-button-text"
-                              >Counselor Guide</span
+                              >Download Document</span
                             >
                           </span>
                         </a>
@@ -1489,10 +1979,11 @@
     <section
       data-particle_enable="false"
       data-particle-mobile-disabled="false"
-      class="elementor-section elementor-top-section elementor-element elementor-element-b76a0e6 linkJump elementor-section-boxed elementor-section-height-default elementor-section-height-default"
+      class="elementor-section elementor-top-section elementor-element elementor-element-b76a0e6 linkJump elementor-section-boxed elementor-section-height-default"
       data-id="b76a0e6"
       data-element_type="section"
       data-e-type="section"
+      id="mbcwoodwork"
     >
       <div class="elementor-container elementor-column-gap-default">
         <div
@@ -1569,7 +2060,7 @@
                         >
                           <span class="elementor-button-content-wrapper">
                             <span class="elementor-button-text"
-                              >Counselor Guide</span
+                              >Download Document</span
                             >
                           </span>
                         </a>
