@@ -11,7 +11,8 @@ GUIDES = {
     'aviation': 'aviation', 'camping': 'camping', 'citizenship-in-the-community': 'citizenship-community',
     'citizenship-in-the-nation': 'citizenship-nation', 'citizenship-in-the-world': 'citizenship-in-the-world',
     'communication': 'communication', 'competitive-gaming': 'competitive-gaming', 'cooking': 'cooking',
-    'cycling': 'cycling', 'environmental-science': 'environmental-science', 'family-life': 'family-life',
+    'cycling': 'cycling', 'engineering': 'engineering', 'robotics': 'robotics',  # these two approved 2026-12-22
+    'environmental-science': 'environmental-science', 'family-life': 'family-life',
     'fingerprinting': 'fingerprinting', 'hiking': 'hiking', 'law': 'law', 'personal-fitness': 'personal-fitness',
     'personal-management': 'personal-management', 'photography': 'photography', 'scholarship': 'scholarship',
     'space-exploration': 'space-exploration', 'sustainability': 'sustainability', 'swimming': 'swimming',
