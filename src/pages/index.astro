@@ -1,4 +1,5 @@
 ---
+import Comments from '~/components/comments.astro';
 import DefaultLayout from '~/layouts/default-layout.astro';
 import FeaturedItemYoutubeVideo from '~/components/featured-item-youtube-video.astro';
 import ScaledContent from '~/components/scaled-content.astro';
@@ -36,7 +37,7 @@ const lastBuildTime = DateTime.now()
     .toFormat('LLL d, yyyy, h:mm:ss a');
 ---
 
-<DefaultLayout title="Scoutmaster Bucky - Home" comments>
+<DefaultLayout title="Scoutmaster Bucky - Home">
     <div class="showcase">
         <div class="centered-box">
             <div class="text-centered headline">
@@ -74,6 +75,8 @@ const lastBuildTime = DateTime.now()
     <UpcomingEvents />
 
     <TestLabTiles />
+
+    <Comments />
 
     <h2>Disclaimer</h2>
 
