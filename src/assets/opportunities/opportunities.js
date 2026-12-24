@@ -104,7 +104,7 @@ const EVS = new Map();
 function ev(x) {
   let e = EVS.get(x.id);
   if (!e) {
-    e = { i: x.id, t: x.title, h: x.host, c: x.kind, f: x.format === 'online' ? 'on' : 'in', st: x.state, l: x.format === 'online' ? 'Online' : x.place, ll: x.lat != null ? [x.lat, x.lon] : null, ap: x.approximateLoc, b: (x.badges || []).filter(b => Object.hasOwn(BN, b)), s: x.sessions.map(s => [s.start, s.end, s.time]), u: webUrl(x.url), p: x.price, note: x.note, k: x.bucky ? 1 : 0 };
+    e = { i: x.id, t: x.title, h: x.host, c: x.kind, f: x.format === 'online' ? 'on' : 'in', st: x.state, l: x.format === 'online' ? 'Online' : x.place, ll: x.lat != null ? [x.lat, x.lon] : null, ap: x.approximateLoc, b: (x.badges || []).filter(b => Object.hasOwn(BN, b)), s: x.sessions.map(s => [s.start, s.end, s.time, s.reg]), u: webUrl(x.url), p: x.price, note: x.note, k: x.bucky ? 1 : 0 };
     EVS.set(x.id, e);
   }
   return e;
@@ -207,11 +207,43 @@ function patches(e, max) {
   if (mine.length && l.length > 1) { const show = Math.max(max, mine.length); return `<div class="patches">${l.slice(0, show).map((b, i) => i < mine.length ? `<span class="mine">${patch(b)}${bname(b)}</span>` : patch(b)).join('')}${l.length > show ? `<span>and ${l.length - show} more</span>` : ''}</div>`; }
   return `<div class="patches">${l.slice(0, max).map(patch).join('')}${l.length === 1 ? `<span>${bname(l[0])}</span>` : l.length > max ? `<span>and ${l.length - max} more</span>` : ''}</div>`;
 }
+/* ---------- when registration ends ---------- */
+/* Closed listings stay up through their day, marked closed; the last 10 days before closing count down.
+   The API sends each date's deadline. A host that posts none closes at 12:01 AM on the day of the class. */
+const COUNTDOWN = 10;
+function regState(sessions) {
+  const regs = sessions.map(s => s[3]).filter(Boolean);
+  if (!regs.length) return null;
+  const now = Date.now(), latest = l => l.reduce((a, b) => (b.at > a.at ? b : a));
+  const open = regs.filter(r => !r.closed && Date.parse(r.at) > now);
+  if (!open.length) return { c: 'closed', r: latest(regs) };
+  const r = latest(open), n = Math.max(0, Math.round((pd(r.lastDay) - pd(ds(new Date()))) / 864e5));
+  return { c: n <= COUNTDOWN ? 'soon' : '', n, r };
+}
+const regWords = g => g.c === 'closed' ? 'Registration closed' : g.n ? `${plural(g.n, 'day')} left to register` : 'Last day to register';
+function regWhen(r) {
+  const [d, t] = r.ends.split('T'), [h, m] = t.split(':').map(Number);
+  return t <= '00:01' ? `${nice(addD(d, -1))}, at midnight ${r.zone}` : `${nice(d)}, ${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'} ${r.zone}`;
+}
+function regLine(g) {
+  const { r } = g;
+  if (g.c === 'closed') return `<b>Registration closed</b>${r.posted && Date.parse(r.at) <= Date.now() ? ' ' + esc(regWhen(r)) : ''}${r.posted || r.closed ? '' : '. The host posted no deadline, so check the event page'}`;
+  return r.posted ? `Closes ${esc(regWhen(r))}${g.c ? ` <b>(${regWords(g).toLowerCase().replace(' to register', '')})</b>` : ''}` : 'No deadline posted. Sign up before the day of the class, and check the event page.';
+}
+/* one line when every date closes together, otherwise a line for each date */
+function regRows(dates) {
+  const by = new Map();
+  for (const s of dates) by.set(s[0], [...(by.get(s[0]) || []), s]);
+  const l = [...by].map(([d, ss]) => [d, regState(ss)]).filter(x => x[1]).map(([d, g]) => [d, regLine(g)]);
+  if (!l.length) return '';
+  const same = l.every(x => x[1] === l[0][1]);
+  return `<dt>Register</dt><dd>${same ? l[0][1] : l.slice(0, l.length > 9 ? 8 : 9).map(([d, t]) => `${esc(nice(d))}: ${t}`).join('<br>') + (l.length > 9 ? `<br>and ${l.length - 8} more dates` : '')}</dd>`;
+}
 const hits = e => F.b.filter(b => e.b.includes(b)).length;
 function card({ e, j, d }, max = 9) {
-  const x = pd(d), s = e.s[j], multi = s[1] > s[0];
-  return `<article class="card ${e.f} ${e.k ? 'bk' : ''}"><div class="when"><span>${DN[x.getDay()].slice(0, 3)}</span><b>${x.getDate()}</b><span>${MN[x.getMonth()].slice(0, 3)}</span></div><div>
-${e.k ? `<span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span> ` : ''}<span class="tag ${e.f}">${e.f === 'on' ? 'Online' : 'In person'}</span>${F.b.length > 1 && hits(e) ? ` <span class="tag many">${hits(e)} of your ${F.b.length} badges</span>` : ''}
+  const x = pd(d), s = e.s[j], multi = s[1] > s[0], g = regState(e.s.filter(q => q[0] === s[0]));
+  return `<article class="card ${e.f} ${e.k ? 'bk' : ''} ${g?.c === 'closed' ? 'closed' : ''}"><div class="when"><span>${DN[x.getDay()].slice(0, 3)}</span><b>${x.getDate()}</b><span>${MN[x.getMonth()].slice(0, 3)}</span></div><div>
+${e.k ? `<span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span> ` : ''}<span class="tag ${e.f}">${e.f === 'on' ? 'Online' : 'In person'}</span>${g?.c ? ` <span class="tag reg ${g.c}">${regWords(g)}</span>` : ''}${F.b.length > 1 && hits(e) ? ` <span class="tag many">${hits(e)} of your ${F.b.length} badges</span>` : ''}
 <div><button class="ttl" data-ev="${e.i}">${esc(e.t)}</button></div>
 <div class="row"><span>${esc(e.f === 'on' ? 'Join from anywhere' : e.l || 'Location to be announced')}</span>${away(e) ? `<b class="mi">${away(e)}</b>` : ''}</div>
 <div class="row mut">${s[2] ? `<span>${esc(clock(e, s))}</span>` : ''}${multi ? `<span>Runs through ${esc(nice(s[1]))}</span>` : ''}${e.p ? `<span>${e.p === 'Free' ? '' : 'From '}${esc(e.p)}</span>` : ''}</div>
@@ -434,8 +466,8 @@ async function openEv(id) {
   let e = EVS.get(id);
   if (!e) { try { e = ev((await getJSON(`/v1/events/${encodeURIComponent(id)}`, {})).event); } catch { return; } }
   const dates = e.s.filter(s => s[1] >= TODAY), m = awayMi(e);
-  dlg.innerHTML = `<div class="dh"><h2>${esc(e.t)}</h2><button class="x" data-close>Close</button></div><div class="db">${e.k ? `<p><span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span></p>` : ''}<dl><dt>When</dt><dd>${dates.slice(0, dates.length > 9 ? 8 : 9).map(s => esc(niceY(s[0]) + (s[1] > s[0] ? ' to ' + nice(s[1]) : '') + (s[2] ? ', ' + clock(e, s) : ''))).join('<br>')}${dates.length > 9 ? `<br>and ${dates.length - 8} more dates` : ''}</dd><dt>Where</dt><dd>${e.f === 'on' ? 'Online, join from anywhere' : esc(e.l || 'To be announced') + (m != null ? `<br><b>${away(e)}</b> in a straight line${e.ap ? ', measured to the town' : ''}` : '')}</dd><dt>Host</dt><dd>${esc(e.h)}</dd>${e.p ? `<dt>Cost</dt><dd>${e.p === 'Free' ? 'Free' : `From ${esc(e.p)}. Check the event page for the full price.`}</dd>` : ''}${e.note ? `<dt>Note</dt><dd>${esc(e.note)}.</dd>` : ''}<dt>Badges</dt><dd>${e.b.length ? `<p class="prep">${e.k ? '' : `<b>This is not a Scoutmaster Bucky class.</b> `}Badge links open requirements and resources on ScoutmasterBucky.com. They can help you prepare for any merit badge, but your counselor may prefer other resources.</p><div class="blist">${e.b.map(b => `<a href="/merit-badges/${encodeURIComponent(b)}/" target="_blank" rel="noopener" title="${bname(b)} requirements and resources">${patch(b)}${bname(b)}</a>`).join('')}</div>` : unlisted(e) + '.'}</dd></dl>
-<div class="acts">${e.u ? `<a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">${/facebook\.com/.test(e.u) ? 'Event page on Facebook' : 'Event page and sign-up'}</a>` : ''}<button class="btn sec" data-ics="${e.i}">Add to my calendar</button></div></div>`;
+  dlg.innerHTML = `<div class="dh"><h2>${esc(e.t)}</h2><button class="x" data-close>Close</button></div><div class="db">${e.k ? `<p><span class="tag bk"><img src="${BUCKYIMG}" alt="">Scoutmaster Bucky event</span></p>` : ''}<dl><dt>When</dt><dd>${dates.slice(0, dates.length > 9 ? 8 : 9).map(s => esc(niceY(s[0]) + (s[1] > s[0] ? ' to ' + nice(s[1]) : '') + (s[2] ? ', ' + clock(e, s) : ''))).join('<br>')}${dates.length > 9 ? `<br>and ${dates.length - 8} more dates` : ''}</dd>${regRows(dates)}<dt>Where</dt><dd>${e.f === 'on' ? 'Online, join from anywhere' : esc(e.l || 'To be announced') + (m != null ? `<br><b>${away(e)}</b> in a straight line${e.ap ? ', measured to the town' : ''}` : '')}</dd><dt>Host</dt><dd>${esc(e.h)}</dd>${e.p ? `<dt>Cost</dt><dd>${e.p === 'Free' ? 'Free' : `From ${esc(e.p)}. Check the event page for the full price.`}</dd>` : ''}${e.note ? `<dt>Note</dt><dd>${esc(e.note)}.</dd>` : ''}<dt>Badges</dt><dd>${e.b.length ? `<p class="prep">${e.k ? '' : `<b>This is not a Scoutmaster Bucky class.</b> `}Badge links open requirements and resources on ScoutmasterBucky.com. They can help you prepare for any merit badge, but your counselor may prefer other resources.</p><div class="blist">${e.b.map(b => `<a href="/merit-badges/${encodeURIComponent(b)}/" target="_blank" rel="noopener" title="${bname(b)} requirements and resources">${patch(b)}${bname(b)}</a>`).join('')}</div>` : unlisted(e) + '.'}</dd></dl>
+<div class="acts">${e.u ? `<a class="btn" href="${esc(e.u)}" target="_blank" rel="noopener">${/facebook\.com/.test(e.u) ? 'Event page on Facebook' : regState(dates)?.c === 'closed' ? 'Event page' : 'Event page and sign-up'}</a>` : ''}<button class="btn sec" data-ics="${e.i}">Add to my calendar</button></div></div>`;
   dlg.showModal();
 }
 function ics(e) {

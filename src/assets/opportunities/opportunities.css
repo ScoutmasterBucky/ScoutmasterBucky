@@ -166,6 +166,12 @@
 .opp .day:not(:disabled) .pill.in:hover{background:var(--light);color:#000}
 .opp .day:not(:disabled) .pill.on:hover{background:var(--dark);color:#fff}
 .opp .card.bk .when{background:var(--gold);color:#2b2000}
+/* registration closed: the listing goes quiet gray but stays readable */
+.opp .card.closed{background:#f3f4f0;border-color:#cfd3c8}
+.opp .card.closed .when{background:#6f7568;color:#fff}
+.opp .card.closed .ttl{color:#4d5247}
+.opp .card.closed .tag.in,.opp .card.closed .tag.on{background:#dfe2d9;color:#4d5247}
+.opp .card.closed .patches img{filter:grayscale(1);opacity:.65}
 .opp .card:hover .when,.opp .card.bk:hover .when,.opp .mini button.din:hover,.opp .mini button.don:hover,.opp .mini button.dboth:hover{background:#fff;color:#000;box-shadow:inset 0 0 0 4px #000}
 .opp .mini button.ev{border-color:transparent}
 .opp .mini button.sel{background:#fff;color:var(--vdark);box-shadow:inset 0 0 0 3px var(--vdark)}
@@ -199,6 +205,9 @@
 .opp .mzbar button:disabled,.opp .mapctl button:disabled{color:#a5ab9c;cursor:default}
 .opp .minimap .mapwrap{border:1px solid var(--line);border-radius:6px}
 .opp .mi{color:var(--dark)}
+.opp .tag.reg{display:inline-block}
+.opp .tag.reg.soon{background:#ffeab8;color:#6b4700;box-shadow:inset 0 0 0 1px #d9940a}
+.opp .tag.reg.closed{background:#fff;color:#3f443a;box-shadow:inset 0 0 0 1px #8b9084}
 .opp .tag.many{background:#fff;color:var(--vdark);box-shadow:inset 0 0 0 1px var(--dark)}
 .opp .patches .mine{display:inline-flex;align-items:center;gap:4px;font-weight:700}
 @media(min-width:761px){.opp .wh{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
