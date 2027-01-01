@@ -1,5 +1,5 @@
 # Resource for 2 title is incomplete, omitting everything after the colon in "Photosynthesis and Cellular Respiration: Crash Course Botany #5"
-# Various numbering of options is weird. Typically it says "a" or "1" but you'll see "(5)(a)" as the numbering style sometimes here for Option A and B.
+# AUTO: WARNING: Requirement "2" was listed under the wrong top-level requirement and was moved to its parent. Check its position near "Use the transect method to study the two different..."
 -   text: |-
         <i><b>NOTE:</b> If collecting is permitted, do so ethically and
         sustainably. Collect sparingly, only taking what you need, and ensure
@@ -33,18 +33,16 @@
             text: Photosynthesis
             type: website
 -   requirement: 3
-    text: |-
-        Explain how honeybees and other pollinating insects are important to
-        plant life.
+    text: Explain how pollinating insects are important to plant life.
     resources:
         -   href: https://youtu.be/gR3E2tGx2vc
             text: Animal Pollinators Other Than Bees
             type: video
         -   href: https://youtu.be/pRDcNhQGaeo
-            text: How do Bees Make Our Food?
+            text: How Do Bees Make Our Food?
             type: video
         -   href: https://youtu.be/cwneYtj_Zk4
-            text: Honeybees and Agriculture
+            text: Bees and Agriculture
             type: video
 -   requirement: 4
     text: |-
@@ -98,52 +96,9 @@
                 Site Conditions
             type: video
 -   requirement: 7
-    text: 'Do ONE of the following:'
-    children:
-        -   requirement: a
-            text: |-
-                Explore careers related to this merit badge. Research one career
-                to learn about the training and education needed, costs, job
-                prospects, salary, job duties, and career advancement. Your
-                research methods may include—with your parent or guardian's
-                permission—an internet or library search, an interview with a
-                professional in the field, or a visit to a location where people
-                in this career work. Discuss with your counselor both your
-                findings and what about this profession might make it an
-                interesting career.
-            resources:
-                -   href: https://youtu.be/sbyuwd1nDVo
-                    text: A Day in the LIFE of an AGRONOMIST
-                    type: video
-                -   href: https://youtu.be/d1HGz04SA9U
-                    text: |-
-                        10 Botany Jobs: Environmental Conservation Botany Jobs
-                        and Environmental Internships
-                    type: video
-                -   href: https://youtu.be/d1HGz04SA9U
-                    text: What's the Difference Between Horticulture and Agronomy
-                    type: video
-        -   requirement: b
-            text: |-
-                Explore how you could use knowledge and skills from this merit
-                badge to pursue a hobby or healthy lifestyle. Research any
-                training needed, expenses, and organizations that promote or
-                support it. Discuss with your counselor what short-term and
-                long-term goals you might have if you pursued this.
-            resources:
-                -   href: https://youtu.be/ZuQ6SvmYjtw
-                    text: Fairy Gardens
-                    type: video
-                -   href: https://youtu.be/ztx0fMF2rAA
-                    text: Bonzai Tree Hobby
-                    type: video
-                -   href: https://youtu.be/DUM3o2b7NUA
-                    text: Common Reasons for Keeping Honey Bees
-                    type: video
--   requirement: 8
     text: 'Choose ONE of the following options and complete each requirement:'
     children:
-        -   text: '<strong>Option A—Agronomy.</strong> Do ALL of the following:'
+        -   text: '<b>Option A—Agronomy.</b> Do ALL of the following:'
             children:
                 -   requirement: 1
                     text: Describe how to prepare a seedbed.
@@ -152,9 +107,7 @@
                             text: How To Prepare Your Seedbed For Spring Planting
                             type: video
                         -   href: https://www.growveg.com/guides/plan-your-best-garden-ever-testing-soil-and-seeds/
-                            text: |-
-                                Plan Your Best Garden Ever: Testing Soil and
-                                Seeds
+                            text: Testing Soil and Seeds
                             type: website
                 -   requirement: 2
                     text: |-
@@ -164,11 +117,11 @@
                         the percentage of live seeds.
                     resources:
                         -   href: https://youtu.be/MOphmTH-WIA
-                            text: How to Do Seed Germination Test
+                            text: How To Do a Seed Germination Test
                             type: video
                 -   requirement: 3
                     text: |-
-                        Explain one important insect pest and one important
+                        ..Explain one important insect pest and one important
                         disease that damage each of the following: corn, small
                         grains, and cotton. Collect and name five weeds that
                         compete with crops in your locality. Tell how to control
@@ -190,15 +143,13 @@
                         production of these crops.
                     resources:
                         -   href: https://youtu.be/AHx27-1Qjxw
-                            text: Major Crops of United States
+                            text: Major Crops of the U.S.
                             type: video
                         -   href: https://youtu.be/ulHKu0l0xds
-                            text: Major Agricultural Crops in United States
+                            text: Major Agricultural Crops in the U.S.
                             type: video
                         -   href: https://www.nass.usda.gov/Charts_and_Maps/Field_Crops/index.php
-                            text: |-
-                                USDA - National Agricultural Statistics Service
-                                - Charts and Maps - Field Crops
+                            text: NASS Charts and Maps for Field Crops
                             type: website
                 -   requirement: 5
                     text: |-
@@ -253,8 +204,7 @@
                                         -   href: https://youtu.be/ODLRz9H_FLU
                                             text: |-
                                                 How American Farmers Produce
-                                                14.68 Million Bales Of Cotton -
-                                                American Farming
+                                                14.68 Million Bales Of Cotton
                                             type: video
                                 -   requirement: 3
                                     text: |-
@@ -267,9 +217,7 @@
                                             text: Major Pest of Cotton
                                             type: video
                                         -   href: https://youtu.be/B0ApDCtkdQk
-                                            text: |-
-                                                Insect Lockdown Pest Profiles:
-                                                The Cotton Fleahopper
+                                            text: The Cotton Fleahopper
                                             type: video
                         -   requirement: c
                             text: <b>Forage Crops</b>
@@ -277,12 +225,12 @@
                                 -   requirement: 1
                                     text: |-
                                         Collect, count, and label samples of
-                                        each for display: perennial grasses,
-                                        annual grasses, legumes, and broadleaf
-                                        weeds. Indicate how each grass and
-                                        legume is used. Keep a log of the site
-                                        where you found each sample and share it
-                                        with your counselor.
+                                        each of the following for display:
+                                        perennial grasses, annual grasses,
+                                        legumes, and broadleaf weeds. Indicate
+                                        how each grass and legume is used. Keep
+                                        a log of the site where you found each
+                                        sample and share it with your counselor.
                                 -   requirement: 2
                                     text: |-
                                         Explain how legumes can be used to
@@ -295,11 +243,7 @@
                                             text: Importance of Legumes
                                             type: video
                                         -   href: https://youtu.be/0yRYdvEzXag
-                                            text: |-
-                                                The Science of Soil Health:
-                                                Understanding the Value of
-                                                Legumes and Nitrogen-Fixing
-                                                Microbes
+                                            text: The Science of Soil Health
                                             type: video
                                 -   requirement: 3
                                     text: |-
@@ -310,8 +254,7 @@
                                     resources:
                                         -   href: https://youtu.be/vwrNGUx0TJ4
                                             text: |-
-                                                Local Veterinarian Explains What
-                                                Plants Are Toxic to Large
+                                                What Plants Are Toxic to Large
                                                 Animals
                                             type: video
                         -   requirement: d
@@ -326,9 +269,8 @@
                                     resources:
                                         -   href: https://www.nass.usda.gov/Charts_and_Maps/Field_Crops/index.php
                                             text: |-
-                                                USDA - National Agricultural
-                                                Statistics Service - Charts and
-                                                Maps - Field Crops
+                                                NASS Charts and Maps for Field
+                                                Crops
                                             type: website
                                 -   requirement: 2
                                     text: |-
@@ -343,19 +285,16 @@
                                                 a Small Scale
                                             type: video
                                         -   href: https://youtu.be/PEgONTJko6s
-                                            text: |-
-                                                Reducing Soybean Harvest Losses
-                                                | Michigan Soybean | Harvest
-                                                Demonstration
+                                            text: Reducing Soybean Harvest Losses
                                             type: video
                                 -   requirement: 3
                                     text: |-
                                         Visit a grain elevator, flour mill,
-                                        cereal plant, feed or seed company. Talk
-                                        with the operator. Take notes, and
-                                        describe the processes used and tell
-                                        your patrol, troop, or class about your
-                                        visit.
+                                        cereal plant, or feed or seed company.
+                                        Talk with the operator. Take notes,
+                                        describe the processes used, and tell
+                                        your troop or another group approved by
+                                        your counselor about your visit.
                                     resources:
                                         -   href: https://youtu.be/PYP6AnNQjNo
                                             text: 'The Journey: Wheat into Flour'
@@ -378,10 +317,8 @@
                                     resources:
                                         -   href: https://youtu.be/1olmtb3MpME
                                             text: |-
-                                                How to Produce Millions Of Tons
-                                                Of Soybeans | Modern
-                                                Agricultural Technology | Soy
-                                                milk Processing
+                                                HowTo Produce Millions Of Tons
+                                                Of Soybeans
                                             type: video
                                 -   requirement: 2
                                     text: |-
@@ -391,10 +328,7 @@
                                         to our food supply.
                                     resources:
                                         -   href: https://www.ers.usda.gov/topics/crops/soybeans-and-oil-crops/oil-crops-sector-at-a-glance
-                                            text: |-
-                                                Soybeans and Oil Crops - Oil
-                                                Crops Sector at a Glance |
-                                                Economic Research Service
+                                            text: Soybeans and Oil Crops
                                             type: website
                                 -   requirement: 3
                                     text: |-
@@ -421,20 +355,20 @@
                             type: video
                 -   requirement: 2
                     text: |-
-                        Explain the following terms: hardiness zone, shade
-                        tolerance, pH, moisture requirement, native habitat,
-                        texture, cultivar, ultimate size, disease resistance,
-                        habit, evergreen, deciduous, annual, and perennial. Find
-                        out what hardiness zone you live in and list 10
-                        landscape plants you like that are suitable for your
-                        climate, giving the common name and scientific name for
-                        each.
+                        Explain the following terms to your counselor in your
+                        own words: hardiness zone, shade tolerance, pH, moisture
+                        requirement, native habitat, texture, cultivar, ultimate
+                        size, disease resistance, habit, evergreen, deciduous,
+                        annual, and perennial. Find out what hardiness zone you
+                        live in and list 10 landscape plants you like that are
+                        suitable for your climate, giving the common name and
+                        scientific name for each.
                     resources:
                         -   href: https://youtu.be/O6AM0pNiUOs
-                            text: 'US Plant Zones: Explained // Garden Answer'
+                            text: 'US Plant Zones: Explained'
                             type: video
                         -   href: https://grownative.org/learn/glossary/
-                            text: Glossary - Grow Native!
+                            text: Glossary—Grow Native!
                             type: website
                         -   href: https://planthardiness.ars.usda.gov/
                             text: USDA Plant Hardiness Zone Map
@@ -451,19 +385,18 @@
                             resources:
                                 -   href: https://youtu.be/WHiv1OvXGcI
                                     text: |-
-                                        How to Propagate Plants: 4 Methods to
+                                        How To Propagate Plants: 4 Methods To
                                         Master
                                     type: video
                                 -   href: https://youtu.be/7sr1Sd8T2YU
                                     text: |-
-                                        Vegetative Propagation-Asexual
-                                        Reproduction in Plants-Leaving Cert
-                                        Biology
+                                        Vegetative Propagation—Asexual
+                                        Reproduction in Plants
                                     type: video
                                 -   href: https://youtu.be/qH1tJcoTxJM
                                     text: |-
                                         Propagation Techniques for Prolific
-                                        Plants - Growing Spaces Greenhouses
+                                        Plants
                                     type: video
                         -   requirement: b
                             text: |-
@@ -483,8 +416,8 @@
                             resources:
                                 -   href: https://youtu.be/nuF411tf1x0
                                     text: |-
-                                        Everything You Need to Know to Start
-                                        Pruning | Gardening 101
+                                        Everything You Need To Know to Start
+                                        Pruning
                                     type: video
                         -   requirement: d
                             text: |-
@@ -492,7 +425,7 @@
                                 shrub properly in an appropriate site.
                             resources:
                                 -   href: https://youtu.be/z30jQa8-Lvg
-                                    text: How to Properly Plant a Tree
+                                    text: How To Properly Plant a Tree
                                     type: video
                 -   requirement: 4
                     text: 'Do the following:'
@@ -505,9 +438,8 @@
                             resources:
                                 -   href: https://youtu.be/fpI_A_F7U50
                                     text: |-
-                                        How to Pick the Right Plants for
-                                        Stunning Landscaping - A Botanical Bliss
-                                        Guide
+                                        How To Pick the Right Plants for
+                                        Stunning Landscaping
                                     type: video
                         -   requirement: b
                             text: |-
@@ -516,7 +448,7 @@
                             resources:
                                 -   href: https://www.wilsonbrosgardens.com/how-to-know-how-tall-a-plant-will-grow-when-mature.html
                                     text: |-
-                                        How to Know the Height, Width &amp; Size
+                                        How To Know the Height, Width &amp; Size
                                         a Plant or Tree Will Grow to at Maturity
                                     type: website
                         -   requirement: c
@@ -556,7 +488,7 @@
                                         -   href: https://youtu.be/vd3w_hmtm9A
                                             text: |-
                                                 Transplanting Ferns &amp; Other
-                                                Plants: A Guide to Success
+                                                Plants
                                             type: video
                                 -   requirement: 3
                                     text: |-
@@ -567,7 +499,7 @@
                                     resources:
                                         -   href: https://youtu.be/mgviGaoWO1w
                                             text: |-
-                                                The Big Five - Weeding, Pruning,
+                                                The Big Five—Weeding, Pruning,
                                                 Fertilizing, Mulching, Watering
                                             type: video
                                 -   requirement: 4
@@ -581,9 +513,7 @@
                                                 and Perennials
                                             type: video
                                         -   href: https://youtu.be/nbJJMwsp0TM
-                                            text: |-
-                                                Annuals or Perennials? Which Is
-                                                Best, and How Do I Choose?
+                                            text: Annuals or Perennials?
                                             type: video
                         -   requirement: b
                             text: <b>Fruit, Berry, and Nut Crops</b>
@@ -621,13 +551,11 @@
                                         crop is processed for use.
                                     resources:
                                         -   href: https://youtu.be/EhqW-eZ9Vtg
-                                            text: |-
-                                                How Pecans Are Manufactured |
-                                                How It's Made
+                                            text: How Pecans Are Manufactured
                                             type: video
                                         -   href: https://youtu.be/QfyUcGuc8ww
                                             text: |-
-                                                How Are Raisins Made - Sun-Dried
+                                                How Are Raisins Made—Sun-Dried
                                                 or Machine-Made?
                                             type: video
                         -   requirement: c
@@ -645,19 +573,13 @@
                                         why pruning is necessary.
                                     resources:
                                         -   href: https://youtu.be/-RjCGdgF7Jo
-                                            text: |-
-                                                Ask an Arborist: Why Do I Need
-                                                to Prune?
+                                            text: Why Do I Need to Prune?
                                             type: video
                                         -   href: https://youtu.be/O1UBV35JAxI
-                                            text: |-
-                                                Ask an Arborist: What Are the
-                                                Rules of Pruning?
+                                            text: What Are the Rules of Pruning?
                                             type: video
                                         -   href: https://youtu.be/IQhmIK-0HOc
-                                            text: |-
-                                                Ask an Arborist: The ABC's of
-                                                Pruning
+                                            text: The ABC's of Pruning
                                             type: video
                                 -   requirement: 3
                                     text: |-
@@ -702,13 +624,13 @@
                                     resources:
                                         -   href: https://youtu.be/e-wO-LqEQb4
                                             text: |-
-                                                How to Design the Perfect
-                                                Landscape | Landscape Design 101
+                                                How To Design the Perfect
+                                                Landscape
                                             type: video
                                         -   href: https://www.audubon.org/news/10-plants-bird-friendly-yard
                                             text: |-
                                                 10 Plants for a Bird-Friendly
-                                                Yard | Audubon
+                                                Yard
                                             type: website
                                 -   requirement: 2
                                     text: |-
@@ -719,9 +641,7 @@
                                         plants in your garden for one season.
                                     resources:
                                         -   href: https://home.howstuffworks.com/caring-for-a-vegetable-garden.htm
-                                            text: |-
-                                                Caring for a Vegetable Garden |
-                                                HowStuffWorks
+                                            text: Caring for a Vegetable Garden
                                             type: website
                                 -   requirement: 3
                                     text: |-
@@ -734,26 +654,23 @@
                                         -   href: https://youtu.be/3zNij-aGpVw
                                             text: |-
                                                 Remove Weeds Using These
-                                                Effective Methods | Gardening
-                                                101
+                                                Effective Methods
                                             type: video
                                         -   href: https://youtu.be/gy6q5f75O7k
-                                            text: |-
-                                                How to Mulch Your Garden: A
-                                                Step-by-Step Guide
+                                            text: How To Mulch Your Garden
                                             type: video
-                                        -   href: https://youtu.be/1LZzgi1k9aA
+                                        -   href: https://youtu.be/1LZzgi1k9aA?
                                             text: Composting For Beginners
                                             type: video
                                 -   requirement: 4
                                     text: |-
                                         Tell four types of things you could
                                         provide to make your home landscape or
-                                        park a better place for birds and
-                                        wildlife. List the common and scientific
-                                        names of 10 kinds of native plants that
-                                        are beneficial to birds and wildlife in
-                                        your area.
+                                        other residential landscape a better
+                                        place for birds and wildlife. List the
+                                        common and scientific names of 10 kinds
+                                        of native plants that are beneficial to
+                                        birds and wildlife in your area.
                                     resources:
                                         -   href: https://www.audubon.org/news/get-know-these-20-common-types-native-plants
                                             text: |-
@@ -761,9 +678,7 @@
                                                 Types of Native Plants
                                             type: website
                                         -   href: https://www.usbg.gov/native-plant-recommendations
-                                            text: |-
-                                                Native Plant Recommendations |
-                                                United States Botanic Garden
+                                            text: Native Plant Recommendations
                                             type: website
         -   text: '<strong>Option C—Field Botany.</strong> Do ALL of the following:'
             children:
@@ -821,7 +736,7 @@
                             text: Scientific vs Common Names
                             type: video
                         -   href: https://youtu.be/AAx3ZsNfoIM
-                            text: How to Key Out a Plant
+                            text: How To Key Out a Plant
                             type: video
                 -   requirement: 4
                     text: |-
@@ -838,7 +753,7 @@
                         Obtain a list of rare plants of your state. Tell what is
                         being done to protect rare plants and natural areas in
                         your state. Write a paragraph about one of the rare
-                        plants in your state.
+                        plants in your state and discuss it with your counselor.
                     resources:
                         -   href: https://www.fs.usda.gov/wildflowers/Rare_Plants/profiles/index.php
                             text: Rare Plant Profiles
@@ -859,7 +774,7 @@
                                     resources:
                                         -   href: https://youtu.be/X2TDSiaqfbQ
                                             text: |-
-                                                How to Use Twigs to Identify
+                                                How To Use Twigs To Identify
                                                 Trees
                                             type: video
                                 -   requirement: 2
@@ -896,9 +811,7 @@
                                         feet long.
                                     resources:
                                         -   href: https://youtu.be/hbhR8hgFqG0
-                                            text: |-
-                                                Weekly Science Challenge #5:
-                                                Create a Transect
+                                            text: Create a Transect
                                             type: video
                                 -   requirement: 3
                                     text: |-
@@ -959,11 +872,9 @@
                                                     type: video
                                         -   requirement: c
                                             text: |-
-                                                Identify and count all
-                                                broad-leaved plants (trees,
-                                                shrubs, vines, and herbaceous
-                                                plants) and all plants
-                                                (wildflowers, ferns, grasses,
+                                                Identify and count all plants
+                                                (trees, shrubs, vines,
+                                                wildflowers, ferns, grasses,
                                                 mosses, etc.) of a 4-by-4-foot
                                                 plot within the 10-by-10-foot
                                                 plot.
@@ -988,11 +899,7 @@
                                         permission).
                                     resources:
                                         -   href: https://youtu.be/wQkEYZAlnGw
-                                            text: |-
-                                                What Is a Herbarium? The
-                                                Scientific and Historical
-                                                Treasures of the Cambridge
-                                                University Herbarium
+                                            text: What Is a Herbarium?
                                             type: video
                                 -   requirement: 2
                                     text: |-
@@ -1020,8 +927,7 @@
                                         -   href: https://youtu.be/fpfmfTZV4G4
                                             text: |-
                                                 How Herbarium Specimens Are
-                                                Prepared at the Cambridge
-                                                University Herbarium
+                                                Prepared
                                             type: video
                         -   requirement: e
                             text: <b>Plant Conservation Organization Visit</b>
@@ -1047,7 +953,7 @@
                                         eradicate invasive (non-native) plants
                                         or other threats to the plants that are
                                         native to the area.
--   requirement: 9
+-   requirement: 8
     text: |-
         Discuss the importance of the Leave No Trace Seven Principles and the
         Outdoor Code as they relate to plant science. Explain how you have
@@ -1058,6 +964,48 @@
         -   href: https://vimeo.com/1115216743/63b20c0b33
             text: Leave No Trace Basics
             type: video
-        -   href: https://www.youtube.com/watch?v=jXO1uY0MvmQ
+        -   href: https://youtu.be/jXO1uY0MvmQ
             text: Leave No Trace Outdoor Ethics
             type: video
+-   requirement: 9
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/sbyuwd1nDVo
+                    text: A Day in the LIFE of an AGRONOMIST
+                    type: video
+                -   href: https://youtu.be/d1HGz04SA9U
+                    text: 10 Botany Jobs
+                    type: video
+                -   href: https://youtu.be/gvHAouhC_EQ
+                    text: What's the Difference Between Horticulture and Agronomy
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/ZuQ6SvmYjtw
+                    text: Fairy Gardens
+                    type: video
+                -   href: https://youtu.be/ztx0fMF2rAA
+                    text: Bonzai Tree Hobby
+                    type: video
+                -   href: https://youtu.be/DUM3o2b7NUA
+                    text: Common Reasons for Keeping Honey Bees
+                    type: video

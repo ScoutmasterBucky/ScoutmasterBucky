@@ -1,193 +1,405 @@
-# 8c should have a comma within the quotes in the first suggested title?
 -   requirement: 1
-    text: |-
-        Name four branches of oceanography. Describe at least five reasons why
-        it is important for people to learn about the oceans.
-    resources:
-        -   href: https://youtu.be/NMM_GboBZyc
-            text: What is Oceanography
-            type: video
--   requirement: 2
-    text: |-
-        Explain the following terms: salinity, temperature, and density.
-        Describe how these important properties of seawater are measured by an
-        oceanographer. Discuss the circulation and currents of the ocean.
-        Describe the effects of the oceans on weather and climate.
-    resources:
-        -   href: https://youtu.be/jKWc5oy0NCQ
-            text: Temperature and Salinity
-            type: video
-        -   href: https://youtu.be/R5-s6O8qyvE
-            text: An Ocean in Motion
-            type: video
-        -   href: https://youtu.be/zO2153cJORI
-            text: Oceans and Climate
-            type: video
-        -   href: https://youtu.be/T9LTtqcKDw0
-            text: How Do Ocean Currents Affect the Weather Pattern?
-            type: video
--   requirement: 3
-    text: 'Describe the characteristics of ocean waves and do the following:'
-    resources:
-        -   href: https://youtu.be/_LRc6k-clzE
-            text: How Do Ocean Waves Work?
-            type: video
+    text: '<b>Safety and First Aid.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
-                Point out the differences among the storm surge, tsunami, tidal
-                wave, and tidal bore.
+                Discuss with your counselor your understanding of the most
+                likely hazards you may encounter while participating in
+                activities near the ocean or other bodies of water, and what you
+                should do to anticipate, help prevent, mitigate, and respond to
+                these hazards.
             resources:
-                -   href: https://youtu.be/wk7RyUReaIA
-                    text: 'Tsunami vs Tidal Wave: What''s the Difference?'
-                    type: video
-                -   href: https://youtu.be/ZxYCB4VPVow
-                    text: What is Storm Surge?
+                -   href: https://youtu.be/Ne3gTAd9DlA
+                    text: 10 Beach Safety Tips
                     type: video
         -   requirement: b
-            text: Explain the difference between sea, swell, and surf.
-            resources:
-                -   href: >-
-                        https://www.skynews.com.au/australia-news/weather-explained-whats-the-difference-between-seas-and-swell/video/836f58b40244e1a18c28b015033f9792
-                    text: |-
-                        Weather Explained: What's the Difference Between Seas
-                        and Swell?
-                    type: video
-                -   href: >-
-                        https://support.surfline.com/hc/en-us/articles/4410126820891-Difference-between-swell-and-surf
-                    text: Difference Between Swell and Surf
-                    type: website
-                -   href: https://www.youtube.com/shorts/qcwAsh9TDvo
-                    text: The Difference Between SWELL and SURF
-                    type: video
-        -   requirement: c
-            text: Explain how breakers are formed.
-            resources:
-                -   href: https://www.youtube.com/watch?v=aXuQC1qRuEM
-                    text: How Do Waves Break?
-                    type: video
-        -   requirement: d
             text: |-
-                Explain what a rip current is, how to avoid them, and what to do
-                if you are caught in one.
+                Discuss the symptoms of, how to prevent, and how to administer
+                first aid for the following injuries or illnesses that can occur
+                while near bodies of water: cold-water shock and hypothermia,
+                dehydration, heat-related illnesses, sunburn, stings, sprains,
+                strains, and bites.
             resources:
-                -   href: https://youtu.be/lofVgAzut6w
-                    text: New Guide to Spot and Escape a Rip Current
-                    type: video
-                -   href: >-
-                        https://www.noaa.gov/multimedia/video/video-heading-to-beach-see-our-rip-current-survival-guide-first
-                    text: Rip Current Survival Guide
-                    type: website w/ video
--   requirement: 4
-    text: |-
-        Draw a cross-section of underwater topography. Name and put on your
-        drawing the following: seamount, guyot, rift valley, canyon, trench, and
-        oceanic ridge. Compare the depths in the oceans with the heights of
-        mountains on land. Show what is meant by:
+                -   href: https://www.scouting.org/merit-badges/first-aid/
+                    text: First Aid MB
+                    type: website
+        -   requirement: c
+            text: |-
+                Explain the Scouting America Safety Afloat policy. Tell how it
+                applies to ocean exploration activities.
+            resources:
+                -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
+                    text: Safety Afloat
+                    type: website
+-   requirement: 2
+    text: '<b>Geological Oceanography.</b> Do the following:'
     resources:
-        -   href: >-
-                https://www.visualdictionaryonline.com/earth/geology/ocean-floor.php
+        -   href: https://www.visualdictionaryonline.com/earth/geology/ocean-floor.php
             text: Diagram of Sea Floor
             type: website
-        -   href: https://youtu.be/mAwfTahzbtw
-            text: How Deep Does the Ocean Go?
-            type: video
-        -   href: https://youtube.com/shorts/DZ9v54D4mZ8
-            text: How Deep the Ocean REALLY Is
-            type: video
     children:
         -   requirement: a
-            text: Continental shelf
+            text: |-
+                Draw a cross-section (profile) of underwater topography and
+                label each of the following:
+            children:
+                -   requirement: 1
+                    text: Continental shelf
+                -   requirement: 2
+                    text: Continental slope
+                -   requirement: 3
+                    text: Continental rise
+                -   requirement: 4
+                    text: Abyssal plain
+                -   requirement: 5
+                    text: Trench
+                -   requirement: 6
+                    text: Mid-ocean ridge
+                -   requirement: 7
+                    text: Volcano
+                -   requirement: 8
+                    text: Seamount
         -   requirement: b
-            text: Continental slope
+            text: |-
+                Draw a cross-section of a beach profile and label each of the
+                following:
+            resources:
+                -   href: https://youtu.be/Zp-p1RViu4Q
+                    text: 'Coastal Geomorphology: Berm &amp; Berm Crest'
+                    type: video
+            children:
+                -   requirement: 1
+                    text: Dune
+                -   requirement: 2
+                    text: Berm
+                -   requirement: 3
+                    text: Beach face
+                -   requirement: 4
+                    text: Trough
+                -   requirement: 5
+                    text: Offshore bar
         -   requirement: c
-            text: Abyssal plain
+            text: 'Do ONE of the following:'
+            children:
+                -   requirement: 1
+                    text: |-
+                        Draw and label an overhead view of a sandy shoreline
+                        showing the following:
+                    resources:
+                        -   href: https://youtu.be/oD9GRPXAgVM
+                            text: |-
+                                Coastal Landforms: Cliffs, Arches, Stacks, and
+                                Spits
+                            type: video
+                    children:
+                        -   requirement: a
+                            text: Spit
+                        -   requirement: b
+                            text: Barrier island
+                        -   requirement: c
+                            text: Lagoon
+                        -   requirement: d
+                            text: Inlet
+                        -   requirement: e
+                            text: Bay
+                -   requirement: 2
+                    text: |-
+                        Draw and label an overhead view of a rocky shoreline
+                        showing the following:
+                    resources:
+                        -   href: https://youtu.be/oD9GRPXAgVM
+                            text: |-
+                                Coastal Landforms: Cliffs, Arches, Stacks, and
+                                Spits
+                            type: video
+                    children:
+                        -   requirement: a
+                            text: Cliff
+                        -   requirement: b
+                            text: Headland
+                        -   requirement: c
+                            text: Arch
+                        -   requirement: d
+                            text: Stack
+                        -   requirement: e
+                            text: Pocket beach
+        -   requirement: d
+            text: |-
+                Share your drawings with your counselor and discuss the features
+                you drew.
+-   requirement: 3
+    text: '<b>Physical Oceanography.</b> Do TWO of the following:'
+    children:
+        -   requirement: a
+            text: '<b>Waves.</b> Discuss with your counselor EACH of the following:'
+            resources:
+                -   href: https://youtu.be/sWWFOvcfi3E
+                    text: What Are Waves?
+                    type: video
+            children:
+                -   requirement: 1
+                    text: |-
+                        The attributes of a wave—wavelength, crest, trough,
+                        steepness
+                -   requirement: 2
+                    text: How ocean swells develop
+                    resources:
+                        -   href: https://youtu.be/Fkwkn7vXpWI
+                            text: Where Do Waves Come From?
+                            type: video
+                -   requirement: 3
+                    text: What happens to ocean swells as they approach the shore
+                    resources:
+                        -   href: https://youtu.be/aXuQC1qRuEM
+                            text: How Do Waves Break?
+                            type: video
+                -   requirement: d
+                    text: |-
+                        How breaking waves cause a longshore drift (current) and
+                        undertow to develop
+                    resources:
+                        -   href: https://youtu.be/QEZEjbvl_m4
+                            text: Longshore Drift Explained
+                            type: video
+                -   requirement: 5
+                    text: |-
+                        What rip currents are, how to avoid them, and what to do
+                        if you are caught in one
+                    resources:
+                        -   href: https://youtu.be/lofVgAzut6w
+                            text: New Guidance to Spot and Escape a Rip Current
+                            type: video
+                -   requirement: 6
+                    text: |-
+                        What storm surges and tsunamis are and explain what
+                        causes them
+                    resources:
+                        -   href: https://youtu.be/wk7RyUReaIA
+                            text: 'Tsunami vs Tidal Wave: What''s the Difference?'
+                            type: video
+                        -   href: https://youtu.be/ZxYCB4VPVow
+                            text: What Is Storm Surge?
+                            type: video
+        -   requirement: b
+            text: '<b>Surface Currents.</b> Do ALL of the following:'
+            children:
+                -   requirement: 1
+                    text: |-
+                        Discuss with your counselor the factors that drive
+                        surface currents.
+                    resources:
+                        -   href: https://youtu.be/p4pWafuvdrY
+                            text: How Do Ocean Currents Work?
+                            type: video
+                -   requirement: 2
+                    text: |-
+                        Discuss with your counselor how surface currents
+                        influence climate.
+                    resources:
+                        -   href: https://youtu.be/PELTLYOqH4Q
+                            text: How Ocean Currents Shape Our Climate
+                            type: video
+                -   requirement: 3
+                    text: |-
+                        Discuss with your counselor the 1992 accidental
+                        experiment involving rubber ducks and other bath toys.
+                        The discussion must include an analysis of how ocean
+                        currents affect the distribution of nutrients and marine
+                        organisms.
+                    resources:
+                        -   href: https://youtube.com/shorts/ax7WrLEiXmw
+                            text: |-
+                                How Thousands of Rubber Ducks Helped Map Our
+                                Oceans
+                            type: video
+        -   requirement: c
+            text: '<b>Tides.</b> Do ALL of the following:'
+            resources:
+                -   href: https://youtu.be/ut8c6Oo2UhM
+                    text: Tides Explained
+                    type: video
+                -   href: https://youtu.be/tcGEjzt_4is
+                    text: What Causes Tides?
+                    type: video
+            children:
+                -   requirement: 1
+                    text: Explain what tides are and what causes them.
+                -   requirement: 2
+                    text: Explain the daily and monthly patterns of tides.
+-   requirement: 4
+    text: '<b>Chemical Oceanography.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Describe some important chemical and physical properties of
+                water and tell why they are important for life.
+            resources:
+                -   href: https://youtu.be/VzJliO8URVM
+                    text: Properties of Water
+                    type: video
+        -   requirement: b
+            text: List the main salts, gases, and nutrients in seawater.
+            resources:
+                -   href: https://www.marinebio.net/marinescience/02ocean/swcomposition.htm
+                    text: Seawater Composition
+                    type: website
+        -   requirement: c
+            text: |-
+                Tell how ocean organisms affect the chemical composition of
+                seawater.
+        -   requirement: d
+            text: |-
+                Explain how differences in evaporation and precipitation affect
+                the salt content of the oceans.
+            resources:
+                -   href: https://youtu.be/ts8OOybc53I
+                    text: Why Is the Sea Salty?
+                    type: video
+        -   requirement: e
+            text: |-
+                Explain to your counselor the process of ocean acidification,
+                its causes, and its impacts.
+            resources:
+                -   href: https://youtu.be/gZGj0BbDT38
+                    text: What Is Ocean Acidification?
+                    type: video
 -   requirement: 5
-    text: |-
-        List the main salts, gases, and nutrients in seawater. Describe some
-        important properties of water. Tell how the animals and plants of the
-        ocean affect the chemical composition of seawater. Explain how
-        differences in evaporation and precipitation affect the salt content of
-        the oceans.
-    resources:
-        -   href: >-
-                https://www.marinebio.net/marinescience/02ocean/swcomposition.htm
-            text: Seawater Composition
-            type: website
-        -   href: https://youtu.be/SPF6cSan6tc
-            text: Why is the Sea Salty?
-            type: video
+    text: '<b>Biological Oceanography.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Discuss with your counselor what benthos, nekton, and plankton
+                are. Name some of the plants and animals that make up each of
+                these groups. Describe the place and importance of phytoplankton
+                in the oceanic food chain.
+            resources:
+                -   href: https://youtu.be/4cguoY4qTXA
+                    text: Nekton, Benthos, and Plankton
+                    type: video
+        -   requirement: b
+            text: |-
+                Choose two different groups of marine organisms from the
+                following list: sponges, cnidarians, crustaceans, bivalves,
+                cephalopods, echinoderms, and bony fishes. Present to your
+                patrol or another group approved by your counselor how these two
+                groups are similar and how they are different. Include unique
+                structures each group has that perform the same functions.
+            resources:
+                -   href: https://youtu.be/k146Jk7Qk1k
+                    text: All About Cnidarians
+                    type: video
+                -   href: https://youtu.be/WiZa7FW7zLU
+                    text: Sponge Facts
+                    type: video
+                -   href: https://youtu.be/EaOnTOhj-NU
+                    text: ABCs of Cephalopods
+                    type: video
 -   requirement: 6
     text: |-
-        Describe some of the biologically important properties of seawater.
-        Define benthos, nekton, and plankton. Name some of the plants and
-        animals that make up each of these groups. Describe the place and
-        importance of phytoplankton in the oceanic food chain.
-    resources:
-        -   href: https://youtu.be/4cguoY4qTXA
-            text: Nekton, Benthos, and Plankton
-            type: video
-        -   href: https://youtu.be/AWfebk0_auY
-            text: 'Feeding the Sea: Phytoplankton Fuel Ocean Life'
-            type: video
-        -   href: https://youtu.be/H7sACT0Dx0Q
-            text: 'NASA | Earth Science Week: The Ocean''s Green Machines'
-            type: video
-        -   href: https://teara.govt.nz/en/video/5354/open-ocean-food-chain
-            text: Open Ocean Food Chain
-            type: website
+        <b>Conservation.</b> Choose TWO of the following laws or treaties and
+        explain their purpose in ocean conservation and the specific methods
+        they use to achieve it:
+    children:
+        -   requirement: a
+            text: National Environmental Policy Act (1970)
+            resources:
+                -   href: https://youtu.be/cH4ewiILthw
+                    text: What is the National Environmental Policy Act?
+                    type: video
+        -   requirement: b
+            text: Clean Water Act (1972)
+            resources:
+                -   href: https://youtu.be/DnrBlYE09Jc
+                    text: The Clean Water Act
+                    type: video
+        -   requirement: c
+            text: Marine Mammal Protection Act (1972)
+            resources:
+                -   href: https://youtu.be/LyBusMbprMg
+                    text: Marine Mammal Protection Act
+                    type: video
+        -   requirement: d
+            text: Marine Protection, Research, and Sanctuaries Act (1972)
+            resources:
+                -   href: https://www.epa.gov/marine-protection-permitting/about-marine-protection-research-and-sanctuaries-act
+                    text: |-
+                        About the Marine Protection, Research, and Sanctuaries
+                        Act
+                    type: website
+        -   requirement: e
+            text: Coastal Zone Management Act (1972)
+            resources:
+                -   href: https://oceanservice.noaa.gov/tools/czm/
+                    text: Coastal Zone Management
+                    type: website
+        -   requirement: f
+            text: |-
+                Magnuson-Stevens Fishery Conservation and Management Act (1976,
+                1996, 2006)
+            resources:
+                -   href: https://youtu.be/5iC5kZu28wU
+                    text: |-
+                        Magnuson-Stevens Act: 50 Years of Abundant Fish,
+                        Thriving Coasts
+                    type: video
+        -   requirement: g
+            text: Law of the Sea (1982, 1994)
+            resources:
+                -   href: https://youtu.be/EVzS3x_LYKM
+                    text: 'UNCLOS Explained: Understanding the Law of the Sea'
+                    type: video
+        -   requirement: h
+            text: Oil Pollution Act (1990)
+            resources:
+                -   href: https://youtu.be/qS2FbvfnNDw
+                    text: |-
+                        Hindsight and Foresight: 20 Years After the Exxon Valdez
+                        Spill
+                    type: video
 -   requirement: 7
-    text: 'Do ONE of the following:'
+    text: '<b>Oceanographic Studies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
                 Make a plankton net. Tow the net by a dock, wade with it, hold
-                it in a current, or tow it from a rowboat. Do this for about 20
+                it in a current, or tow it from a boat. Do this for about 20
                 minutes. Save the sample. Examine it under a microscope or
-                high-power glass. Identify the three most common types of
+                magnifying glass. Identify the three most common types of
                 plankton in the sample.
                 <div class="gap"></div>
                 <i><b>NOTE:</b> May be done in lakes or streams.</i>
             resources:
-                -   href: https://youtu.be/e-MYhWcWWXw
-                    text: How to Make a Soda Bottle Plankton Net
-                    type: video
-                -   href: https://youtu.be/HBcuGbMc8cU
-                    text: Make Your Own Plankton Net!
+                -   href: https://youtu.be/2AhnyC40IMo
+                    text: Sample Zooplankton at Home
                     type: video
         -   requirement: b
             text: |-
-                Make a series of models (clay or plaster and wood) of a volcanic
-                island. Show the growth of an atoll from a fringing reef through
-                a barrier reef. Describe the Darwinian theory of coral reef
-                formation.
+                Make a series of physical models of a volcanic island that show
+                the progressive development of an atoll from a fringing reef
+                through a barrier reef.
             resources:
                 -   href: https://youtu.be/mPA9Ze16lGw
-                    text: 'Coral Reefs: Types and Formation'
-                    type: video
-                -   href: https://youtu.be/anDSRfSY7LQ
-                    text: How Coral Reefs are Formed
+                    text: Coral Reefs
                     type: video
         -   requirement: c
             text: |-
                 Measure the water temperature at the surface, midwater, and
                 bottom of a body of water four times daily for five consecutive
                 days. You may measure depth with a rock tied to a line. Make a
-                Secchi disk to measure turbidity (how much suspended
-                sedimentation is in the water). Measure the air temperature.
-                Note the cloud cover and roughness of the water. Show your
-                findings (air and water temperature, turbidity) on a graph. Tell
+                Secchi disk to measure turbidity (how much suspended sediment is
+                in the water). Measure the air temperature. Note the cloud cover
+                and roughness of the water. Show your findings on a graph. Tell
                 how the water temperature changes with air temperature.
             resources:
                 -   href: https://youtu.be/lr66G09PuKg
-                    text: How to Make and Use a Secchi Disk
+                    text: How To Make and Use a Secchi Disk
                     type: video
         -   requirement: d
             text: |-
-                Make a model showing the inshore sediment movement by littoral
-                currents, tidal movement, and wave action. Include such
-                formations as high and low waterlines, low-tide terrace, berm,
-                and coastal cliffs. Show how offshore bars are built up and torn
+                Make a physical model showing the inshore sediment movement by
+                currents, tidal movement, and wave action. Include formations
+                such as high and low waterlines, low-tide terrace, berm, and
+                coastal cliffs. Show how offshore bars are built up and torn
                 down.
             resources:
                 -   href: https://youtu.be/bfzAeQXhSGk
@@ -197,82 +409,92 @@
             text: |-
                 Make a wave generator. Show reflection and refraction of waves.
                 Show how groins, jetties, and breakwaters affect these patterns.
+                Add sand to your model and show where erosion and deposition
+                occur.
             resources:
+                -   href: https://youtu.be/_eeKpz8oD7E
+                    text: Coastal Erosion and the Methods Used To Reduce It
+                    type: video
                 -   href: https://youtu.be/9l-tIvvtCPA
                     text: DIY Ripple Tank
                     type: video
-                -   href: https://youtu.be/iGuUKRmytLw
-                    text: Reflecting Waves in a Ripple Tank
-                    type: video
-                -   href: https://youtu.be/7wfEczDapHA
-                    text: Refraction of Waves in a Ripple Tank
-                    type: video
-                -   href: https://youtu.be/_eeKpz8oD7E
-                    text: Coastal Erosion and the Methods Used to Reduce It
-                    type: video
-                -   href: https://youtu.be/3yNoy4H2Z-o
-                    text: Wave Tank Demonstration
-                    type: video
-        -   requirement: f
-            text: |-
-                With your counselor's and parent or guardian's approval and
-                permission, track and monitor satellite images available on the
-                internet for a specific location for three weeks. Describe what
-                you have learned to your counselor.
-            resources:
-                -   href: https://www.nhc.noaa.gov/satellite.php
-                    text: Weather Satellite Images
-                    type: website
 -   requirement: 8
-    text: 'Do ONE of the following:'
+    text: |-
+        <b>Geospatial Analysis.</b> Using a source of satellite images approved
+        by your counselor, track the changes to the coastline over a period of
+        10 years, including before and after a major event, of ONE of the
+        following locations, and describe what you have learned to your
+        counselor:
+    resources:
+        -   href: https://science.nasa.gov/earth/earth-observatory/world-of-change/
+            text: World of Change
+            type: website
     children:
         -   requirement: a
-            text: |-
-                Write a 500-word report on a book about oceanography approved by
-                your counselor.
+            text: Cape Hatteras, North Carolina
         -   requirement: b
-            text: |-
-                Visit one of the following and write a 500-word report about
-                your visit.
+            text: Columbia river mouth, Oregon-Washington border
+        -   requirement: c
+            text: Mississippi River delta, Louisiana
+        -   requirement: d
+            text: Antarctic ice sheets or glaciers
+-   requirement: 9
+    text: '<b>Explore and Extend.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: 'Do ONE of the following:'
             children:
                 -   requirement: 1
-                    text: Oceanographic research ship
+                    text: |-
+                        Read a book about oceanography approved by your
+                        counselor.
+                    resources:
+                        -   href: https://fulcolibrary.bibliocommons.com/v2/list/display/1635787069/2123346779
+                            text: Ocean-Themed Books
+                            type: website
+                -   requirement: b
+                    text: |-
+                        Visit, in person or virtually, an oceanographic research
+                        ship, oceanographic institute, marine laboratory, or
+                        marine aquarium.
                     resources:
                         -   href: https://youtu.be/LVDQi5iG99M
                             text: Tour of a Research Vessel
                             type: video
-                -   requirement: 2
-                    text: |-
-                        Oceanographic institute, marine laboratory, or marine
-                        aquarium
-                    resources:
                         -   href: https://youtu.be/DYI_gw72bk8
                             text: A Virtual Tour of Bodega Marine Laboratory
                             type: video
-                        -   href: https://youtu.be/aaY1fwyjU1U
-                            text: A Visit to Mote Marine Laboratory &amp; Aquarium
-                            type: video
-        -   requirement: c
+        -   requirement: b
             text: |-
-                Explain to your troop, in a five-minute prepared speech, "Why
-                Oceanography Is Important" or describe "Career Opportunities in
-                Oceanography." (Before making your speech, show your speech
-                outline to your counselor for approval.)
+                Give a short (3-5 minute) presentation to your patrol or another
+                group approved by your counselor explaining what you learned.
+-   requirement: 10
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
-                -   href: https://youtu.be/uFHREUrMLSY
-                    text: Oceanography Careers
+                -   href: https://youtu.be/5sTLBVMVm5M
+                    text: 'Oceanography: Job and Salary'
                     type: video
-                -   href: https://youtu.be/N4d6YRKEaxg
-                    text: How To Work with the Ocean
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/XNI3aeMc0AI
+                    text: Become a Volunteer at Our Aquarium
                     type: video
--   requirement: 9
-    text: |-
-        Describe four methods that marine scientists use to investigate the
-        ocean, underlying geology, and organisms living in the water.
-    resources:
-        -   href: https://youtu.be/ibPuzpHuAgY
-            text: Studying the Ocean EXPLAINED
-            type: video
-        -   href: https://youtu.be/vKzgIyCTY8k
-            text: How do Scientists Explore the Deep Sea?
-            type: video

@@ -17,7 +17,7 @@ processBadge() {
 
     if [[ ! -f "$BADGE.html.orig" ]]; then
         echo "$BADGE: ERROR - HTML file missing" >&2
-        return
+        return 1
     fi
 
     if isUnchanged "$BADGE.html.orig"; then
@@ -26,7 +26,12 @@ processBadge() {
     fi
 
     debug "$BADGE: HTML has changed, building YAML"
-    OUTPUT=$(bun ../../../../html-to-requirements-yaml.ts -w "$BADGE.html.orig" 2>&1)
+
+    if ! OUTPUT=$(bun ../../../../html-to-requirements-yaml.ts -w "$BADGE.html.orig" 2>&1); then
+        echo "$BADGE: ERROR - Conversion failed, requirements.yaml not updated" >&2
+        echo "$OUTPUT" >&2
+        return 1
+    fi
 
     if isUnchanged requirements.yaml; then
         debug "$BADGE: YAML unchanged"
@@ -37,14 +42,23 @@ processBadge() {
     echo "$OUTPUT"
 
     git difftool requirements.yaml
+    git add requirements.yaml "$BADGE.html.orig"
 }
 
 cd "${0%/*}" || exit 1
 
+FAILED=()
+
 for BADGE in */; do
     BADGE=${BADGE%/}
     (
-        cd "$BADGE"
+        cd "$BADGE" || exit 1
         processBadge "$BADGE"
-    )
+    ) || FAILED+=("$BADGE")
 done
+
+# Repeat the failures at the end, where the diffs can't scroll them away
+if [[ ${#FAILED[@]} -gt 0 ]]; then
+    echo "FAILED: ${FAILED[*]}" >&2
+    exit 1
+fi

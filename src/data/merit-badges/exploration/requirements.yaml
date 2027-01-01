@@ -1,7 +1,8 @@
-# Requirement 5b: "With permission and approval, " but doesn't state from whom you need this permission and approval.
-# Resource for 7c should not have italics in the title. Removed.
+# Removed first resource for 8b since its url was "?"
+# Resource for 7c should not have italics in the title.
 # AUTO: WARNING: Resources section is not wrapped in italics near "What you think it takes to be an explorer Resource..."
 # AUTO: WARNING: Resources section is not on a new line near "What you think it takes to be an explorer..."
+# AUTO: WARNING: Resources section is not on a new line near "Establish safety and first-aid procedures (includi..."
 -   requirement: 1
     text: '<b>General Knowledge.</b> Do the following:'
     children:
@@ -160,10 +161,10 @@
                     type: website
         -   requirement: b
             text: |-
-                With permission and approval, visit either in person or via the
-                internet a science lab, astronomical observatory, medical
-                research facility, or similar site. Learn what exploration is
-                done in this facility.
+                With your parent or guardian's permission and counselor's
+                approval, visit either in person or via the internet a science
+                lab, astronomical observatory, medical research facility, or
+                similar site. Learn what exploration is done in this facility.
 -   requirement: 6
     text: |-
         <strong>Expedition Planning.</strong> Discuss with your counselor each
@@ -213,9 +214,9 @@
         -   requirement: f
             text: |-
                 Establish safety and first-aid procedures (including planning
-                for medical evacuation). Identify the hazards that explorers
-                could encounter on the expedition and establish procedures to
-                prevent or avoid those hazards.
+                for medical evacuation). Identify the hazards explorers could
+                encounter on the expedition and establish procedures to prevent,
+                avoid, or mitigate those hazards.
             resources:
                 -   href: https://youtu.be/A-pbC5aDBY0
                     text: Essential Expedition Essentials Medical Kit Guide
@@ -282,15 +283,11 @@
                 previously explored.
         -   requirement: b
             text: |-
-                Discuss with your counselor about the vital role of outdoor
-                ethics in exploration, explaining how they promote responsible
-                and mindful adventuring. Explain how you applied the Outdoor
-                Code, Leave No Trace, and Tread Lightly! principles during your
-                expedition.
+                Discuss with your counselor the vital role of outdoor ethics in
+                exploration, explaining how they promote responsible and mindful
+                adventuring. Explain how you applied the Outdoor Code, Leave No
+                Trace, and Tread Lightly! principles during your expedition.
             resources:
-                -   href: https://vimeo.com/1115216743/63b20c0b33
-                    text: Leave No Trace Basics
-                    type: video
                 -   href: https://youtu.be/jXO1uY0MvmQ
                     text: Leave No Trace Outdoor Ethics
                     type: video
@@ -303,9 +300,10 @@
                 problems or adverse events, and have a conclusion (whether you
                 reached your objective or not). The post-expedition report must
                 be at least one page and no more than three; one page can be
-                photos, graphs, or figures.
+                photos, graphs, or figures. Share and discuss your report with
+                your counselor.
 -   requirement: 9
-    text: '<b>Career Opportunities.</b> Do ONE of the following:'
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -331,8 +329,9 @@
         -   requirement: b
             text: |-
                 Explore how you could use knowledge and skills from this merit
-                badge to pursue a hobby. Research any training needed, expenses,
-                and organizations that promote or support it. Discuss with your
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
                 counselor what short-term and long-term goals you might have if
                 you pursued this.
             resources:

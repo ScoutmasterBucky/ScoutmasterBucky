@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 435, hash a0ea903ce116
+# AUTO: Generated from Scouting America API version 435, hash 924cba80f216
 -   requirement: 1
     text: |-
         Describe the safety precautions you must exercise when using, building,
@@ -64,24 +64,24 @@
     text: 'Do the following:'
     children:
         -   requirement: a
-            text: 'Discuss each of the following with your counselor:'
+            text: 'Discuss ALL of the following with your counselor:'
             children:
                 -   requirement: 1
-                    text: How to use electronics for a control purpose.
+                    text: The use of electronics for a control purpose
                     resources:
                         -   href: https://www.youtube.com/shorts/oxNmKS6etGM
                             text: Inputs, Outputs and Controllers
                             type: video
                 -   requirement: 2
-                    text: Explain the basic principles of digital logic.
+                    text: The basic principles of digital logic
                     resources:
                         -   href: https://youtu.be/INEtYZqtjTo
                             text: Understanding Logic Gates
                             type: video
                 -   requirement: 3
                     text: |-
-                        How to use electronics for three different analog
-                        applications.
+                        The use of electronics for three different analog
+                        applications
         -   requirement: b
             text: |-
                 Show how to change three decimal numbers into binary numbers and
@@ -151,15 +151,32 @@
                     text: Through Hole vs Surface Mount Method?
                     type: video
 -   requirement: 6
-    text: |-
-        Identify three career opportunities that would use skills and knowledge
-        in electronics. Pick one and research the training, education,
-        certification requirements, experience, and expenses associated with
-        entering the field. Research the prospects for employment, starting
-        salary, advancement opportunities and career goals associated with this
-        career. Discuss what you learned with your counselor and whether you
-        might be interested in this career.
-    resources:
-        -   href: https://youtu.be/paEw8Y8WlNA
-            text: Careers in Electronics Engineering
-            type: video
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/paEw8Y8WlNA
+                    text: Careers in Electronics Engineering
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://startingelectronics.org/electronics-as-a-hobby/
+                    text: Electronics as a Hobby
+                    type: website

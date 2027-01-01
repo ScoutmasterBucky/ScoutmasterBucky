@@ -1,5 +1,5 @@
-# Resource for 8 lists "webpage" as type instead of "website" - changed for consistency
-# Several places that "Adults must handle radioactive materials" but it doesn't exclude Scouts from doing the same. "Only adults ..."
+# 4b - "adults must handle dry ice" does not preclude Scouts from handling dry ice.
+# AUTO: WARNING: Found URL ending with "%20" near "Nuclear Energy...". This should be cleaned up.
 # AUTO: WARNING: Found "webpage" resource type near "7 Nuclear Careers that Don't Require an Engineerin...". This should be "website".
 -   requirement: 1
     text: '<b>Radiation.</b> Do the following:'
@@ -17,12 +17,14 @@
                     type: video
         -   requirement: b
             text: |-
-                Explain the ALARA principle. Explain what process you would go
-                through to ensure your dose is kept ALARA when performing the
-                requirements in this merit badge.
+                Explain how radiation exposure can be reduced by limiting time
+                near a radiation source, increasing distance from the source,
+                and using appropriate shielding. Describe the steps you would
+                take to minimize radiation exposure while completing the
+                requirements for this merit badge.
             resources:
-                -   href: https://www.cdc.gov/radiation-health/safety/alara.html
-                    text: The ALARA Principle
+                -   href: https://www.cdc.gov/radiation-health/safety/index.html
+                    text: Time, Distance and Shielding
                     type: website
         -   requirement: c
             text: |-
@@ -78,20 +80,15 @@
     children:
         -   requirement: a
             text: |-
-                Explain the following terms: atom, nucleus, proton, neutron,
-                electron, quark, isotope; alpha particle, beta particle, gamma
-                ray, X-ray; ionization, radioactivity, radioisotope, and
-                stability.
+                Explain the following terms to your counselor in your own words:
+                atom, X ray, radioactivity, radioisotope, and stability.
             resources:
+                -   href: https://youtu.be/faB9Gb7bl9I
+                    text: What are Isotopes? | Chemistry Basics
+                    type: video
                 -   href: https://nplab.webspace.durham.ac.uk/glossary/
                     text: Glossary of Nuclear Science Terms
                     type: website
-                -   href: https://youtu.be/faB9Gb7bl9I
-                    text: What Are Isotopes?
-                    type: video
-                -   href: https://youtu.be/LraNu_78sCw
-                    text: Quarks Explained
-                    type: video
         -   requirement: b
             text: |-
                 Choose an element from the periodic table. Construct 3-D models
@@ -151,16 +148,16 @@
             text: |-
                 Build an electroscope. Show how it works. Place a radiation
                 source near the electroscope ball and explain the effect it
-                causes. Adults must handle radioactive materials.
+                causes.
             resources:
                 -   href: https://youtu.be/fCpaNzpFhPo
                     text: DIY Electroscope
                     type: video
         -   requirement: b
             text: |-
-                Make a cloud chamber. Show how it can be used to see the tracks
-                caused by radiation. Adults must handle radioactive materials
-                and dry ice. Explain what is happening.
+                Build a cloud chamber. Show how it can be used to see the tracks
+                caused by radiation. Explain to your counselor what is
+                happening. Adults must handle dry ice.
             resources:
                 -   href: https://youtu.be/pewTySxfTQk
                     text: How To Build a Cloud Chamber!
@@ -175,28 +172,28 @@
             text: |-
                 Perform an experiment demonstrating half-life using
                 nonradioactive materials such as candy, coins, or other small
-                items. Discuss decay chains.
+                items. Discuss decay chains with your counselor.
             resources:
                 -   href: https://youtu.be/fo1tgibNLss
                     text: How Radioactive Decay Works | Decay Chains
                     type: video
                 -   href: https://youtu.be/mCSXJNVdK0Y
                     text: |-
-                        Skittles Half Life Lab | Radioactive Isotope Decay |
-                        Half Life Graph
+                        Skittles Half-Life Lab | Radioactive Isotope Decay |
+                        Half-Life Graph
                     type: video
 -   requirement: 5
     text: '<b>Radiation Safety.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
-                Using a radiation survey meter and a radioactive source, show
+                Use a radiation survey meter and a radioactive source to show
                 how the counts per minute change as the source gets closer to or
-                farther from the radiation detector. Adults must handle
-                radioactive materials. Place three different materials between
-                the source and the detector, then explain any differences in the
-                measurements per minute. Explain how time, distance, and
-                shielding can reduce an individual's radiation dose.
+                farther from the radiation detector. Place three different
+                materials between the source and the detector, then explain any
+                differences in the counts per minute. Explain to your counselor
+                how time, distance, and shielding can reduce an individual's
+                radiation dose.
             resources:
                 -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Nuclear%20Science/shutterstock_1169023357.pdf
                     text: How Materials Shield Radiation
@@ -208,33 +205,34 @@
                     text: Measuring Radiation
                     type: video
                 -   href: https://youtu.be/0-Yaeh3dOZk
-                    text: 'Using a Survey Meter: CPM vs Distance'
+                    text: 'Using a Survey Meter: CPM vs Distance (video)'
                     type: video
         -   requirement: b
             text: |-
                 Describe how radon is detected in homes. Discuss the steps taken
                 for the long-term and short-term test methods, tell how to
                 interpret the results, and explain when each type of test should
-                be used. Explain the health concerns related to radon gas and
-                tell what steps can be taken to reduce radon in buildings.
+                be used. Explain the health concerns related to elevated levels
+                of radon gas and tell what steps can be taken to reduce radon in
+                buildings.
             resources:
                 -   href: https://youtu.be/24aoot_CwoM
-                    text: What is Radon, Anyway?
+                    text: What Is Radon, Anyway?
                     type: video
                 -   href: https://youtu.be/SlRVdKdTBFE
-                    text: How Dangerous Is Radon to Your Health?
+                    text: How Dangerous is Radon To Your Health?
                     type: video
         -   requirement: c
             text: |-
-                Visit a place where X-rays are used. Draw a floor plan of this
+                Visit a place where X rays are used. Draw a floor plan of this
                 room. Show where the unit, the unit operator, and the patient
                 would be when the X-ray unit is operated. Explain the
                 precautions taken and the importance of those precautions for
                 the safety of the operator.
             resources:
-                -   href: https://youtu.be/-pwY3-7lJJg
-                    text: X-Ray Room Tour || Ask the Rad Tech
-                    type: video
+                -   href: https://www.ans.org/nuclear/energy/
+                    text: Nuclear Energy
+                    type: website
 -   requirement: 6
     text: |-
         <b>Nuclear Energy.</b> Do ONE of the following; then discuss with your
@@ -270,8 +268,9 @@
                 Learn how a reactor works and how the plant generates
                 electricity. Find out what percentage of electricity in the
                 United States and in your state is generated by nuclear power
-                plants and by other methods. Make a graph of the information you
-                find.
+                plants and by other methods. Make a graph showing fraction of
+                energy produced by the different methods of energy production in
+                the United States.
             resources:
                 -   href: https://youtu.be/6K5gy3RLcKc
                     text: |-

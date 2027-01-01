@@ -1,5 +1,7 @@
 -   requirement: 1
-    text: 'Tell the purpose of space exploration and include the following:'
+    text: |-
+        <b>Why Explore Space?</b> Tell the purpose of space exploration and
+        include the following:
     children:
         -   requirement: a
             text: Historical reasons
@@ -41,68 +43,54 @@
                     type: video
 -   requirement: 2
     text: |-
-        Design a collector's card, with a picture on the front and information
-        on the back, about your favorite space pioneer. Share your card and
-        discuss four other space pioneers with your counselor.
+        <b>Space Pioneers.</b> Design a collector's card, with a picture on the
+        front and information on the back, about your favorite space pioneer.
+        Share your card and discuss four other space pioneers with your
+        counselor.
     resources:
         -   href: https://youtu.be/PkCCLH_f1us
             text: Here's How I Make Custom Trading Cards
             type: video
         -   href: https://youtu.be/vYbeo4iS1Pc
-            text: How to Make Trading Cards By Hand
+            text: How To Make Trading Cards By Hand
             type: video
 -   requirement: 3
     text: |-
-        Build, launch, and recover a model rocket under the supervision of an
-        experienced or qualified person approved by your counselor. Make a
-        second launch to accomplish a specific objective. Identify and explain
-        the following rocket parts:
-        <div class="gap"></div>
-        <i><b>NOTE:</b> All scouting activities involving rocket launches should
-        follow the Scouting rocket safety guidelines</i>
-        <div class="gap"></div>
-        <i>Alternative Requirement: If local laws prohibit launching model
-        rockets, do the following activity: Make a model of a NASA rocket.
-        Explain the functions of the parts. Give the history of the rocket.</i>
+        <b>Build a Model Rocket.</b> Research with your counselor the local laws
+        and regulations regarding model rocket launching. Then complete ONE of
+        the following:
     resources:
         -   href: https://www.scouting.org/health-and-safety/safety-moments/rocket-safety/
             text: Scouting America Rocket Safety Guidelines
             type: website w/ video
-        -   href: https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/bgmr.html
-            text: NASA Rocket Parts—Beginner's Guide
-            type: website
-        -   href: https://www.nar.org/content.aspx?page_id=22&club_id=114127&module_id=669619
-            text: |-
-                National Association of Rocketry Educational video on model
-                rocketry
-            type: website
-        -   href: https://www.scouting.org/health-and-safety/safety-moments/rocket-safety/
-            text: ''
-            type: website
     children:
         -   requirement: a
-            text: Body tube
+            text: |-
+                Build, launch, and recover a model rocket under the supervision
+                of an experienced or qualified person approved by your
+                counselor. Make a second launch to accomplish a specific
+                objective. Using your own rocket as the example, describe its
+                main parts and explain the function of each.
+            resources:
+                -   href: https://www.grc.nasa.gov/www/k-12/VirtualAero/BottleRocket/airplane/bgmr.html
+                    text: NASA Rocket Parts—Beginner's Guide
+                    type: website
         -   requirement: b
-            text: Engine mount
-        -   requirement: c
-            text: Fins
-        -   requirement: d
-            text: Igniter
-        -   requirement: e
-            text: Launch lug
-        -   requirement: f
-            text: Nose cone
-        -   requirement: g
-            text: Payload
-        -   requirement: h
-            text: Recovery system
-        -   requirement: i
-            text: Rocket engine
+            text: |-
+                Make a scale model of a real rocket used in spaceflight. Give
+                the history of the rocket, describe its main parts, and explain
+                the function of each.
+            resources:
+                -   href: https://www.nar.org/content.aspx?page_id=22&club_id=114127&module_id=669619
+                    text: Model Rocketry
+                    type: website
 -   requirement: 4
-    text: 'Discuss and demonstrate each of the following:'
+    text: |-
+        <b>Space Exploration Science.</b> Discuss and demonstrate each of the
+        following:
     resources:
         -   href: https://science.nasa.gov/learn/basics-of-space-flight/
-            text: NASA "Basics of Space Flight"
+            text: Basics of Space Flight
             type: website
     children:
         -   requirement: a
@@ -152,7 +140,7 @@
                         Images Back to Earth?
                     type: video
 -   requirement: 5
-    text: 'Do TWO of the following:'
+    text: '<b>Space Missions.</b> Do TWO of the following:'
     children:
         -   requirement: a
             text: |-
@@ -176,9 +164,9 @@
         -   requirement: b
             text: |-
                 Using articles from the internet, photographs and text, create a
-                blog, website, or slide show about a current planetary mission
-                or use magazine photographs, news clippings, and articles from
-                the internet to make a scrapbook about a current planetary
+                blog, website, or slideshow about a current planetary mission or
+                use magazine photographs, news clippings, and articles from the
+                internet to make a scrapbook about a current space exploration
                 mission.
         -   requirement: c
             text: |-
@@ -188,17 +176,19 @@
                 Show how your design will cope with the conditions of the
                 environments of the planet, moon, comet, or asteroid.
 -   requirement: 6
-    text: 'Describe the purpose, operation, and components of ONE of the following:'
+    text: |-
+        <b>Spaceships and Space Stations.</b> Describe the purpose, operation,
+        and components of ONE of the following:
     children:
         -   requirement: a
             text: |-
-                Space shuttle or any other crewed orbital vehicle, whether
+                Artemis or any other crewed orbital vehicle program, whether
                 government-owned (U.S. or foreign) or commercial
             resources:
-                -   href: https://youtu.be/9zu6gReRV98
-                    text: First Space Shuttle
+                -   href: https://youtu.be/_T8cn2J13-4
+                    text: How We Are Going to the Moon
                     type: video
-                -   href: https://www.youtube.com/watch?v=w4FCkbPykdQ
+                -   href: https://youtu.be/w4FCkbPykdQ
                     text: How the Space Shuttle Worked
                     type: video
                 -   href: https://youtu.be/1gmvUPTdoP4
@@ -208,20 +198,21 @@
                     text: Soyuz
                     type: video
         -   requirement: b
-            text: International Space Station
+            text: The International Space Station
             resources:
                 -   href: https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-the-international-space-station-grades-5-8/
-                    text: What is the International Space Station?
+                    text: What Is the International Space Station?
                     type: website
                 -   href: https://www.nasa.gov/spot-the-station/
-                    text: How to Spot the International Space Station (ISS)
+                    text: How To Spot the International Space Station (ISS)
                     type: website
 -   requirement: 7
     text: |-
-        Design an inhabited base located within our solar system, such as Titan,
-        asteroids, or other locations that humans might want to explore in
-        person. Make drawings or a model of your base. In your design, consider
-        and plan for the following:
+        <b>Design a Space Base.</b> Design an inhabited base located within our
+        solar system, such as the moon, Mars, Titan, asteroids, or other
+        locations that humans might want to explore in person. Make drawings or
+        a model of your base. In your design, consider and plan for the
+        following:
     resources:
         -   href: https://youtu.be/ATgwz_hS3Qg
             text: How NASA Will Build a City on the Moon
@@ -253,14 +244,14 @@
                     type: video
 -   requirement: 8
     text: |-
-        Explore careers related to this merit badge. Research one career to
-        learn about the training and education needed, costs, job prospects,
-        salary, job duties, and career advancement. Your research methods may
-        include—with your parent or guardian's permission—an internet or library
-        search, an interview with a professional in the field, or a visit to a
-        location where people in this career work. Discuss with your counselor
-        both your findings and what about this profession might make it an
-        interesting career.
+        <b>Space Exploration Careers.</b> Explore careers related to this merit
+        badge. Research one career to learn about the training and education
+        needed, costs, job prospects, salary, job duties, and career
+        advancement. Your research methods may include—with your parent or
+        guardian's permission—an internet or library search, an interview with a
+        professional in the field, or a visit to a location where people in this
+        career work. Discuss with your counselor both your findings and what
+        about this profession might make it an interesting career.
     resources:
         -   href: https://www.nasa.gov/humans-in-space/astronauts/astronaut-requirements/
             text: Astronaut Requirements

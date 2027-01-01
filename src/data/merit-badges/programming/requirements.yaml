@@ -1,9 +1,5 @@
-# 4a's and 4b's resources have the same link but different labels.
-# There are several Word docs that are linked as PDF. Their descriptions were updated to say docx.
 # AUTO: WARNING: Found URL ending with ".docx" near "Example With Code Examples and Pictures..." with resource type "pdf". This should be "docx".
 # AUTO: WARNING: Found URL ending with ".docx" near "Eight Popular Programming Languages, Their Industr..." with resource type "pdf". This should be "docx".
-# AUTO: WARNING: Found URL ending with ".docx" near "Four Different Types of Intellectual Property..." with resource type "pdf". This should be "docx".
-# AUTO: WARNING: Found URL ending with ".docx" near "The Difference Between Licensing and Owning Softwa..." with resource type "pdf". This should be "docx".
 -   requirement: 1
     text: '<strong>Safety.</strong> Do the following:'
     children:
@@ -79,7 +75,9 @@
                 Describe three different programmed devices you rely on every
                 day.
 -   requirement: 4
-    text: '<strong>Intellectual Property.</strong> Do the following:'
+    text: |-
+        <strong>Intellectual Property.</strong> Explain the following to your
+        counselor:
     resources:
         -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Programming/Req4-IP.pdf
             text: Intellectual Property Handout
@@ -87,29 +85,21 @@
     children:
         -   requirement: a
             text: |-
-                Explain the four types of intellectual property used to protect
-                computer programs.
-            resources:
-                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Programming/Req4-IP.docx
-                    text: Four Different Types of Intellectual Property
-                    type: docx
+                The four types of intellectual property used to protect computer
+                programs
         -   requirement: b
-            text: Describe the difference between licensing and owning software.
-            resources:
-                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Programming/Req4-IP.docx
-                    text: The Difference Between Licensing and Owning Software
-                    type: docx
+            text: The difference between licensing and owning software
         -   requirement: c
             text: |-
-                Describe the differences between freeware, open source, and
-                commercial software, and why it is important to respect the
-                terms of use of each.
+                The differences between freeware, open source, and commercial
+                software, and why it is important to respect the terms of use of
+                each
             resources:
-                -   href: https://www.youtube.com/watch?v=SdW5pnha9kg
-                    text: Open Source VS Commercial Software
+                -   href: https://youtu.be/SdW5pnha9kg
+                    text: Open Source vs Commercial Software
                     type: video
                 -   href: https://www.geeksforgeeks.org/software-engineering/difference-between-free-software-and-open-source-software/
-                    text: Free VS Open Source Software
+                    text: Free vs Open Source Software
                     type: website
 -   requirement: 5
     text: |-
@@ -152,7 +142,7 @@
                     text: Codedex / Start Your Coding Adventure
                     type: website
 -   requirement: 6
-    text: '<b>Careers.</b> Do ONE of the following:'
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
     resources:
         -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Programming/Req6-Careers.pdf
             text: Careers Handout
@@ -185,7 +175,17 @@
         -   requirement: b
             text: |-
                 Explore how you could use knowledge and skills from this merit
-                badge to pursue a hobby or healthy lifestyle. Research any
-                training needed, expenses, and organizations that promote or
-                support it. Discuss with your counselor what short-term and
-                long-term goals you might have if you pursued this.
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/HfABu4aCI3U
+                    text: |-
+                        How Software Engineers, Developers, and Designers Can
+                        Volunteer Their Skills
+                    type: podcast
+                -   href: https://400hobbies.com/programming/
+                    text: Programming As a Hobby
+                    type: website

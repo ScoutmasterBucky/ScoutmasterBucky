@@ -1,0 +1,276 @@
+# AUTO: Generated from Scouting America API version 527, hash 05872b6d28d8
+# AUTO: WARNING: Resources section is not wrapped in italics near "Using baker's yeast, perform an experiment to demo..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "<b>Chemistry and Environmental Science.</b> Descri..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Chemistry and Environmental Science.</b> Descri..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Fields of Chemistry. </b>Identify five fields o..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "<b>Chemistry and Government. </b>Identify three go..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Chemistry and Government. </b>Identify three go..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "Explore careers related to this merit badge. Resea..."
+# AUTO: WARNING: Resources section is not on a new line near "Explore careers related to this merit badge. Resea..."
+-   requirement: 1
+    text: |-
+        <b>Chemistry and Safety.</b> Do the following and discuss with your
+        counselor:
+    children:
+        -   requirement: a
+            text: |-
+                Obtain safety data sheets (SDS) for sucrose (sugar), isopropyl
+                alcohol (rubbing alcohol), and a waterproofing spray. Compare
+                their properties and potential hazard(s), including handling and
+                disposal guidelines and toxicity information.
+            resources:
+                -   href: https://www.youtube.com/watch?v=_yWF-w3CwmU
+                    text: Safety Data Sheets Training
+                    type: video
+        -   requirement: b
+            text: |-
+                What types of personal protective equipment (PPE) are
+                recommended for each, and why? How does the recommended PPE
+                change with toxicity and route of exposure?
+            resources:
+                -   href: https://youtu.be/i1D6zpSw_6Q
+                    text: How to Dress in the Lab and the Use of PPE
+                    type: video
+        -   requirement: c
+            text: |-
+                Review the pictograms in Section 2 of each SDS. What do they
+                mean, and how do you see them used in your community?
+            resources:
+                -   href: https://youtube.com/shorts/x_TebXJET0Y
+                    text: Safety Pictograms in SDS
+                    type: video
+        -   requirement: d
+            text: |-
+                Discuss the safe storage of chemicals. How does the safe storage
+                of chemicals apply to your home, school, community, and the
+                environment?
+            resources:
+                -   href: https://youtu.be/4GUSQj-xOBY
+                    text: Chemical Storage Safety
+                    type: video
+                -   href: https://youtube.com/shorts/9kK3sW1uu9U
+                    text: Store Household Chemicals Safely
+                    type: video
+-   requirement: 2
+    text: |-
+        <b>Chemistry and First Aid.</b> After successfully completing
+        requirement 1, do EACH the following:
+    children:
+        -   requirement: a
+            text: |-
+                Discuss with your counselor how soap and alcohol are used in
+                first aid, and how their unique properties work to cleanse or
+                disinfect surfaces.
+            resources:
+                -   href: https://youtu.be/x7KKkElpyKQ
+                    text: Soap and Hand Sanitizers vs Viruses and Bacteria
+                    type: video
+        -   requirement: b
+            text: |-
+                Coat your hands with a mixture of cooking oil and a nontoxic
+                powder such as sand or cocoa. Wash your hands with water and
+                observe what happens. Repeat the activity using soap and water.
+                Discuss with your counselor how the soap changes the results and
+                what this shows about the chemistry of cleaning skin.
+            resources:
+                -   href: https://www.youtube.com/shorts/Jx5BgbIkXEs
+                    text: How Does Soap Work?
+                    type: video
+        -   requirement: c
+            text: |-
+                Using baker's yeast, perform an experiment to demonstrate how
+                rubbing alcohol affects microbial growth. Compare treated and
+                untreated samples, record your observations, and discuss with
+                your counselor how this relates to the use of alcohol as a
+                disinfectant.
+            resources:
+                -   href: https://youtu.be/vX_Gp-NXyAM
+                    text: |-
+                        Watching How Alcohol Kills Virus and Bacteria Under a
+                        Microscope
+                    type: video
+-   requirement: 3
+    text: |-
+        <b>Chemistry and Cooking.</b> After successfully completing requirement
+        1, do EACH of the following:
+    children:
+        -   requirement: a
+            text: |-
+                Perform a Maillard, or browning, reaction. Discuss with your
+                counselor whether a physical or chemical change has occurred,
+                and what happened to molecules in the food during the cooking
+                process.
+            resources:
+                -   href: https://youtu.be/rs1JLYXROVU
+                    text: The Maillard Reaction
+                    type: video
+                -   href: https://youtu.be/tOkCgAwhh9U
+                    text: Why Pizza Tastes So Good
+                    type: video
+                -   href: https://www.youtube.com/watch?v=5lKzZc_OO7U
+                    text: Understanding the Maillard Reaction
+                    type: video
+        -   requirement: b
+            text: |-
+                Prepare and use red cabbage indicator to measure the pH of five
+                common household liquids, including water. Discuss your
+                observations with your counselor.
+            resources:
+                -   href: https://youtu.be/4AElaDIhMyA
+                    text: Why Is Red Cabbage a pH Indicator
+                    type: video
+                -   href: https://youtu.be/hPcRylO4lQM
+                    text: pH Indicator Made From Red Cabbage
+                    type: video
+                -   href: https://www.compoundchem.com/2017/05/18/red-cabbage/
+                    text: Red Cabbage Indicator Infographic
+                    type: website
+-   requirement: 4
+    text: |-
+        <b>Chemistry and Camping.</b> After successfully completing requirement
+        1, do TWO of the following:
+    children:
+        -   requirement: a
+            text: |-
+                Design and conduct an experiment to compare at least two
+                different types of waterproofing. Discuss with your counselor
+                which one you would prefer to use on your tent and which one you
+                would prefer to use on your boots, and why.
+            resources:
+                -   href: https://www.youtube.com/shorts/s3fDbnfolCM
+                    text: Transforming Paper Into a Waterproof Marvel
+                    type: video
+                -   href: https://youtu.be/XiLeIv7y0KE
+                    text: How To Waterproof a Tent
+                    type: video
+                -   href: https://youtu.be/UlHfbltn6hI
+                    text: Waterproofing Tent Seams
+                    type: video
+        -   requirement: b
+            text: |-
+                Describe the five classes of fires, and the five classes of fire
+                extinguishers. Discuss with your counselor how sand, baking
+                soda, and the five classes of extinguishers work to put out
+                fires.
+            resources:
+                -   href: https://youtu.be/PKwwulQcYGw
+                    text: Fire Extinguisher Types Explained A, B, C, D, K
+                    type: video
+                -   href: https://youtu.be/Epa_2mCi4lw
+                    text: The Smokin' Science of Fire Extinguishers
+                    type: video
+        -   requirement: c
+            text: |-
+                Under your counselor's supervision and/or the supervision of a
+                knowledgeable adult approved in advance by your counselor,
+                conduct flame tests of at least five elements using a kitchen or
+                propane torch.
+            resources:
+                -   href: https://www.youtube.com/watch?v=7hC-KyFraCQ
+                    text: Metal Flame Test
+                    type: video
+        -   requirement: d
+            text: |-
+                Under your counselor's supervision and/or the supervision of a
+                knowledgeable adult approved in advance by your counselor,
+                synthesize nylon (may be from a kit).
+            resources:
+                -   href: https://www.youtube.com/watch?v=NQpTQFGKRN8
+                    text: Making Nylon
+                    type: video
+-   requirement: 5
+    text: |-
+        <b>Chemistry and Environmental Science.</b> Describe how chemistry can
+        be used to reduce the environmental impacts of single-use items, such as
+        water bottles, bags, straws, or batteries.
+    resources:
+        -   href: https://youtu.be/0maMpqRcmpc
+            text: Upcycling Plastic Bags Into Battery Parts
+            type: video
+        -   href: https://youtu.be/m-5UD9xpa6o
+            text: What Is Sustainable Development
+            type: video
+        -   href: https://youtu.be/wt32GgQGTcI
+            text: Edible, Biodegradable Food Packaging
+            type: video
+-   requirement: 6
+    text: |-
+        <b>Fields of Chemistry.</b> Identify five fields of chemistry. Briefly
+        describe each and tell how each applies to your life and how they
+        interact.
+    resources:
+        -   href: https://www.acs.org/careers/chemical-sciences/areas.html
+            text: Areas of Chemistry—American Chemical Society
+            type: website
+-   requirement: 7
+    text: |-
+        <b>Chemistry and Government.</b> Identify three government agencies that
+        oversee or provide guidance on the use of chemicals for personal,
+        pharmaceutical, commercial, or industrial use, and discuss the agencies'
+        history and responsibilities with your counselor.
+    resources:
+        -   href: https://youtu.be/DmYX23j5rnQ
+            text: Why Does the FDA Exist?
+            type: video
+        -   href: https://youtu.be/cvM54p1CQeA
+            text: The EPA Was Formed | Today in History
+            type: video
+        -   href: https://youtu.be/T0xn38nYSig
+            text: 'Preventing HAZMAT Accidents: DOT Safety Rules Explained'
+            type: video
+        -   href: https://youtu.be/MATaoXb924o
+            text: 'Chemistry of a Killer: Inside a DEA Drug Lab'
+            type: video
+-   requirement: 8
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/k-7B_YfHWXQ
+                    text: What Do Chemical Engineers Do?
+                    type: video
+                -   href: https://www.acs.org/careers/chemical-sciences.html
+                    text: Interactive Site for Chemical Careers
+                    type: website
+                -   href: https://youtu.be/L7GAx9b8HAQ
+                    text: Careers in Science and Engineering
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/B2mbFjyJ3v8
+                    text: |-
+                        How Does a Resin 3D Printer Turn Liquid Into a Solid
+                        Object?
+                    type: video
+                -   href: https://www.scouts.org.uk/activities/try-growing-some-crystals-and-geodes/
+                    text: Growing Crystals and Geodes
+                    type: website
+                -   href: https://www.acs.org/education/celebrating-chemistry-editions/2022-ncw/dyeing-to-color-fabric.html
+                    text: Fabric Dyeing
+                    type: website w/ video
+                -   href: https://cen.acs.org/physical-chemistry/periodic-table/IYPT-Element-collecting-niche-hobby-connects-people-to-chemistry/97/i26
+                    text: Element Collecting
+                    type: website
+                -   href: https://youtu.be/TEiT9hdidBw
+                    text: Cooking Chemistry
+                    type: video
+                -   href: https://youtu.be/fFYRIfKX6-Q
+                    text: Making Soap
+                    type: video

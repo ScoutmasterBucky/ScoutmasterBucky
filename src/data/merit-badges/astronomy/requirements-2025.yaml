@@ -1,4 +1,6 @@
-# AUTO: Generated from Scouting America API version 420, hash a89eaaf39da4
+# AUTO: Generated from Scouting America API version 420, hash 74b48c1766ad
+# AUTO: WARNING: Resources section is not wrapped in italics near "Explore careers related to this merit badge. Resea..."
+# AUTO: WARNING: Resources section is not on a new line near "Explore careers related to this merit badge. Resea..."
 -   requirement: 1
     text: 'Do the following:'
     children:
@@ -186,16 +188,23 @@
                         for the "W" Shape
                     type: video
         -   requirement: d
-            text: Explain what we see when we look at the Milky Way.
+            text: |-
+                Describe the proper care and storage of telescopes and
+                binoculars both at home and in the field.
             resources:
-                -   href: https://youtu.be/tj_QPnO8vpQ
-                    text: 'The Milky Way: Crash Course Astronomy'
+                -   href: https://www.astronomy.com/observing/how-to-care-for-your-telescope/
+                    text: How To Care for Your Telescope
+                    type: website
+                -   href: https://skyandtelescope.org/astronomy-resources/caring-for-your-optics/
+                    text: How To Care for Your Telescope Optics the Right Way.
+                    type: website
+                -   href: https://youtu.be/izxMI30YROQ
+                    text: Telescope Maintenance
                     type: video
-                -   href: https://youtu.be/i7930fj3T54
-                    text: How Do We Study Stars?
-                    type: video
-                -   href: https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html
-                    text: Imagine the Universe! The Milky Way Galaxy
+                -   href: https://www.celestron.com/blogs/knowledgebase/caring-for-your-celestron-telescope-how-to-maintain-store-and-ship-your-telescope
+                    text: |-
+                        Caring for Your Celestron Telescope: How To Maintain,
+                        Store, and Ship Your Telescope
                     type: website
 -   requirement: 5
     text: 'Do the following:'
@@ -272,24 +281,20 @@
                     type: video
         -   requirement: b
             text: |-
-                Sketch the phase and position of the Moon, at the same hour and
-                place, for four nights (or days) within a one-week period by
-                direct observation. Include landmarks on the horizon such as
-                hills, trees, and buildings. Explain the changes you observe.
+                On four different days in a single week, observe the moon at the
+                same time and from the same place. Sketch the moon's phase and
+                its position in the sky. At least one of your sketches must come
+                from observing the actual sky. Try to make the other
+                observations in person too. If weather blocks your view on some
+                days, you may use an astronomy app set to the same time and
+                location. Add landmarks you observe—like hills, trees, or
+                buildings—and explain what changes you notice.
             resources:
-                -   href: https://youtu.be/mQwvHn_qkBA
-                    text: The Phases of the Moon Explained
-                    type: video
-                -   href: https://youtu.be/LHD4Pk0D8_g
-                    text: Moon Phase Animation
-                    type: video
-                -   href: https://www.youtube.com/shorts/pq9SGd8bR4I
-                    text: |-
-                        Why Does the Moon Have Phases, but Planets Like Venus
-                        Also Show Phases?
+                -   href: https://youtu.be/OkUAYZ0NO9Q
+                    text: Top 3 FREE Stargazing Apps for Your Phone
                     type: video
         -   requirement: c
-            text: List the factors that keep the Moon in orbit around Earth.
+            text: List the factors that keep the moon in orbit around Earth.
             resources:
                 -   href: https://youtu.be/OnONWCVXO5o
                     text: Why Doesn't the Moon Fall Down?
@@ -303,21 +308,18 @@
         -   requirement: d
             text: |-
                 With the aid of diagrams, explain the relative positions of the
-                Sun, Earth, and the Moon at the times of lunar and solar
+                sun, Earth, and the moon at the times of lunar and solar
                 eclipses, and at the times of new, first-quarter, full, and
-                last-quarter phases of the Moon.
+                last-quarter phases of the moon.
             resources:
-                -   href: https://scetv.pbslearningmedia.org/resource/buac19-68-sci-ess-luneclipseexplain/lunar-eclipses-explained/
-                    text: Lunar Eclipses Explained
-                    type: video
-                -   href: https://www.planetary.org/articles/the-phases-of-the-moon-explained#:~:text=These%20different%20shapes%20are%20called,are%20illuminated%20by%20the%20Sun.
-                    text: The Phases of the Moon Explained
-                    type: website
                 -   href: https://science.nasa.gov/eclipses/geometry/
                     text: Why Do Eclipses Happen?
                     type: website
                 -   href: https://kcts9.pbslearningmedia.org/resource/buac18-sci-ess-eclipsesexplain/eclipses-explained/?student=true
                     text: Solar Eclipses Explained
+                    type: video
+                -   href: https://scetv.pbslearningmedia.org/resource/buac19-68-sci-ess-luneclipseexplain/lunar-eclipses-explained/
+                    text: Lunar Eclipses Explained
                     type: video
 -   requirement: 7
     text: 'Do the following:'
@@ -364,9 +366,9 @@
     children:
         -   requirement: a
             text: |-
-                Visit a planetarium or astronomical observatory. Submit a
-                written report, a scrapbook, OR a video presentation afterward
-                to your counselor that includes the following information:
+                Visit a planetarium or astronomical observatory. Prepare a
+                written report, a scrapbook, OR a video presentation and discuss
+                with your counselor. Include the following information:
                 activities occurring there, exhibits and displays you saw,
                 telescopes and other instruments being used, and celestial
                 objects you observed.
@@ -422,11 +424,11 @@
         -   requirement: e
             text: |-
                 Personally take a series of photographs or digital images of the
-                movement of the Moon, a planet, an asteroid, meteor, or a comet.
-                In your visual display, label each image and include the date
-                and time it was taken. Show all positions on a star chart or
-                map. Show your display at school or at a troop meeting. Explain
-                the changes you observed.
+                movement of the moon, a planet, an asteroid, a meteor, or a
+                comet. In your visual display, label each image and include the
+                date and time it was taken. Show all positions on a star chart
+                or map. Show your display at school or at a troop meeting.
+                Explain the changes you observed.
             resources:
                 -   href: https://astrobackyard.com/smartphone-astrophotography/
                     text: 'Smartphone Astrophotography: A Beginner''s Guide'
@@ -446,14 +448,15 @@
     children:
         -   requirement: a
             text: |-
-                Identify three career opportunities that would use skills and
-                knowledge in astronomy. Pick one and research the training,
-                education, certification requirements, experience, and expenses
-                associated with entering the field. Research the prospects for
-                employment, starting salary, advancement opportunities and
-                career goals associated with this career. Discuss what you
-                learned with your counselor and whether you might be interested
-                in this career.
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
                 -   href: https://youtu.be/vGw0l8qLlOA
                     text: |-
@@ -465,13 +468,12 @@
                     type: website
         -   requirement: b
             text: |-
-                Identify how you might use the skills and knowledge in astronomy
-                to pursue a personal hobby. Research the additional training
-                required, expenses, and affiliation with organizations that
-                would help you maximize the enjoyment and benefit you might gain
-                from it. Discuss what you learned with your counselor and share
-                what short-term and long-term goals you might have if you
-                pursued this.
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://youtu.be/wgI5loupJHA
                     text: Getting Started in Astronomy

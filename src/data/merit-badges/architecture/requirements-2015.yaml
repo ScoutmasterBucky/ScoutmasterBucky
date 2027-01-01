@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 29, hash 07a3f326c3e6
+# AUTO: Generated from Scouting America API version 29, hash 4dba8abdafc9
 -   requirement: 1
     text: 'Do the following:'
     children:
@@ -169,27 +169,61 @@
                 Room Like an Interior Designer
             type: video
 -   requirement: 5
-    text: |-
-        Find out about three career opportunities in architecture. Pick one and
-        find out the education, training, and experience required for this
-        profession. Discuss this with your counselor, and explain why this
-        profession might interest you.
-    resources:
-        -   href: https://youtu.be/rRbH8vbpxK4
-            text: 'Becoming an Architect: More than Floor Plans'
-            type: video
-        -   href: https://youtu.be/TG9pYJZWV7w
-            text: Should YOU Study Architecture? (Expectation vs. Reality)
-            type: video
-        -   href: https://www.ncarb.org/become-architect
-            text: Become an Architect
-            type: website
-        -   href: https://www.archcareersguide.com/careers/
-            text: Careers in Architecture
-            type: website
-        -   href: https://www.raise.me/careers/architecture-and-engineering/architects/
-            text: 'Architects: Salary, Career Path, Job Outlook, Education and More'
-            type: website
-        -   href: https://www.lifeofanarchitect.com/do-you-want-to-be-an-architect/
-            text: Life of an Architect
-            type: website
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/rRbH8vbpxK4
+                    text: 'Becoming an Architect: More than Floor Plans'
+                    type: video
+                -   href: https://youtu.be/TG9pYJZWV7w
+                    text: Should YOU Study Architecture?
+                    type: video
+                -   href: https://www.ncarb.org/become-architect
+                    text: Become an Architect
+                    type: website
+                -   href: https://www.archcareersguide.com/careers/
+                    text: Careers in Architecture
+                    type: website
+                -   href: https://www.raise.me/careers/architecture-and-engineering/architects/
+                    text: |-
+                        Architects: Salary, Career Path, Job Outlook, Education
+                        and More
+                    type: website
+                -   href: https://www.lifeofanarchitect.com/do-you-want-to-be-an-architect/
+                    text: Life of an Architect
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/TQouZYlr-5g
+                    text: Amazing Hobby of Geek Architect
+                    type: video
+                -   href: https://youtu.be/D7wN5imE8TA
+                    text: Photographing Architecture
+                    type: video
+                -   href: https://skyryedesign.com/architecture/how-to-draw-in-architecture/
+                    text: Architectural Drawing
+                    type: website w/ video
+                -   href: https://architizer.com/blog/inspiration/stories/crowdsourced-design-building-participation-collaboration/
+                    text: Crowdsourced Design
+                    type: website
+                -   href: https://www.archdaily.com/1182468/why-travel-still-shapes-the-way-architects-think
+                    text: Why Travel (Still) Shapes the Way Architects Think
+                    type: website

@@ -1,4 +1,3 @@
-# Changed note bolding to only bold NOTE: like other merit badges.
 -   text: |-
         <i><b>NOTE:</b> All pioneering projects constructed for this merit badge
         must comply with height standards as outlined in the <a
@@ -25,17 +24,18 @@
                     type: video
         -   requirement: b
             text: |-
-                Discuss the prevention of, and first-aid treatment for, injuries
-                and conditions that could occur while working on pioneering
-                projects, including rope splinters, rope burns, cuts, scratches,
-                insect bites and stings, hypothermia, dehydration, heat
-                exhaustion, heatstroke, sunburn, and falls.
+                Using the checklist linked in the Pioneering merit badge or one
+                approved by your counselor, discuss the prevention of, and
+                first-aid treatment for, injuries and conditions that could
+                occur while working on pioneering projects, including rope
+                splinters, rope burns, cuts, scratches, insect bites and stings,
+                hypothermia, dehydration, heat exhaustion, heatstroke, sunburn,
+                and falls.
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Pioneering/Pioneering_Safety_Checklist.pdf
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Pioneering/Pioneering_Safety_Checklist.pdf
                     text: Pioneering Safety Checklist
                     type: pdf
-                -   href: https://www.youtube.com/watch?v=DCNUwuNTtGg
+                -   href: https://youtu.be/DCNUwuNTtGg
                     text: Sunburn
                     type: video
                 -   href: https://www.firstaidforfree.com/first-aid-for-rope-burn/
@@ -187,20 +187,17 @@
             type: video
 -   requirement: 9
     text: |-
-        Working in a group, (or individually with the help of your counselor)
-        build a full size pioneering structure, using one of the following
-        designs in the <i>Pioneering</i> merit badge pamphlet: Double A-Frame
-        Monkey Bridge, Single A-Frame Bridge, Single Trestle Bridge, Single Lock
-        Bridge, 4x4 Square Climbing Tower, Four Flag Gateway Tower, Double
-        Tripod Chippewa Kitchen, or another type of structure approved in
-        advance by your counselor. Carefully plan the project, assembling and
-        organizing all the materials, referring to the points under Safe
-        Pioneering, and complying with the height restrictions in the <i>Guide
-        to Safe Scouting</i>.
+        Working in a group (or individually with the help of your counselor),
+        select one of the following designs from the Pioneering merit badge
+        pamphlet: Double A-Frame Monkey Bridge, Single A-Frame Bridge, Single
+        Trestle Bridge, Single Lock Bridge, 4-by-4 Square Climbing Tower, Four
+        Flag Gateway Tower, Double Tripod Chippewa Kitchen, or another structure
+        approved in advance by your counselor. Before beginning construction,
+        carefully plan the project by assembling and organizing all the
+        materials, reviewing the Safe Pioneering guidelines, and complying with
+        the height restrictions in the <i>Guide to Safe Scouting</i>. Then build
+        the full-size pioneering structure.
     resources:
-        -   href: https://youtu.be/YATmim1eIrQ
-            text: Making a Trestle
-            type: video
         -   href: https://youtu.be/DxuDrvGpoHA
             text: Building Pioneering Projects
             type: video
@@ -213,3 +210,48 @@
         -   href: https://youtu.be/ttOG0msK4EQ
             text: Double Tripod Chippewa Kitchen
             type: video
+-   requirement: 10
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/7xZ-HTUErM8
+                    text: Rigger Career Video
+                    type: video
+                -   href: https://hopingfor.com/job-description-log-home-builders/
+                    text: Log Home Builders
+                    type: website
+                -   href: https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm
+                    text: Civil Engineering
+                    type: website w/ video
+                -   href: https://professional-trailbuilders.squarespace.com/career
+                    text: 'Going Pro: A Career in Trails'
+                    type: website w/ video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://400hobbies.com/knot-tying/
+                    text: Knot Tying as a Hobby
+                    type: website
+                -   href: https://igkt.net/knotting-basics/knotting-projects
+                    text: Knotting Projects
+                    type: website
+                -   href: https://youtu.be/kxaWqKM5JyQ
+                    text: What is Knot Theory?
+                    type: video

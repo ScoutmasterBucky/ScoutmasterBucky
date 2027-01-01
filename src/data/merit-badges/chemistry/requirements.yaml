@@ -1,7 +1,11 @@
-# Requirement 4b: There are 5 types of fires and fire extinguishers - 3 common
-# and 2 special cases. The pamphlet (2023) doesn't have information on this and
-# could use more detailed information to aid Scouts.
-# AUTO: WARNING: Resources section is not wrapped in italics near "Perform an experiment to demonstrate how rubbing a..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "Using baker's yeast, perform an experiment to demo..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "<b>Chemistry and Environmental Science.</b> Descri..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Chemistry and Environmental Science.</b> Descri..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Fields of Chemistry. </b>Identify five fields o..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "<b>Chemistry and Government. </b>Identify three go..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Chemistry and Government. </b>Identify three go..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "Explore careers related to this merit badge. Resea..."
+# AUTO: WARNING: Resources section is not on a new line near "Explore careers related to this merit badge. Resea..."
 -   requirement: 1
     text: |-
         <b>Chemistry and Safety.</b> Do the following and discuss with your
@@ -49,32 +53,35 @@
 -   requirement: 2
     text: |-
         <b>Chemistry and First Aid.</b> After successfully completing
-        requirement 1, do the following:
+        requirement 1, do EACH the following:
     children:
         -   requirement: a
             text: |-
-                Discuss with your counselor why you think soap and alcohol are
-                used to clean cuts and scrapes. Discuss how you could test your
-                hypotheses with your counselor.
+                Discuss with your counselor how soap and alcohol are used in
+                first aid, and how their unique properties work to cleanse or
+                disinfect surfaces.
             resources:
-                -   href: https://www.youtube.com/watch?v=x7KKkElpyKQ
+                -   href: https://youtu.be/x7KKkElpyKQ
                     text: Soap and Hand Sanitizers vs Viruses and Bacteria
                     type: video
         -   requirement: b
             text: |-
                 Coat your hands with a mixture of cooking oil and a nontoxic
-                powder, such as sand or cocoa. Wash your hands with water and
-                observe what happens. Coat your hands again, then wash with soap
-                and water. Discuss the differences with your counselor.
+                powder such as sand or cocoa. Wash your hands with water and
+                observe what happens. Repeat the activity using soap and water.
+                Discuss with your counselor how the soap changes the results and
+                what this shows about the chemistry of cleaning skin.
             resources:
                 -   href: https://www.youtube.com/shorts/Jx5BgbIkXEs
                     text: How Does Soap Work?
                     type: video
         -   requirement: c
             text: |-
-                Perform an experiment to demonstrate how rubbing alcohol affects
-                microbial growth using baker's yeast. Discuss the results with
-                your counselor.
+                Using baker's yeast, perform an experiment to demonstrate how
+                rubbing alcohol affects microbial growth. Compare treated and
+                untreated samples, record your observations, and discuss with
+                your counselor how this relates to the use of alcohol as a
+                disinfectant.
             resources:
                 -   href: https://youtu.be/vX_Gp-NXyAM
                     text: |-
@@ -140,16 +147,16 @@
                     type: video
         -   requirement: b
             text: |-
-                Describe the four classes of fires, and the four classes of fire
+                Describe the five classes of fires, and the five classes of fire
                 extinguishers. Discuss with your counselor how sand, baking
-                soda, and the four classes of extinguishers work to put out
+                soda, and the five classes of extinguishers work to put out
                 fires.
             resources:
-                -   href: https://www.youtube.com/watch?v=B8PrA_AOa6w
-                    text: Four Classes of Fires
+                -   href: https://youtu.be/PKwwulQcYGw
+                    text: Fire Extinguisher Types Explained A, B, C, D, K
                     type: video
-                -   href: https://www.youtube.com/watch?v=Epa_2mCi4lw
-                    text: Four Types of Fires
+                -   href: https://youtu.be/Epa_2mCi4lw
+                    text: The Smokin' Science of Fire Extinguishers
                     type: video
         -   requirement: c
             text: |-
@@ -172,8 +179,9 @@
                     type: video
 -   requirement: 5
     text: |-
-        Describe how chemistry can be used to reduce the environmental impacts
-        of single-use items, such as water bottles, bags, straws, or batteries.
+        <b>Chemistry and Environmental Science.</b> Describe how chemistry can
+        be used to reduce the environmental impacts of single-use items, such as
+        water bottles, bags, straws, or batteries.
     resources:
         -   href: https://youtu.be/0maMpqRcmpc
             text: Upcycling Plastic Bags Into Battery Parts
@@ -186,18 +194,19 @@
             type: video
 -   requirement: 6
     text: |-
-        Identify five fields of chemistry. Briefly describe each, tell how each
-        applies to your life and how they interact.
+        <b>Fields of Chemistry.</b> Identify five fields of chemistry. Briefly
+        describe each and tell how each applies to your life and how they
+        interact.
     resources:
         -   href: https://www.acs.org/careers/chemical-sciences/areas.html
-            text: Areas of Chemistry - American Chemical Society
+            text: Areas of Chemistry—American Chemical Society
             type: website
 -   requirement: 7
     text: |-
-        Identify three government agencies that oversee or provide guidance on
-        the use of chemicals for personal, pharmaceutical, commercial, or
-        industrial use, and discuss the agencies' history and responsibilities
-        with your counselor.
+        <b>Chemistry and Government.</b> Identify three government agencies that
+        oversee or provide guidance on the use of chemicals for personal,
+        pharmaceutical, commercial, or industrial use, and discuss the agencies'
+        history and responsibilities with your counselor.
     resources:
         -   href: https://youtu.be/DmYX23j5rnQ
             text: Why Does the FDA Exist?
@@ -206,42 +215,61 @@
             text: The EPA Was Formed | Today in History
             type: video
         -   href: https://youtu.be/T0xn38nYSig
-            text: 'Preventing HAZMAT Accidents: DOT Safety Rules Explained 🧪'
+            text: 'Preventing HAZMAT Accidents: DOT Safety Rules Explained'
             type: video
         -   href: https://youtu.be/MATaoXb924o
             text: 'Chemistry of a Killer: Inside a DEA Drug Lab'
             type: video
 -   requirement: 8
-    text: 'Do ONE of the following:'
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
-                Visit a research laboratory, and discuss the research performed
-                there with a chemist or chemical technician. Learn what
-                education and training they received.
-        -   requirement: b
-            text: |-
-                Visit a company or plant that makes chemical products or uses
-                chemical processes. Learn about their products or processes, and
-                talk with someone who works there. Learn what they do, and what
-                education and training they received.
-        -   requirement: c
-            text: |-
-                Identify three career opportunities that would use skills and
-                knowledge in chemistry. Pick one and research the training,
-                education, certification requirements, experience, and expenses
-                associated with entering the field. Research the prospects for
-                employment, starting salary, advancement opportunities and
-                career goals associated with this career. Discuss what you
-                learned with your counselor and whether you might be interested
-                in this career.
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
                 -   href: https://youtu.be/k-7B_YfHWXQ
-                    text: What do Chemical Engineers Do?
+                    text: What Do Chemical Engineers Do?
                     type: video
                 -   href: https://www.acs.org/careers/chemical-sciences.html
                     text: Interactive Site for Chemical Careers
                     type: website
                 -   href: https://youtu.be/L7GAx9b8HAQ
                     text: Careers in Science and Engineering
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/B2mbFjyJ3v8
+                    text: |-
+                        How Does a Resin 3D Printer Turn Liquid Into a Solid
+                        Object?
+                    type: video
+                -   href: https://www.scouts.org.uk/activities/try-growing-some-crystals-and-geodes/
+                    text: Growing Crystals and Geodes
+                    type: website
+                -   href: https://www.acs.org/education/celebrating-chemistry-editions/2022-ncw/dyeing-to-color-fabric.html
+                    text: Fabric Dyeing
+                    type: website w/ video
+                -   href: https://cen.acs.org/physical-chemistry/periodic-table/IYPT-Element-collecting-niche-hobby-connects-people-to-chemistry/97/i26
+                    text: Element Collecting
+                    type: website
+                -   href: https://youtu.be/TEiT9hdidBw
+                    text: Cooking Chemistry
+                    type: video
+                -   href: https://youtu.be/fFYRIfKX6-Q
+                    text: Making Soap
                     type: video

@@ -1,6 +1,5 @@
-# AUTO: WARNING: Found URL ending with ".docx" near "Download a Communication Log Template..." with resource type "pdf". This should be "docx".
 -   requirement: 1
-    text: 'Do ONE of the following:'
+    text: '<b>Track Communication Activities.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -17,10 +16,9 @@
                 -   href: https://youtu.be/BW82k7lwI_U
                     text: Active Listening
                     type: video
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Communications/Communication%20Log.docx
-                    text: Download a Communication Log Template
-                    type: docx
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Communications/Communication%20Log.pdf
+                    text: Communication Log Template
+                    type: pdf
         -   requirement: b
             text: |-
                 For three days, keep a journal of your listening experiences.
@@ -32,17 +30,20 @@
                 -   href: https://youtu.be/x2dxh8xc68E
                     text: Informative Speech
                     type: video
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Communications/Listening_Journal_Template.pdf
+                    text: Printable Journal Template
+                    type: pdf
                 -   href: https://youtu.be/lAxMdswA_-s
-                    text: What is Persuation
+                    text: What Is Persuation?
                     type: video
                 -   href: https://youtu.be/Ljlkvmn0RKk
-                    text: Want to Add More Joy to Your Life? Here's How
+                    text: Want To Add More Joy to Your Life? Here's How
                     type: video
                 -   href: https://youtu.be/_Of_YO0-B4k
                     text: Listening Skills for Conflict Resolution
                     type: video
                 -   href: https://youtu.be/D6-MIeRr1e8
-                    text: How to Improve Your Listening Skills
+                    text: How To Improve Your Listening Skills
                     type: video
         -   requirement: c
             text: |-
@@ -65,19 +66,17 @@
                 discuss with your counselor an instance when that method might
                 not be appropriate or effective.
             resources:
+                -   href: https://scoutlife.org/outdoors/181688/how-to-communicate-underwater-when-scuba-diving/
+                    text: Communicating While Scuba Diving
+                    type: website
+                -   href: https://scoutlife.org/outdoors/outdoorarticles/3591/calls-for-climbers-and-belayers/
+                    text: Communicating While Climbing
+                    type: website
                 -   href: https://youtu.be/2JG9AC0ZxuY
                     text: Communication Skills
                     type: video
-                -   href: >-
-                        https://scoutlife.org/outdoors/181688/how-to-communicate-underwater-when-scuba-diving/
-                    text: Communicating While Scuba Diving
-                    type: website
-                -   href: >-
-                        https://scoutlife.org/outdoors/outdoorarticles/3591/calls-for-climbers-and-belayers/
-                    text: Communicating While Climbing
-                    type: website
 -   requirement: 2
-    text: 'Do ONE of the following:'
+    text: '<b>Build Your Presentation.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -107,7 +106,9 @@
                     text: Making a Speech Powerful &amp; Persuasive
                     type: video
 -   requirement: 3
-    text: Write a five-minute speech. Give it at a meeting of a group.
+    text: |-
+        <b>Five-Minute Speech.</b> Write a five-minute speech. Give it at a
+        meeting of a group.
     resources:
         -   href: https://youtu.be/ZFmBcag7G_w
             text: Types of Speeches
@@ -120,45 +121,44 @@
             type: video
 -   requirement: 4
     text: |-
-        Interview someone you know fairly well, like, or respect because of his
-        or her position, talent, career, or life experiences. Listen actively to
-        learn as much as you can about the person. Then prepare and deliver to
-        your counselor an introduction of the person as though this person were
-        to be a guest speaker, and include reasons why the audience would want
-        to hear this person speak. Show how you would call to invite this person
-        to speak.
+        <b>Introduction Speech.</b> Interview someone you know fairly well,
+        like, or respect because of his or her position, talent, career, or life
+        experiences. Listen actively to learn as much as you can about the
+        person. Then prepare and deliver to your counselor an introduction of
+        the person as though this person were to be a guest speaker, and include
+        reasons why the audience would want to hear this person speak. Show how
+        you would call to invite this person to speak.
     resources:
-        -   href: >-
-                https://speechcoachforexecutives.com/how-to-introduce-your-guest-speaker/
+        -   href: https://speechcoachforexecutives.com/how-to-introduce-your-guest-speaker/
             text: How to Introduce Your Guest Speaker
             type: website
 -   requirement: 5
     text: |-
-        Attend a public meeting (city council, school board, debate) approved by
-        your counselor where several points of view are given on a single issue.
-        Practice active listening skills and take careful notes of each point of
-        view. Prepare an objective report that includes all points of view that
-        were expressed, and share this with your counselor.
+        <b>Attending A Public Meeting.</b> Attend a public meeting (city
+        council, school board, debate) approved by your counselor where several
+        points of view are given on a single issue. Practice active listening
+        skills and take careful notes of each point of view. Prepare an
+        objective report that includes all points of view that were expressed,
+        and share this with your counselor.
     resources:
         -   href: https://youtu.be/uy6Eu5l0yOk
             text: 3 Note-Taking Methods in 3 Minutes
             type: video
-        -   href: >-
-                https://sulky-answer-76a.notion.site/Note-taking-assignment-tips-52758bb0f5a3486181c4b60b813e0338
+        -   href: https://sulky-answer-76a.notion.site/Note-taking-assignment-tips-52758bb0f5a3486181c4b60b813e0338
             text: Note-Taking Assignment Tips
             type: website
 -   requirement: 6
     text: |-
-        With your counselor's approval, develop a plan to teach a skill or
-        inform someone about something. Prepare teaching aids for your plan.
-        Carry out your plan. With your counselor, determine whether the person
-        has learned what you intended.
+        <b>Peer-to-Peer Teaching.</b> With your counselor's approval, develop a
+        plan to teach a skill or inform someone about something. Prepare
+        teaching aids for your plan. Carry out your plan. With your counselor,
+        determine whether the person has learned what you intended.
     resources:
         -   href: https://youtu.be/WAAuRoz4pVc
             text: Scouting's Teaching EDGE
             type: video
 -   requirement: 7
-    text: 'Do ONE of the following:'
+    text: '<b>Express Your Opinion.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -216,9 +216,12 @@
                     type: video
 -   requirement: 8
     text: |-
-        Plan a troop or crew court of honor, campfire program, or an interfaith
-        worship service. Have the patrol leaders' council approve it, then write
-        the script and prepare the program. Serve as master of ceremonies.
+        <b>Organizing Your Scout Ceremony.</b> Plan a troop or crew court of
+        honor, campfire program, interfaith worship service, or a similar event
+        approved by your counselor. Have the patrol leaders' council approve it,
+        then write the script and prepare the program. Serve as master of
+        ceremonies. Afterward, discuss the plan and the result with your
+        counselor.
     resources:
         -   href: https://troopleader.scouting.org/program-features/
             text: Troop Program Features
@@ -226,30 +229,31 @@
         -   href: https://troopleader.scouting.org/program-features/communication/
             text: 'Program Feature: Communication'
             type: website
-        -   href: >-
-                https://troopleader.scouting.org/ceremonies/troop-courts-of-honor/
+        -   href: https://troopleader.scouting.org/ceremonies/troop-courts-of-honor/
             text: Troop Courts of Honor
             type: website
-        -   href: >-
-                https://troopleader.scouting.org/ceremonies/eagle-courts-of-honor/
+        -   href: https://troopleader.scouting.org/ceremonies/eagle-courts-of-honor/
             text: Eagle Courts of Honor
             type: website
         -   href: https://filestore.scouting.org/filestore/pdf/33696.pdf
-            text: Campfire Planning form
+            text: Campfire Planning Form
             type: pdf
-        -   href: https://dragon.sleepdeprived.ca/songbook/campfire_planning.htm
-            text: Campfire Planning
-            type: website
-        -   href: >-
-                https://filestore.scouting.org/filestore/pdf/Interfaithservice.pdf
+        -   href: https://youtu.be/mVaPpgo7Ags
+            text: Read, Reflect, Lead
+            type: video
+        -   href: https://filestore.scouting.org/filestore/pdf/Interfaithservice.pdf
             text: Interfaith Worship Service
             type: pdf
 -   requirement: 9
     text: |-
-        Find out about three career opportunities in communication. Pick one and
-        find out the education, training, and experience required for this
-        profession. Discuss this with your counselor, and explain why this
-        profession might interest you.
+        <b>Communication Careers.</b> Explore careers related to this merit
+        badge. Research one career to learn about the training and education
+        needed, costs, job prospects, salary, job duties, and career
+        advancement. Your research methods may include—with your parent or
+        guardian's permission—an internet or library search, an interview with a
+        professional in the field, or a visit to a location where people in this
+        career work. Discuss with your counselor both your findings and what
+        about this profession might make it an interesting career.
     resources:
         -   href: https://youtu.be/qnnkAWP55Ww
             text: Meet Technical Writers at Google

@@ -1,5 +1,5 @@
 -   requirement: 1
-    text: 'Do ONE of the following:'
+    text: '<b>Grades.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -18,7 +18,7 @@
                     text: How to Study
                     type: video
 -   requirement: 2
-    text: 'Do TWO of the following:'
+    text: '<b>Research to Support Scholarship.</b> Do TWO of the following:'
     children:
         -   requirement: a
             text: |-
@@ -70,15 +70,16 @@
                     type: video
 -   requirement: 3
     text: |-
-        Get a note from the principal of your school (or another school official
-        named by the principal) that states that during the past year your
-        behavior, leadership, and service have been satisfactory.
+        School Behavior. Get a note from the principal of your school (or
+        another school official named by the principal) that states that during
+        the past year your behavior, leadership, and service have been
+        satisfactory.
         <div class="gap"></div>
         <i><b>NOTE:</b> If you are home-schooled or your school environment does
         not include a principal, you may obtain a note from a counterpart such
         as your parent or guardian.</i>
 -   requirement: 4
-    text: 'Do ONE of the following:'
+    text: '<b>Teamwork.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -103,23 +104,25 @@
                     text: How to Be a Team Player To Succeed
                     type: video
 -   requirement: 5
-    text: 'Do ONE of the following:'
+    text: '<b>Education and Careers.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
                 Write a report of 250 to 300 words about how the education you
                 receive in school will be of value to you in the future and how
-                you will continue to educate yourself in the future.
+                you will continue to educate yourself in the future. Share and
+                discuss your report with your counselor.
             resources:
-                -   href: https://www.youtube.com/watch?v=UK4hir5lVXg
+                -   href: https://youtu.be/UK4hir5lVXg
                     text: Personal Narrative
                     type: video
         -   requirement: b
             text: |-
                 Write a report of 250 to 300 words about two careers that
                 interest you and how specific classes and good scholarship in
-                general will help you achieve your career goals.
+                general will help you achieve your career goals. Share and
+                discuss your report with your counselor.
             resources:
-                -   href: https://www.youtube.com/watch?v=o22BiMAMKPA
+                -   href: https://youtu.be/o22BiMAMKPA
                     text: Informative Writing
                     type: video

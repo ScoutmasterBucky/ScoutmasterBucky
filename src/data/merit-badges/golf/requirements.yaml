@@ -1,4 +1,3 @@
-# 2B2 had a copy and paste error. The "history of disc golf" is already at 2B3a. Alerted 10/2026 fixed 1/2027. Alerted resource website->pdf 10/2026.
 # AUTO: WARNING: Found URL ending with ".pdf" near "PDGA Disc Golfer's Code..." with resource type "website". This should be "pdf".
 -   requirement: 1
     text: |-
@@ -40,8 +39,8 @@
                                     type: pdf
                         -   requirement: b
                             text: |-
-                                Demonstrate that you understand the definitions
-                                of golf terms.
+                                Demonstrate to your counselor that you
+                                understand the definitions of golf terms.
                             resources:
                                 -   href: https://youtu.be/3qWh2Wruokg
                                     text: Basic Golf Terminology
@@ -195,52 +194,32 @@
                             text: |-
                                 Show respect to fellow golfers, committee,
                                 sponsor, and gallery.
-                -   requirement: 7
-                    text: |-
-                        Find out about three careers related to traditional
-                        golf. Pick one and identify the education, training, and
-                        experience required for this profession. Discuss this
-                        with your counselor, and explain why this interests you.
-                    resources:
-                        -   href: https://youtu.be/aeSCbYugQAk
-                            text: How to Become a Golf Professional
-                            type: video
-                        -   href: https://youtu.be/FV0vJxab0QI
-                            text: How to Become a Golf Instructor
-                            type: video
         -   text: '<strong>Option B—Disc Golf.</strong> Do ALL of the following:'
             children:
                 -   requirement: 1
-                    text: |-
-                        Study the <i>PDGA Official Rules of Disc Golf</i> now in
-                        use.
-                    resources:
-                        -   href: https://www.pdga.com/rules/official-rules-disc-golf
-                            text: PDGA Rules of Disc Golf
-                            type: website
-                        -   href: https://youtu.be/iYxbSRG7xjc
-                            text: 'PDGA Rules 1: Overview'
-                            type: video
-                        -   href: https://www.youtube.com/playlist?list=PLo_ubqHIquFvqTqm8C8UkLT7dMzc2sd_d
-                            text: PDGA Rules School
-                            type: playlist
+                    text: 'Do the following:'
                     children:
                         -   requirement: a
-                            text: Tell about the six areas of Courtesy (812).
+                            text: |-
+                                Explain the courtesy rules in the current
+                                <i>PDGA Official Rules of Disc Golf</i> (Rule
+                                812).
                             resources:
                                 -   href: https://youtu.be/8_80I2NenwQ
                                     text: Disc Course Etiquette
                                     type: video
                         -   requirement: b
-                            text: Describe the seven areas of Scoring (808).
+                            text: |-
+                                Explain the scoring rules in the current <i>PDGA
+                                Official Rules of Disc Golf</i> (Rule 808).
                             resources:
                                 -   href: https://www.pdga.com/rules/official-rules-disc-golf/808
                                     text: Disc Golf Scoring Rules
                                     type: website
                 -   requirement: 2
                     text: |-
-                        Tell about the history of disc golf and why it is an
-                        inclusive game.
+                        Tell about your understanding of the PDGA Disc Golfer's
+                        Code.
                     resources:
                         -   href: https://www.pdga.com/files/disc-golfers-code-en-us_1.pdf
                             text: PDGA Disc Golfer's Code
@@ -291,19 +270,21 @@
                                     text: Disc Golf Exercise Plan
                                     type: video
                 -   requirement: 5
-                    text: 'Show the following:'
+                    text: |-
+                        Demonstrate an effective technique for EACH of the
+                        following:
                     children:
                         -   requirement: a
-                            text: A good throwing grip
+                            text: Throwing grip
                             resources:
                                 -   href: https://youtu.be/hmlPfsFq82s
                                     text: A Throwing Disc
                                     type: video
                         -   requirement: b
-                            text: A good runup (X-step) when throwing a disc
+                            text: X-step (used with the backhand shot)
                             resources:
                                 -   href: https://youtu.be/rvwtWNsgGj0
-                                    text: The X-Step Runup
+                                    text: The X-Step Run-Up
                                     type: video
                         -   requirement: c
                             text: Backhand shot
@@ -330,38 +311,38 @@
                                     text: The Rolling Shot
                                     type: video
                         -   requirement: g
-                            text: A good (in-line) putting stance
+                            text: In-line putting stance
                             resources:
                                 -   href: https://youtu.be/wTx5CzU-PMA
                                     text: The Putting Stance
                                     type: video
                         -   requirement: h
-                            text: A good straddle putting stance
+                            text: Straddle putting stance
                             resources:
                                 -   href: https://youtu.be/Z0-g3KGpkPU
                                     text: The Straddle Putt
                                     type: video
                         -   requirement: i
-                            text: A good putting grip
+                            text: Putting grip
                             resources:
                                 -   href: https://youtu.be/hdMtc3Go2vU
                                     text: Disc Golf Putting Grip
                                     type: video
                         -   requirement: j
-                            text: A good putting motion and follow through
+                            text: Putting motion and follow-through
                             resources:
                                 -   href: https://youtu.be/IKgE6q0YKC8
                                     text: The Putt
                                     type: video
                         -   requirement: k
-                            text: The proper use of a mini-marking disc
+                            text: Placing a mini-marker
                             resources:
                                 -   href: https://youtu.be/drip90Ta9XQ
-                                    text: Using a Mini Marking Disc
+                                    text: Using a Mini-Marking Disc
                                     type: video
                 -   requirement: 6
                     text: |-
-                        Play a minimum of 18-holes of disc golf with another
+                        Play a minimum of 18 holes of disc golf with another
                         disc golfer about your age and with your counselor, or
                         an adult approved by your counselor. Do the following:
                     resources:
@@ -380,16 +361,50 @@
                                 Show respect to fellow disc golfers and other
                                 people in the park along with any wildlife,
                                 trees, and plants on the property.
-                -   requirement: 7
+-   requirement: 3
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/aeSCbYugQAk
+                    text: How To Become a Golf Professional
+                    type: video
+                -   href: https://youtu.be/FV0vJxab0QI
+                    text: How To Become a Golf Instructor
+                    type: video
+                -   href: https://youtu.be/tzE6KR1oV0c
+                    text: How To Become a Professional Golfer
+                    type: video
+                -   href: https://youtu.be/y64MQTh98j4
+                    text: Disc Golf as a Career
+                    type: video
+                -   href: https://youtu.be/rLiz9krymJk
+                    text: Being a Professional Disc Golfer
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/EaGhenJVux4
+                    text: Volunteering at U.S. Women's Open Golf Tournament
+                    type: video
+                -   href: https://youtu.be/Cv-r1nxl1Kc
                     text: |-
-                        Find out about three careers related to disc golf. Pick
-                        one and identify the education, training, and experience
-                        required for this profession. Discuss this with your
-                        counselor, and explain why this interests you.
-                    resources:
-                        -   href: https://youtu.be/y64MQTh98j4
-                            text: Disc Golf as a Career
-                            type: video
-                        -   href: https://youtu.be/rLiz9krymJk
-                            text: Being a Professional Disc Golfer
-                            type: video
+                        Volunteering To Remove Invasive Species from Disc Golf
+                        Course
+                    type: video

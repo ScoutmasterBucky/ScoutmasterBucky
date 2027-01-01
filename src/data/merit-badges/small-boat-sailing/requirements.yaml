@@ -1,5 +1,3 @@
-# Requirements 1c and 4a are essentially the same thing.
-# Removed space before closing parenthesis for requirement 3.
 -   requirement: 1
     text: 'Do the following:'
     children:
@@ -40,8 +38,7 @@
                 Discuss the Scouting America Safety Afloat policy. Tell how it
                 applies to small-boat sailing activities.
             resources:
-                -   href: >-
-                        https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
+                -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
                     text: Safety Afloat
                     type: website
 -   requirement: 2
@@ -53,8 +50,7 @@
         href="/merit-badges/swimming/"><i>Swimming</i> merit badge</a> pamphlet
         for details about the Scouting America swimmer test.</i>
     resources:
-        -   href: >-
-                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Swimming.pdf
+        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Pamphlets/Swimming.pdf
             text: <i>Swimming</i> Merit Badge Pamphlet
             type: pdf
 -   requirement: 3
@@ -76,11 +72,10 @@
     children:
         -   requirement: a
             text: |-
-                Discuss the nine points of the Scouting America Safety Afloat
-                plan.
+                Discuss with your counselor how your sailing activity will
+                adhere to the nine points of the Safety Afloat policy.
             resources:
-                -   href: >-
-                        https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
+                -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
                     text: Safety Afloat
                     type: website
         -   requirement: b
@@ -100,8 +95,7 @@
                 Discuss the warning signs of inclement weather and what to do
                 should heavy winds develop or a storm approach.
             resources:
-                -   href: >-
-                        https://thenauticalnomad.com/sailing-basics/safety-at-sea/how-to-prepare-for-heavy-weather-conditions/
+                -   href: https://thenauticalnomad.com/sailing-basics/safety-at-sea/how-to-prepare-for-heavy-weather-conditions/
                     text: How To Prepare for Heavy Weather Conditions
                     type: website
                 -   href: https://youtu.be/vAqM9g7Chgg
@@ -116,8 +110,7 @@
                 -   href: https://youtu.be/AZHZzy25E-8
                     text: Filing a Float Plan
                     type: video
-                -   href: >-
-                        https://floatplancentral.cgaux.org/classroom/preparation.htm
+                -   href: https://floatplancentral.cgaux.org/classroom/preparation.htm
                     text: How To Complete a Float Plan
                     type: website
         -   requirement: f
@@ -141,8 +134,12 @@
             type: video
 -   requirement: 6
     text: |-
-        Following the Scouting America Safety Afloat plan, show that you and a
+        Following the Scouting America Safety Afloat policy, show that you and a
         buddy can sail a boat properly. Do the following:
+    resources:
+        -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
+            text: Safety Afloat
+            type: website
     children:
         -   requirement: a
             text: Prepare a boat for sailing, including a safety inspection.
@@ -204,8 +201,7 @@
         -   requirement: h
             text: Demonstrate the procedure to take after running aground.
             resources:
-                -   href: >-
-                        https://www.cruisingworld.com/how/what-do-when-you-run-aground/
+                -   href: https://www.cruisingworld.com/how/what-do-when-you-run-aground/
                     text: What To Do When You Run Aground
                     type: website
         -   requirement: i
@@ -261,3 +257,33 @@
         With your counselor, review sailing terminology and the points of sail.
         Discuss various types of sailboats in use today and explain their
         differences.
+-   requirement: 10
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://sailingjobs.sail1design.com
+                    text: Sailing Job Market
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/AB086nahN7o
+                    text: Why Do You Love Sailing?
+                    type: video

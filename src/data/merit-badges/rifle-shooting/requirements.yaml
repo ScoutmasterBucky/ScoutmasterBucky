@@ -17,8 +17,8 @@
     children:
         -   requirement: a
             text: |-
-                Explain what a projectile is, and why any device that shoots a
-                projectile at high speed must be handled with care and respect,
+                Explain what a projectile is and why any device that shoots a
+                projectile at high speed must be handled with care and respect
                 and used only in approved locations.
             resources:
                 -   href: https://youtu.be/kStpU1bU-oc
@@ -37,25 +37,23 @@
                 -   href: https://gunsafetyrules.nra.org/
                     text: NRA Gun Safety Rules
                     type: website
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/mechanical_safety.png
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/mechanical_safety.png
                     text: Mechanical Safety
                     type: image
         -   requirement: c
             text: |-
                 Describe how you would react if a friend visiting your home
-                asked to see your or your family's firearm.
+                asked to see your firearm or your family's firearm.
         -   requirement: d
             text: |-
-                Explain the need for, types, and use of eye protection and
+                Explain the need for, types of, and use of eye protection and
                 hearing protection.
         -   requirement: e
             text: |-
                 Explain the main points of the laws for owning and using guns in
                 your community and state.
             resources:
-                -   href: >-
-                        https://www.atf.gov/firearms/tools-and-services-firearms-industry/state-laws-and-published-ordinances-firearms
+                -   href: https://www.atf.gov/firearms/tools-and-services-firearms-industry/state-laws-and-published-ordinances-firearms
                     text: State Laws for Gun Ownership and Use
                     type: website
         -   requirement: f
@@ -68,8 +66,7 @@
                 a copy of the hunting laws for your state, then do the
                 following:
             resources:
-                -   href: >-
-                        https://nra.yourlearningportal.com/Course/HuntersEdActivityInfoPage
+                -   href: https://nra.yourlearningportal.com/Course/HuntersEdActivityInfoPage
                     text: NRA Hunter Education
                     type: website
             children:
@@ -88,8 +85,13 @@
                 followed while shooting.
         -   requirement: i
             text: |-
-                Identify places in your community where you can join or be a
-                part of range and target activities.
+                Identify and discuss with your counselor places in your
+                community where you can join or be a part of range and target
+                activities.
+            resources:
+                -   href: https://explore.nra.org/programs/national-youth-shooting-sports-cooperative-program/
+                    text: NRA Youth Shooting Programs
+                    type: website
         -   requirement: j
             text: |-
                 Discuss with your counselor a list of sources you could contact
@@ -108,23 +110,19 @@
             children:
                 -   requirement: 1
                     text: |-
-                        Identify the three main parts of a rifle, and tell how
+                        Identify the three main parts of a rifle and tell how
                         they function.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/common_types_rifle_action.png
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/common_types_rifle_action.png
                             text: Common Types of Rifle Actions
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/parts_of_a_rifle.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/parts_of_a_rifle.jpg
                             text: Parts of a Rifle
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/sight_reticles.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/sight_reticles.jpg
                             text: Sight Recticles
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/firing_sequence.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/firing_sequence.jpg
                             text: Firing Sequence
                             type: image
                 -   requirement: 2
@@ -132,21 +130,18 @@
                         Identify and demonstrate the rules for safely storing
                         and handling a rifle.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
                             text: Rules for Using or Storing a Gun
                             type: pdf
                 -   requirement: 3
                     text: |-
-                        Identify the two types of cartridges, their parts, and
-                        how they function.
+                        Identify and show your counselor the two types of
+                        cartridges, their parts, and how they function.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/rimfire_cartridge.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/rimfire_cartridge.jpg
                             text: Rimfire Cartridge
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/centerfire_cartridge.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/centerfire_cartridge.jpg
                             text: Centerfire Cartridge
                             type: image
                 -   requirement: 4
@@ -177,11 +172,21 @@
                         rifle.
                 -   requirement: 10
                     text: |-
-                        Using a bolt-action .22 caliber rimfire rifle, and
-                        shooting from a benchrest or supported prone position at
-                        50 feet, fire five groups (three shots per group) that
-                        can be touched by a quarter. Using these targets,
-                        explain how to adjust sights to zero a rifle.
+                        Adjust sights to center the group on the target and fire
+                        five groups (five shots per group). In the event that
+                        your instructor determines it is not practical to adjust
+                        the sights—for instance, on a borrowed air rifle—you may
+                        explain (rather than doing) how to adjust the sights,
+                        and then fire five groups (five shots per group) in
+                        which all shots can be touched by a quarter. According
+                        to the target used, each shot in the group must meet the
+                        following minimum score: BB rifle at 15 feet (or 5
+                        meters) using TQ-5 targets: 8; pellet rifle at 25 feet
+                        using TQ-5 targets: 8; pellet rifle at 33 feet (or 10
+                        meters) using AR-1 targets: 6.
+                        <div class="gap"></div>
+                        <i><b>NOTE:</b> Other suitable NRA targets may be used
+                        if the specified targets are unavailable.</i>
                 -   requirement: 11
                     text: |-
                         Adjust sights to center the group on the target and fire
@@ -210,17 +215,15 @@
                         Identify and demonstrate the rules for safely storing
                         and handling an air rifle.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
                             text: Rules for Using or Storing a Gun
                             type: pdf
                 -   requirement: 3
                     text: |-
-                        Identify the two most common types of air rifle
-                        ammunition.
+                        Identify and show your counselor the two most common
+                        types of air rifle ammunition.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/types_of_air_rifle_ammunition.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/types_of_air_rifle_ammunition.jpg
                             text: Types of Air Rifle Ammunition
                             type: image
                 -   requirement: 4
@@ -264,8 +267,8 @@
                         which all shots can be touched by a quarter. According
                         to the target used, each shot in the group must meet the
                         following minimum score: BB rifle at 15 feet (or 5
-                        meters) using TQ-5 targets: 8; Pellet rifle at 25 feet
-                        using TQ-5 targets: 8; Pellet rifle at 33 feet (or 10
+                        meters) using TQ-5 targets: 8; pellet rifle at 25 feet
+                        using TQ-5 targets: 8; pellet rifle at 33 feet (or 10
                         meters) using AR-1 targets: 6.
                         <div class="gap"></div>
                         <i><b>NOTE:</b> Other suitable NRA targets may be used
@@ -287,20 +290,16 @@
                         Identify principal parts of muzzleloading rifles and
                         discuss how they function.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/cap_lock_action.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/cap_lock_action.jpg
                             text: Cap Lock Action
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/flintlock_action.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/flintlock_action.jpg
                             text: Flintlock Action
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/matchlock_action.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/matchlock_action.jpg
                             text: Matchlock Action
                             type: image
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/wheel_lock_action.jpg
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/wheel_lock_action.jpg
                             text: Wheel Lock Action
                             type: image
                 -   requirement: 3
@@ -308,8 +307,7 @@
                         Identify and demonstrate the rules for safely storing
                         and handling a muzzleloading rifle.
                     resources:
-                        -   href: >-
-                                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
+                        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/Rules%20for%20Using%20or%20Storing%20a%20Gun.pdf
                             text: Rules for Using and Storing a Gun
                             type: pdf
                 -   requirement: 4
@@ -324,8 +322,9 @@
                     text: Discuss proper components of a load.
                 -   requirement: 7
                     text: |-
-                        Identify proper procedures and accessories used for
-                        safely loading a muzzleloading rifle.
+                        Demonstrate to your counselor the proper procedures and
+                        accessories used for safely loading a muzzleloading
+                        rifle.
                 -   requirement: 8
                     text: |-
                         Identify the causes of a muzzleloading rifle's failure
@@ -356,8 +355,8 @@
                         Using a muzzleloading rifle of .45 or .50 caliber and
                         shooting from a benchrest or supported prone position,
                         fire three groups (three shots per group) at 50 feet
-                        that can be covered by the base of a standard-size soft
-                        drink can.
+                        that can be covered by the base of a standard-size
+                        soft-drink can.
                 -   requirement: 14
                     text: |-
                         Adjust the sights to center the group on the target and
@@ -367,7 +366,7 @@
                         muzzleloading rifle—you may explain (rather than doing)
                         how to adjust the sights, and then fire three groups
                         (five shots per group) in which all shots can be covered
-                        by the base of a standard-size soft drink can. According
+                        by the base of a standard-size soft-drink can. According
                         to the target used, each shot in the group must meet the
                         following minimum score: at 25 yards using NRA A-23 or
                         NMLRA 50-yard targets: 7; at 50 yards using NRA A-25 or

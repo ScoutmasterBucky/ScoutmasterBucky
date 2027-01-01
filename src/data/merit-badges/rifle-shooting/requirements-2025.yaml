@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 450, hash 7489c880a4e2
+# AUTO: Generated from Scouting America API version 450, hash fb4dd3dab989
 # AUTO: WARNING: Found "photo" resource type near "Mechanical Safety...". This should be "image".
 # AUTO: WARNING: Found "photo" resource type near "Common Types of Rifle Actions...". This should be "image".
 # AUTO: WARNING: Found "photo" resource type near "Parts of a Rifle...". This should be "image".
@@ -18,8 +18,8 @@
     children:
         -   requirement: a
             text: |-
-                Explain what a projectile is, and why any device that shoots a
-                projectile at high speed must be handled with care and respect,
+                Explain what a projectile is and why any device that shoots a
+                projectile at high speed must be handled with care and respect
                 and used only in approved locations.
             resources:
                 -   href: https://youtu.be/kStpU1bU-oc
@@ -44,10 +44,10 @@
         -   requirement: c
             text: |-
                 Describe how you would react if a friend visiting your home
-                asked to see your or your family's firearm.
+                asked to see your firearm or your family's firearm.
         -   requirement: d
             text: |-
-                Explain the need for, types, and use of eye protection and
+                Explain the need for, types of, and use of eye protection and
                 hearing protection.
         -   requirement: e
             text: |-
@@ -86,8 +86,13 @@
                 followed while shooting.
         -   requirement: i
             text: |-
-                Identify places in your community where you can join or be a
-                part of range and target activities.
+                Identify and discuss with your counselor places in your
+                community where you can join or be a part of range and target
+                activities.
+            resources:
+                -   href: https://explore.nra.org/programs/national-youth-shooting-sports-cooperative-program/
+                    text: NRA Youth Shooting Programs
+                    type: website
         -   requirement: j
             text: |-
                 Discuss with your counselor a list of sources you could contact
@@ -106,7 +111,7 @@
             children:
                 -   requirement: 1
                     text: |-
-                        Identify the three main parts of a rifle, and tell how
+                        Identify the three main parts of a rifle and tell how
                         they function.
                     resources:
                         -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/common_types_rifle_action.png
@@ -131,8 +136,8 @@
                             type: pdf
                 -   requirement: 3
                     text: |-
-                        Identify the two types of cartridges, their parts, and
-                        how they function.
+                        Identify and show your counselor the two types of
+                        cartridges, their parts, and how they function.
                     resources:
                         -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/rimfire_cartridge.jpg
                             text: Rimfire Cartridge
@@ -168,11 +173,21 @@
                         rifle.
                 -   requirement: 10
                     text: |-
-                        Using a bolt-action .22 caliber rimfire rifle, and
-                        shooting from a benchrest or supported prone position at
-                        50 feet, fire five groups (three shots per group) that
-                        can be touched by a quarter. Using these targets,
-                        explain how to adjust sights to zero a rifle.
+                        Adjust sights to center the group on the target and fire
+                        five groups (five shots per group). In the event that
+                        your instructor determines it is not practical to adjust
+                        the sights—for instance, on a borrowed air rifle—you may
+                        explain (rather than doing) how to adjust the sights,
+                        and then fire five groups (five shots per group) in
+                        which all shots can be touched by a quarter. According
+                        to the target used, each shot in the group must meet the
+                        following minimum score: BB rifle at 15 feet (or 5
+                        meters) using TQ-5 targets: 8; pellet rifle at 25 feet
+                        using TQ-5 targets: 8; pellet rifle at 33 feet (or 10
+                        meters) using AR-1 targets: 6.
+                        <div class="gap"></div>
+                        <i><b>NOTE:</b> Other suitable NRA targets may be used
+                        if the specified targets are unavailable.</i>
                 -   requirement: 11
                     text: |-
                         Adjust sights to center the group on the target and fire
@@ -206,8 +221,8 @@
                             type: pdf
                 -   requirement: 3
                     text: |-
-                        Identify the two most common types of air rifle
-                        ammunition.
+                        Identify and show your counselor the two most common
+                        types of air rifle ammunition.
                     resources:
                         -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Rifle%20Shooting/types_of_air_rifle_ammunition.jpg
                             text: Types of Air Rifle Ammunition
@@ -253,8 +268,8 @@
                         which all shots can be touched by a quarter. According
                         to the target used, each shot in the group must meet the
                         following minimum score: BB rifle at 15 feet (or 5
-                        meters) using TQ-5 targets: 8; Pellet rifle at 25 feet
-                        using TQ-5 targets: 8; Pellet rifle at 33 feet (or 10
+                        meters) using TQ-5 targets: 8; pellet rifle at 25 feet
+                        using TQ-5 targets: 8; pellet rifle at 33 feet (or 10
                         meters) using AR-1 targets: 6.
                         <div class="gap"></div>
                         <i><b>NOTE:</b> Other suitable NRA targets may be used
@@ -308,8 +323,9 @@
                     text: Discuss proper components of a load.
                 -   requirement: 7
                     text: |-
-                        Identify proper procedures and accessories used for
-                        safely loading a muzzleloading rifle.
+                        Demonstrate to your counselor the proper procedures and
+                        accessories used for safely loading a muzzleloading
+                        rifle.
                 -   requirement: 8
                     text: |-
                         Identify the causes of a muzzleloading rifle's failure
@@ -340,8 +356,8 @@
                         Using a muzzleloading rifle of .45 or .50 caliber and
                         shooting from a benchrest or supported prone position,
                         fire three groups (three shots per group) at 50 feet
-                        that can be covered by the base of a standard-size soft
-                        drink can.
+                        that can be covered by the base of a standard-size
+                        soft-drink can.
                 -   requirement: 14
                     text: |-
                         Adjust the sights to center the group on the target and
@@ -351,7 +367,7 @@
                         muzzleloading rifle—you may explain (rather than doing)
                         how to adjust the sights, and then fire three groups
                         (five shots per group) in which all shots can be covered
-                        by the base of a standard-size soft drink can. According
+                        by the base of a standard-size soft-drink can. According
                         to the target used, each shot in the group must meet the
                         following minimum score: at 25 yards using NRA A-23 or
                         NMLRA 50-yard targets: 7; at 50 yards using NRA A-25 or

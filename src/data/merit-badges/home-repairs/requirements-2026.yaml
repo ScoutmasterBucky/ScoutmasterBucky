@@ -1,9 +1,9 @@
-# AUTO: Generated from Scouting America API version 469, hash 088b321afbcb
+# AUTO: Generated from Scouting America API version 469, hash d283cba74f8f
 -   text: |-
         <i><b>NOTE:</b> A parent, guardian, or the counselor may supervise the
         Scout's work on any Home Repairs requirements.</i>
 -   requirement: 1
-    text: 'Do the following:'
+    text: '<b>Safe Working Habits.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -30,8 +30,8 @@
                     type: video
 -   requirement: 2
     text: |-
-        Under the supervision of your parent, guardian, or counselor, do THREE
-        of the following:
+        <b>Storing Your Tools &amp; Sealing Your Home.</b> Under the supervision
+        of your parent, guardian, or counselor, do THREE of the following:
     children:
         -   requirement: a
             text: |-
@@ -81,8 +81,9 @@
                     type: video
 -   requirement: 3
     text: |-
-        Under the supervision of your parent, guardian, or counselor, do THREE
-        of the following:
+        <b>Storage, Taking Care of Furniture, and Fences.</b> Under the
+        supervision of your parent, guardian, or counselor, do THREE of the
+        following:
     children:
         -   requirement: a
             text: Install or build equipment for storing tools.
@@ -95,6 +96,10 @@
                     type: video
         -   requirement: b
             text: Build a workbench.
+            resources:
+                -   href: https://youtu.be/RWfT2rZCo8Y
+                    text: How To Build a Workbench
+                    type: video
         -   requirement: c
             text: Repair a piece of furniture.
             resources:
@@ -125,6 +130,10 @@
                     type: video
         -   requirement: e
             text: Repair a sagging door or gate.
+            resources:
+                -   href: https://youtu.be/UrDc3kxYeP8
+                    text: Fix Sagging or Sticking Doors
+                    type: video
         -   requirement: f
             text: Repair a loose step or railing.
             resources:
@@ -142,8 +151,8 @@
                     type: video
 -   requirement: 4
     text: |-
-        Under the supervision of your parent, guardian, or counselor, do TWO of
-        the following:
+        <b>Electrical Repairs &amp; Maintenance.</b> Under the supervision of
+        your parent, guardian, or counselor, do TWO of the following:
     children:
         -   requirement: a
             text: |-
@@ -162,8 +171,15 @@
                 -   href: https://youtu.be/SsvPe1bo2Qs
                     text: How To Replace a Lamp Cord
                     type: video
+                -   href: https://youtu.be/bS4bK-Hby_0
+                    text: 'Home Help: How To Replace a Lamp Cord'
+                    type: video
         -   requirement: c
             text: Install a single-pole light switch.
+            resources:
+                -   href: https://youtu.be/hludzoUjXl0
+                    text: HowTo Replace Switches and Outlets
+                    type: video
         -   requirement: d
             text: Replace an electrical wall outlet.
             resources:
@@ -173,11 +189,14 @@
                 -   href: https://youtu.be/OC-b-00d-R0
                     text: How To Change an Outlet
                     type: video
+                -   href: https://youtu.be/hludzoUjXl0
+                    text: How To Replace Switches and Outlets
+                    type: video
 -   requirement: 5
     text: |-
-        Under the supervision of your parent, guardian, or counselor, locate and
-        know how to turn off the main water source, including well pumps, and do
-        TWO of the following:
+        <b>Plumbing Repairs.</b> Under the supervision of your parent, guardian,
+        or counselor, locate and know how to turn off the main water source,
+        including well pumps, and do TWO of the following:
     resources:
         -   href: https://www.homedepot.com/c/ah/how-to-turn-off-the-water-to-your-house/9ba683603be9fa5395fab9017ab28c8a
             text: How To Turn Off the Water to Your House
@@ -222,13 +241,17 @@
         -   requirement: e
             text: Clean or replace a sprinkler head.
             resources:
+                -   href: https://youtu.be/CEFJaFo44Fk
+                    text: How To Replace a Sprinkler Head Without Digging
+                    type: video
                 -   href: https://youtu.be/K6qXBbpL8VE
                     text: How To Clean a Sprinkler Head
                     type: video
 -   requirement: 6
     text: |-
-        Under the supervision of your parent, guardian, or counselor, do THREE
-        of the following:
+        <b>Repairing Floors, Painting Walls, and Fixing Decor.</b> Under the
+        supervision of your parent, guardian, or counselor, do THREE of the
+        following:
     children:
         -   requirement: a
             text: Paint a wall or ceiling.
@@ -287,8 +310,12 @@
                     type: video
         -   requirement: h
             text: Fix a drawer slide or fix/replace cabinet pulls.
+            resources:
+                -   href: https://youtu.be/ASiFTW3LTbQ
+                    text: How To Upgrade Soft Close Cabinets
+                    type: video
 -   requirement: 7
-    text: 'Do ONE of the following:'
+    text: '<b>Researching Careers/Hobbies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -305,13 +332,17 @@
                 -   href: https://youtu.be/I_mhZjRcH5s
                     text: Maintenaince and Repair Workers Careers
                     type: video
+                -   href: https://www.bls.gov/ooh/installation-maintenance-and-repair/general-maintenance-and-repair-workers.htm
+                    text: General Maintenance and Repair Workers
+                    type: website w/ video
         -   requirement: b
             text: |-
                 Explore how you could use knowledge and skills from this merit
-                badge to pursue a hobby or healthy lifestyle. Research any
-                training needed, expenses, and organizations that promote or
-                support it. Discuss with your counselor what short-term and
-                long-term goals you might have if you pursued this.
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://www.youtube.com/shorts/Nj_S3xl2GYg
                     text: Mastering DIY Home Repairs

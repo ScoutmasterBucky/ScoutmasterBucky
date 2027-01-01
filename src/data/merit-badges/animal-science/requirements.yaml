@@ -1,6 +1,4 @@
-# 6c2, horse option says "Using the four breeds of horses you chose in requirement 1" but the updated requirement 1 requires only two breeds to be identified.
 # AUTO: WARNING: Found URL ending with ".pdf" near "A Guide to U.S. Graded Chicken..." with resource type "website". This should be "pdf".
-# AUTO: WARNING: Found "website / video" resource type near "Chick-Tionary...". This should be "website with video".
 -   requirement: 1
     text: |-
         Name two breeds of livestock in each of the following classifications:
@@ -102,12 +100,12 @@
                     text: How to Breed a Better Chicken
                     type: video
         -   requirement: b
-            text: Explain the terms pure breeding and cross breeding.
+            text: |-
+                Explain the terms pure breeding and cross breeding to your
+                counselor in your own words.
             resources:
                 -   href: https://youtu.be/wjF1gxO0LmU
-                    text: |-
-                        How Crossbreeding Works—How to Move From Hybrid Goats to
-                        Pure Pedigree Lines in Goat Farming
+                    text: How Crossbreeding Works
                     type: video
         -   requirement: c
             text: |-
@@ -151,7 +149,7 @@
                     resources:
                         -   href: https://youtu.be/1kA7wQCIoqI
                             text: |-
-                                A Tour of Our Cattle Ranch - 20,000+ Head of
+                                A Tour of Our Cattle Ranch—20,000+ Head of
                                 Cattle per Year
                             type: video
                 -   requirement: 2
@@ -186,17 +184,18 @@
                             type: pdf
                 -   requirement: 4
                     text: |-
-                        Define the following terms: bull, steer, bullock, cow,
-                        heifer, freemartin, heiferette, and calf.
+                        Explain the following terms to your counselor in your
+                        own words: bull, steer, bullock, cow, heifer,
+                        freemartin, heiferette, and calf.
                     resources:
                         -   href: https://youtu.be/GA-QnF7J4Wg
                             text: |-
-                                What's the Difference Between a Steer vs. Bull?
-                                Cow vs. Heifer?
+                                What's the Difference Between a Steer vs Bull?
+                                Cow vs Heifer?
                             type: video
                         -   href: https://thevetdesk.com/pet-lifestyle/cattle/how-tell-cattle-cow-bull-heifer-steer/
                             text: |-
-                                How to Tell If Cattle Are Cows, Bulls, Heifers,
+                                How To Tell if Cattle Are Cows, Bulls, Heifers,
                                 or Steers
                             type: website
         -   text: '<strong>Option B—Dairy.</strong> Do ALL of the following:'
@@ -251,8 +250,9 @@
                             type: video
                 -   requirement: 5
                     text: |-
-                        Define the following terms: bull, cow, steer, heifer,
-                        springer, buck, doe, and kid.
+                        Explain the following terms to your counselor in your
+                        own words: bull, cow, steer, heifer, springer, buck,
+                        doe, and kid.
                     resources:
                         -   href: https://merrymeadowsok.com/goat-terminology-101/
                             text: Goat Terminology
@@ -290,9 +290,9 @@
                 -   requirement: 2
                     text: |-
                         Tell about the history of the horse and the benefits it
-                        has brought to people. Using the four breeds of horses
-                        you chose in requirement 1, discuss the different
-                        special uses of each breed.
+                        has brought to people. Using the breeds of horses you
+                        chose in requirement 1, discuss the different special
+                        uses of each breed.
                     resources:
                         -   href: https://youtu.be/px9Ljv0bits
                             text: How Horses Went From Food to Friends
@@ -305,18 +305,15 @@
                             type: video
                 -   requirement: 3
                     text: |-
-                        Define the following terms: mare, stallion, gelding,
-                        foal, colt, filly; mustang, quarter horse, draft horse,
-                        pacer, trotter; pinto, calico, palomino, roan, overo,
-                        and tobiano.
+                        Explain the following terms to your counselor in your
+                        own words: mare, stallion, gelding, foal, colt, filly,
+                        mustang, quarter horse, draft horse, pacer, trotter,
+                        pinto, calico, palomino, roan, overo, and tobiano.
                     resources:
                         -   href: https://youtu.be/jWkWetXkgO8
                             text: |-
                                 What's the Difference Between a Mare, Stallion,
                                 Gelding, Colt, and a Pony?
-                            type: video
-                        -   href: https://www.tiktok.com/@spendthriftfarm/video/7042307754253356335
-                            text: Understanding Common Horse Terms
                             type: video
                         -   href: https://www.willowbrookridingcentre.co.uk/mustang-horse-facts/
                             text: |-
@@ -324,14 +321,7 @@
                                 Special
                             type: website
                         -   href: https://horsenameideas.com/draft-horse-vs-quarter-horse/
-                            text: |-
-                                Draft Horse vs Quarter Horse: Comprehensive
-                                Comparison Guide
-                            type: website
-                        -   href: https://insiderhorse.com/horse-coat-patterns/
-                            text: |-
-                                The Different Coat Patterns Found in Horses
-                                &amp; How to Identify Them
+                            text: Draft Horse vs Quarter Horse
                             type: website
                 -   requirement: 4
                     text: |-
@@ -387,12 +377,10 @@
                             text: British Wool—Wool Grading and Selling at Auction
                             type: video
                 -   requirement: 3
-                    text: List products that can be made from the milk.
+                    text: List products that can be made from sheep or goat milk.
                     resources:
                         -   href: https://agritopic.com/dairy-industry/dairy-products-list-a-comprehensive-guide/
-                            text: |-
-                                Dairy Products List: 50+ Dairy Foods (What
-                                Counts As Dairy?)
+                            text: 'Dairy Products List: 50+ Dairy Foods'
                             type: website
                 -   requirement: 4
                     text: 'Based on your choice, do ONE of the following:'
@@ -437,9 +425,9 @@
                                     type: video
                 -   requirement: 5
                     text: |-
-                        Define the following terms for a sheep (wether, ewe,
-                        ram, and lamb) OR a goat (doe, nanny, kid, buck, and
-                        billy).
+                        Explain the following terms to your counselor in your
+                        own words: for a sheep (wether, ewe, ram, and lamb) OR
+                        for a goat (doe, nanny, kid, buck, and billy).
                     resources:
                         -   href: https://www.sheep101.info/sheepandlambs.html
                             text: Sheep Terminology
@@ -505,7 +493,9 @@
                                         Thousands of Pigs Are Processed Daily
                                     type: video
                 -   requirement: 4
-                    text: 'Define the following terms: gilt, sow, barrow, and boar.'
+                    text: |-
+                        Explain the following terms to your counselor in your
+                        own words: gilt, sow, barrow, and boar.
                     resources:
                         -   href: https://www.porkcdn.com/sites/porkorg/library/2016/10/Pigtionary.pdf
                             text: Pigtionary
@@ -562,7 +552,7 @@
                                 your records to your counselor for review.
                             resources:
                                 -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Animal%20Science/egg_record_book_fillable_polished_v2.pdf
-                                    text: Egg Producing Record Book (Fillable)
+                                    text: Egg-Producing Record Book (Fillable)
                                     type: pdf
                         -   requirement: b
                             text: |-
@@ -591,40 +581,67 @@
                                     type: video
                 -   requirement: 5
                     text: |-
-                        Define the following terms: chick, pullet, hen,
-                        cockerel, cock, and capon.
+                        Explain the following terms to your counselor in your
+                        own words: chick, pullet, hen, cockerel, cock, and
+                        capon.
                     resources:
                         -   href: https://mannapro.com/blogs/news/chicken-terminology-101
                             text: Chick-Tionary
-                            type: website with video
+                            type: website w/ video
 -   requirement: 7
-    text: |-
-        Find out about three career opportunities in animal science. Pick one
-        and find out the education, training, and experience required for this
-        profession. Discuss this with your counselor, and explain why this
-        profession might interest you.
-    resources:
-        -   href: https://youtu.be/8ddpezxPp-Q
-            text: Beef Industry—Careers in Animal Sciences
-            type: video
-        -   href: https://youtu.be/R3FvgnSItWc
-            text: Dairy Industry—Careers in Animal Sciences
-            type: video
-        -   href: https://youtu.be/bON5Fjaaecc
-            text: Dr. Shannon Pratt Phillips, Department of Animal Science
-            type: video
-        -   href: https://youtu.be/MyiEsyIx-3k
-            text: Swine Industry—Careers in Animal Sciences
-            type: video
-        -   href: https://youtu.be/TrFNNR8xF_o
-            text: Poultry Industry—Careers in Animal Sciences
-            type: video
-        -   href: https://youtu.be/LdoSp8TaNVk
-            text: NC State Veterinary Medicine | Extraordinary Opportunity
-            type: video
-        -   href: https://youtu.be/00UQQttaXUs
-            text: 10 Rewarding Careers Working With Horses
-            type: video
-        -   href: https://interviewguy.com/jobs-for-animal-science-majors/
-            text: 30 Jobs for Animal Science Majors (Taming the Job Jungle)
-            type: website
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/8ddpezxPp-Q
+                    text: Beef Industry—Careers in Animal Sciences
+                    type: video
+                -   href: https://youtu.be/R3FvgnSItWc
+                    text: Dairy Industry—Careers in Animal Sciences
+                    type: video
+                -   href: https://youtu.be/bON5Fjaaecc
+                    text: Dr. Shannon Pratt Phillips, Department of Animal Science
+                    type: video
+                -   href: https://youtu.be/MyiEsyIx-3k
+                    text: Swine Industry—Careers in Animal Sciences
+                    type: video
+                -   href: https://youtu.be/TrFNNR8xF_o
+                    text: Poultry Industry—Careers in Animal Sciences
+                    type: video
+                -   href: https://youtu.be/LdoSp8TaNVk
+                    text: NC State Veterinary Medicine
+                    type: video
+                -   href: https://youtu.be/00UQQttaXUs
+                    text: 10 Rewarding Careers Working With Horses
+                    type: video
+                -   href: https://interviewguy.com/jobs-for-animal-science-majors/
+                    text: 30 Jobs for Animal Science Majors
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://creatures.com/learn/events-and-shows/county-fair-livestock-entry
+                    text: How To Enter Livestock at a County Fair
+                    type: website
+                -   href: https://youtu.be/woB-Thyo1EI
+                    text: One Day at SaveABunny
+                    type: video
+                -   href: https://youtu.be/zylSLCSRURs
+                    text: Volunteering at an Animal Shelter!
+                    type: video

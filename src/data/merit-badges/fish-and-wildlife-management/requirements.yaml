@@ -96,8 +96,7 @@
                 management practices in place or being developed for at least
                 three of these species.
             resources:
-                -   href: >-
-                        https://www.fishwildlife.org/landing/membership/member-list
+                -   href: https://www.fishwildlife.org/landing/membership/member-list
                     text: List of State F&amp;W Agencies. Go to You State's Link.
                     type: website
         -   requirement: c
@@ -164,21 +163,40 @@
                     text: Starting a Basic Freshwater Aquarium
                     type: video
 -   requirement: 8
-    text: |-
-        Identify three career opportunities that would use skills and knowledge
-        by fish and wildlife professionals. Pick one and research the training,
-        education, certification requirements, experience, and expenses
-        associated with entering the field. Research the prospects for
-        employment, starting salary, advancement opportunities and career goals
-        associated with this career. Discuss what you learned with your
-        counselor and whether you might be interested in this career.
-    resources:
-        -   href: https://youtu.be/Afrhev-OUcQ
-            text: Fisheries and Wildlife Major, Courses, AND Career Path
-            type: video
-        -   href: https://www.fishwildlife.org/landing/membership/member-list
-            text: Careers and Internships at the USF&amp;WS
-            type: website
-        -   href: https://wildlife.org/wildlife-careers/
-            text: 8 Wildlife Management Degree Jobs
-            type: website
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/Afrhev-OUcQ
+                    text: State Links May Have Job Offerings
+                    type: video
+                -   href: https://www.fishwildlife.org/landing/membership/member-list
+                    text: State Fish and Wildlife Agency Careers and Internships
+                    type: website
+                -   href: https://wildlife.org/wildlife-careers/
+                    text: 8 Wildlife Management Degree Jobs
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/riAasTA5cf4
+                    text: |-
+                        Volunteer With DNR's Division of Fish, Wildlife &amp;
+                        Nature Preserves
+                    type: video

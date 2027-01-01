@@ -1,6 +1,6 @@
-# AUTO: Generated from Scouting America API version 489, hash d5fe2eb1b80c
+# AUTO: Generated from Scouting America API version 489, hash 2f6c9922f932
 -   requirement: 1
-    text: 'Do the following:'
+    text: '<b>Using a Library.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -16,17 +16,17 @@
                     type: video
         -   requirement: b
             text: |-
-                Learn how to search for material using a library's card catalog
-                or computerized catalog by author, title, and subject.
+                Learn how to search for material using a library's online
+                database by author, title, and keyword.
             resources:
-                -   href: https://youtu.be/bBoBFioGVJc
-                    text: How to Use a Card Catalog
+                -   href: https://youtu.be/H7v0RisaRBs
+                    text: How To Search for Books and Media
                     type: video
         -   requirement: c
             text: |-
-                In a library, search the card catalog or computerized catalog
-                for six books of four different types, such as poetry, fiction,
-                nonfiction, and biographies.
+                In a library, search the online database for six books of four
+                different types, such as poetry, fiction, nonfiction, and
+                biographies.
             resources:
                 -   href: https://youtu.be/yqg41rMDlKA
                     text: Locating a Book in a Library
@@ -44,7 +44,7 @@
                     text: How Do I...Get a Library Card
                     type: video
 -   requirement: 2
-    text: 'Do the following:'
+    text: '<b>Expanding Your Reading.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -64,8 +64,9 @@
                     type: video
 -   requirement: 3
     text: |-
-        Read four different types of books, such as poetry, fiction, nonfiction,
-        or biographies. Do one of the following for each book you have read:
+        <b>Critical Reading.</b> Read four different types of books, such as
+        poetry, fiction, nonfiction, or biographies. Do one of the following for
+        each book you have read:
     resources:
         -   href: https://youtu.be/aPVgS3CI5SU
             text: Every Book Genre Explained
@@ -74,7 +75,7 @@
             text: 'Literary Genres: Nonfiction'
             type: video
         -   href: https://youtu.be/G5GUUgHVruQ
-            text: How to Get Into Poetry as a Beginner
+            text: How To Get Into Poetry as a Beginner
             type: video
     children:
         -   requirement: a
@@ -84,10 +85,10 @@
                 book, and if so, who might enjoy reading it.
             resources:
                 -   href: https://youtu.be/IhYF3v3zTeo
-                    text: How to Write a Book Review
+                    text: How To Write a Book Review
                     type: video
                 -   href: https://youtu.be/BJfKSm0VpuU
-                    text: How to Write a Book Review (12 Steps)
+                    text: How To Write a Book Review (12 Steps)
                     type: video
         -   requirement: b
             text: |-
@@ -99,30 +100,33 @@
                     text: 7 Big Differences
                     type: video
         -   requirement: c
-            text: Give a book talk to your class, troop, or patrol.
+            text: |-
+                Give a book talk to your class, troop, patrol, or other group
+                approved by your counselor.
             resources:
                 -   href: https://youtu.be/XoHzONEs5Uw
-                    text: How to Do a Book Talk
+                    text: How To Do a Book Talk
                     type: video
 -   requirement: 4
     text: |-
-        Read a nonfiction book or magazine that teaches you how to do something
-        like cooking, wood-building projects, video game design, science
-        experiments, knot-tying, etc. With your counselor's and parent or
-        guardian's permission, complete a project from the book. Share your
-        experience with your counselor. Reading a merit badge pamphlet will not
-        count toward completing this requirement.
+        <b>Obtaining New Skills.</b> Read a nonfiction book or magazine that
+        teaches you how to do something like cooking, wood-building projects,
+        video game design, science experiments, knot-tying, etc. With your
+        counselor's and parent or guardian's permission, complete a project from
+        the book. Share your experience with your counselor. Reading a merit
+        badge pamphlet will not count toward completing this requirement.
     resources:
         -   href: https://youtu.be/3nLX0CjMO-Q
-            text: How to Improve Reading Comprehension
+            text: How To Improve Reading Comprehension
             type: video
 -   requirement: 5
     text: |-
-        Read about the world around you from any two sources: books, magazines,
-        newspapers, the internet (with your parent or guardian's permission),
-        field manuals, etc. Topics may include Scouting, sports, environmental
-        problems, politics, social issues, current events, nature, religion,
-        etc. Discuss what you have learned with your counselor.
+        <b>Exploring the World.</b> Read about the world around you from any two
+        sources: books, magazines, newspapers, the internet (with your parent or
+        guardian's permission), field manuals, etc. Topics may include Scouting,
+        sports, environmental problems, politics, social issues, current events,
+        nature, religion, etc. Discuss what you have learned with your
+        counselor.
     resources:
         -   href: https://youtu.be/LbO3lRXT0ww
             text: Summarizing Main Ideas
@@ -132,9 +136,10 @@
             type: video
 -   requirement: 6
     text: |-
-        With your counselor's and parent or guardian's permission, choose ONE of
-        the following activities and devote at least four hours of service to
-        that activity. Discuss your participation with your counselor.
+        <b>Reading Service Project.</b> With your counselor's and parent or
+        guardian's permission, choose ONE of the following activities and devote
+        at least four hours of service to that activity. Discuss your
+        participation with your counselor.
     children:
         -   requirement: a
             text: |-
@@ -159,7 +164,9 @@
                     text: Top Tips for Reading to Children
                     type: video
         -   requirement: d
-            text: Organize a book swap in your troop, school, or place of worship.
+            text: |-
+                Organize a book swap in your troop, school, place of worship, or
+                other location approved by your counselor.
             resources:
                 -   href: https://youtu.be/jRX9vZqx4AI
                     text: Host a Book Swap Party
@@ -174,10 +181,18 @@
                     type: video
 -   requirement: 7
     text: |-
-        Identify three career opportunities that would use skills and knowledge
-        in reading. Pick one and research the training, education, certification
-        requirements, experience, and expenses associated with entering the
-        field. Research the prospects for employment, starting salary,
-        advancement opportunities and career goals associated with this career.
-        Discuss what you learned with your counselor and whether you might be
-        interested in this career.
+        <b>Careers.</b> Explore careers related to this merit badge. Research
+        one career to learn about the training and education needed, costs, job
+        prospects, salary, job duties, and career advancement. Your research
+        methods may include—with your parent or guardian's permission—an
+        internet or library search, an interview with a professional in the
+        field, or a visit to a location where people in this career work.
+        Discuss with your counselor both your findings and what about this
+        profession might make it an interesting career.
+    resources:
+        -   href: https://youtu.be/CkF9OnmITRM
+            text: Careers for English Majors
+            type: video
+        -   href: https://youtu.be/Qyo-7Zz4RLU
+            text: How To Become a Librarian
+            type: video

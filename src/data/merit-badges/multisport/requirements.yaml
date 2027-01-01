@@ -1,9 +1,5 @@
-# 4a1b starts with "..Explain" - remove leading two dots
-# 4c1b and 4d1b uses "guidelines" while 4a1b uses "program." Consider making them consistent.
-# 4 is very redundant. Consider consolidating, eg "Biking (for triathlon, duathlon, aquabike):"
+# AUTO: WARNING: Found URL ending with "%20" near "USA Triathlon Youth Guide...". This should be cleaned up.
 # AUTO: WARNING: Found URL ending with ".jpg" near "Multisport Race Options..." with resource type "pdf". This should be "image".
-# AUTO: WARNING: Found URL ending with "%20" near "Participating in Multisport...". This should be cleaned up.
-# AUTO: WARNING: Found URL ending with "%20" near "Training With a Club...". This should be cleaned up.
 -   requirement: 1
     text: 'Do the following:'
     children:
@@ -94,10 +90,10 @@
         -   requirement: c
             text: |-
                 Identify the required equipment for each of the three common
-                multisport events (swimming, biking, and running).
+                multisport events (swimming, biking, and running) and discuss
+                with your counselor.
             resources:
-                -   href: >-
-                        https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blteec8160c769bfc2e/648b54b80f2d9bd22bed580b/USAT_Youth_Guide_2019.pdf
+                -   href: https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blteec8160c769bfc2e/648b54b80f2d9bd22bed580b/USAT_Youth_Guide_2019.pdf
                     text: USA Triathlon Youth Guide
                     type: pdf
                 -   href: https://youtu.be/kgbz_3B9dNA
@@ -112,8 +108,7 @@
                 aquathlon (swimming and running), or aquabike (swimming and
                 biking).
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multisport/multisport_race_options.jpg
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multisport/multisport_race_options.jpg
                     text: Multisport Race Options
                     type: image
 -   requirement: 4
@@ -133,8 +128,7 @@
                                 href="/merit-badges/swimming/"><i>Swimming</i>
                                 merit badge</a>.
                             resources:
-                                -   href: >-
-                                        https://www.scouting.org/merit-badges/swimming/
+                                -   href: https://www.scouting.org/merit-badges/swimming/
                                     text: Swimming Merit Badge
                                     type: website
                         -   requirement: b
@@ -143,8 +137,7 @@
                                 Safe Swim Defense guidelines and how you will
                                 ensure they are in place when you swim.
                             resources:
-                                -   href: >-
-                                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multisport/safe_swim_defense.pdf
+                                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multisport/safe_swim_defense.pdf
                                     text: Safe Swim Defense
                                     type: pdf
                         -   requirement: c
@@ -325,8 +318,7 @@
                                 href="/merit-badges/swimming/"><i>Swimming</i>
                                 merit badge</a>.
                             resources:
-                                -   href: >-
-                                        https://www.scouting.org/merit-badges/swimming/
+                                -   href: https://www.scouting.org/merit-badges/swimming/
                                     text: Swimming Merit Badge
                                     type: website
                         -   requirement: b
@@ -406,8 +398,7 @@
                                 href="/merit-badges/swimming/"><i>Swimming</i>
                                 merit badge</a>.
                             resources:
-                                -   href: >-
-                                        https://www.scouting.org/merit-badges/swimming/
+                                -   href: https://www.scouting.org/merit-badges/swimming/
                                     text: Swimming Merit Badge
                                     type: website
                         -   requirement: b
@@ -529,46 +520,70 @@
         -   requirement: d
             text: Aquabike (swim 100 m and bike 3 km)
 -   requirement: 8
-    text: 'Do TWO of the following and discuss with your counselor:'
+    text: 'Do ONE of the following and discuss with your counselor:'
     resources:
-        -   href: https://www.youtube.com/watch?v=4M7PdZ7wXW0
+        -   href: https://youtu.be/4M7PdZ7wXW0
             text: Example of a Multisport Event
             type: video
     children:
         -   requirement: a
             text: |-
-                Research and identify two ways you can continue participating in
-                multisport after completing this merit badge.
-            resources:
-                -   href: https://www.youtube.com/watch?v=qt2a3m-yoy4
-                    text: Participating in Multisport
-                    type: video
-        -   requirement: b
-            text: |-
                 Research an Olympic, Paralympic, or professional triathlete
                 (past or current). Share information on their background in the
                 sport and what inspires you most about this individual.
             resources:
-                -   href: https://www.youtube.com/watch?v=DtVyOewaX3Y
+                -   href: https://youtu.be/qt2a3m-yoy4
+                    text: Participating in Multisport
+                    type: video
+        -   requirement: b
+            text: |-
+                Sign up for and participate in a USA Triathlon-sanctioned
+                multisport event in your area.
+            resources:
+                -   href: https://youtu.be/DtVyOewaX3Y
                     text: Paralympic Triathlon
                     type: video
-                -   href: https://www.youtube.com/watch?v=r_8jcSU6kNc
+                -   href: https://youtu.be/r_8jcSU6kNc
                     text: Olympic Triathlon
                     type: video
         -   requirement: c
             text: |-
-                Demonstrate leadership by starting a training group and
-                educating your peers on the importance of physical activity,
-                nutrition, and the disciplines of multisport.
-            resources:
-                -   href: https://www.youtube.com/watch?v=ogogU_qZok8
-                    text: Training With a Club
-                    type: video
-        -   requirement: d
-            text: |-
-                Sign up for and participate in a sanctioned multisport event in
-                your area.
-        -   requirement: e
-            text: |-
                 Volunteer at a local multisport event, running race, biking
                 event, swim meet, or adaptive sporting event.
+            resources:
+                -   href: https://youtu.be/ogogU_qZok8
+                    text: Training With a Club
+                    type: video
+-   requirement: 9
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://www.usopc.org/affiliated-careers
+                    text: Affiliated Careers
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/ogogU_qZok8
+                    text: Training With a Club
+                    type: video
+                -   href: https://youtu.be/T6JYZhkg49s
+                    text: Volunteering at a USA Triathlon Event
+                    type: video

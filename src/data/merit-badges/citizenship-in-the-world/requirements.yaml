@@ -1,8 +1,10 @@
-# Updated the unknown resource type for 2 to say "video"
+# REMOVED broken resource with url of "?"
+# AUTO: WARNING: Could not determine resource type for link with text "USGS Geospatial Data Sources (USGS Geospatial Data..." and URL "?". Please check this manually. --- REMOVED
 -   requirement: 1
     text: |-
-        Explain what citizenship in the world means to you and what you think it
-        takes to be a good world citizen.
+        <b>Exploring World Citizenship.</b> Explain what citizenship in the
+        world means to you and what you think it takes to be a good world
+        citizen.
     resources:
         -   href: https://youtu.be/gfZgtP7VGGg
             text: What Does It Mean To Be a Global Citizen?
@@ -12,10 +14,11 @@
             type: video
 -   requirement: 2
     text: |-
-        Explain how one becomes a citizen in the United States, and explain the
-        rights, duties, and obligations of U.S. citizenship. Discuss the
-        similarities and differences between the rights, duties, and obligations
-        of U.S. citizens and the citizens of two other countries.
+        <b>Rights, Duties, Obligations.</b> Explain how one becomes a citizen in
+        the United States, and explain the rights, duties, and obligations of
+        U.S. citizenship. Discuss the similarities and differences between the
+        rights, duties, and obligations of U.S. citizens and the citizens of two
+        other countries.
     resources:
         -   href: https://youtu.be/JVXQvJvfuGw
             text: What Is Citizenship?
@@ -30,7 +33,7 @@
             text: Fundamental Duties as a Citizen of India
             type: video
 -   requirement: 3
-    text: 'Do the following:'
+    text: '<b>National Interest and Relationships.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -49,23 +52,26 @@
                 geography, natural resources, and climate influence its economy
                 and its global partnerships with other countries.
             resources:
+                -   href: https://youtu.be/flvYNFLp0iQ
+                    text: Economic Geography
+                    type: video
+                -   href: https://youtu.be/HeagS6agdHY
+                    text: Comparing Regions
+                    type: video
                 -   href: https://resourcetrade.earth
                     text: Resource Transitions
                     type: website
                 -   href: https://oec.world/en
                     text: The Observatory of Economic Complexity (OEC)
                     type: website
-                -   href: https://www.usgs.gov/educational-resources/usgs-geospatial-data-sources
-                    text: USGS Geospatial Data Sources
-                    type: website
 -   requirement: 4
-    text: 'Do TWO of the following:'
+    text: '<b>International and National Law.</b> Do TWO of the following:'
     children:
         -   requirement: a
             text: |-
                 Explain international law and how it differs from national law.
-                Explain the role of international law and how international law
-                can be used as a tool for conflict resolution.
+                Explain the role of international law and how it can be used as
+                a tool for conflict resolution.
             resources:
                 -   href: https://youtu.be/-VSD2d35ijI
                     text: National Law vs International Law
@@ -103,98 +109,50 @@
                     type: video
         -   requirement: c
             text: |-
-                Select TWO of the following organizations and describe their
-                role in the world.
-            children:
-                -   requirement: 1
-                    text: |-
-                        United Nations and United Nations Children's Fund
-                        (UNICEF)
-                    resources:
-                        -   href: https://youtu.be/Ttoad811t88
-                            text: What Is the United Nations?
-                            type: video
-                        -   href: https://youtu.be/cx0QyKoyU6A
-                            text: What Is UNICEF?
-                            type: video
-                -   requirement: 2
-                    text: International Court of Justice (The World Court)
-                    resources:
-                        -   href: https://youtu.be/kJKgYZfeMkE
-                            text: What Is the International Court of Justice?
-                            type: video
-                        -   href: https://www.icj-cij.org/home
-                            text: International Court of Justice
-                            type: website
-                -   requirement: 3
-                    text: International Criminal Police Organization (Interpol)
-                    resources:
-                        -   href: https://youtu.be/nQ1iFMlw0KI
-                            text: What Is The INTERPOL?
-                            type: video
-                        -   href: https://www.interpol.int/
-                            text: INTERPOL
-                            type: website
-                -   requirement: 4
-                    text: World Organization of the Scout Movement
-                    resources:
-                        -   href: https://youtu.be/EEyM_ChN1yM
-                            text: World Organization Scout Movement (WOSM)
-                            type: video
-                        -   href: https://www.scout.org/
-                            text: World Scouting
-                            type: website
-                -   requirement: 5
+                Select ONE international law/international treaty organization
+                and describe its role in the world.
+            resources:
+                -   href: https://youtu.be/8G1cds52Ko0
+                    text: What Is the European Union?
+                    type: video
+                -   href: https://youtu.be/Ttoad811t88
+                    text: What Is the UN?
+                    type: video
+                -   href: https://youtu.be/cx0QyKoyU6A
+                    text: What Is UNICEF?
+                    type: video
+                -   href: https://youtu.be/kJKgYZfeMkE
+                    text: What Is the Internatinal Court of Justice? 5 Facts
+                    type: video
+                -   href: https://www.icj-cij.org/home
+                    text: International Court of Justice
+                    type: website
+                -   href: https://www.who.int/
                     text: World Health Organization (WHO)
-                    resources:
-                        -   href: https://youtu.be/qhvx5oxbYn0
-                            text: The WHO Explained
-                            type: video
-                        -   href: https://www.who.int/
-                            text: World Health Organization (WHO)
-                            type: website
-                -   requirement: 6
+                    type: website
+        -   requirement: d
+            text: |-
+                Select ONE international cooperative organization and describe
+                its role in the world.
+            resources:
+                -   href: https://www.amnesty.org/en/
                     text: Amnesty International
-                    resources:
-                        -   href: https://youtu.be/xLIndY8JuNk
-                            text: What Does Amnesty International Do?
-                            type: video
-                        -   href: https://www.amnesty.org/en/
-                            text: Amnesty International
-                            type: website
-                -   requirement: 7
+                    type: website
+                -   href: https://youtu.be/ReE835-d8vk
                     text: |-
-                        International Federation of Red Cross and Red Crescent
-                        Societies (IFRC)
-                    resources:
-                        -   href: https://youtu.be/ReE835-d8vk
-                            text: |-
-                                Together We Are the International Federation of
-                                Red Cross and Red Crescent Societies
-                            type: video
-                        -   href: https://www.ifrc.org/
-                            text: IFRC
-                            type: website
-                -   requirement: 8
-                    text: Cooperative for American Relief Everywhere (CARE)
-                    resources:
-                        -   href: https://youtu.be/MfRlqpKo_t0
-                            text: CARE International
-                            type: video
-                        -   href: https://www.care.org/
-                            text: CARE International
-                            type: website
-                -   requirement: 9
-                    text: European Union
-                    resources:
-                        -   href: https://youtu.be/8G1cds52Ko0
-                            text: What Is the European Union?
-                            type: video
-                        -   href: https://european-union.europa.eu/index_en
-                            text: European Union
-                            type: website
+                        Together We Are the International Federation of Red
+                        Cross and Red Crescent Societies (IFRC)
+                    type: video
+                -   href: https://www.ifrc.org/
+                    text: IFRC
+                    type: website
+                -   href: https://youtu.be/MfRlqpKo_t0
+                    text: |-
+                        We are 75! Cooperative for American Relief Everywhere
+                        (CARE)
+                    type: website
 -   requirement: 5
-    text: 'Do the following:'
+    text: '<b>Constitutional vs. Nonconstitutional.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -224,7 +182,7 @@
                     text: Political World Maps
                     type: website
 -   requirement: 6
-    text: 'Do the following:'
+    text: '<b>Understanding International Accreditation.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -278,8 +236,9 @@
                     type: video
 -   requirement: 7
     text: |-
-        Do TWO of the following (with your parent or guardian's permission) and
-        share with your counselor what you have learned:
+        <b>Explore Global Perspectives.</b> Do TWO of the following (with your
+        parent or guardian's permission) and share with your counselor what you
+        have learned:
     children:
         -   requirement: a
             text: |-
@@ -320,6 +279,9 @@
                     type: video
                 -   href: https://youtu.be/BJkrNuv1OWw
                     text: Important Australian Celebrations and Commemorations
+                    type: video
+                -   href: https://youtu.be/r-puE565k8Q
+                    text: Mexican Traditions
                     type: video
         -   requirement: d
             text: |-

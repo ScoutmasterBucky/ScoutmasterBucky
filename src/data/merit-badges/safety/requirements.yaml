@@ -1,3 +1,4 @@
+# Requirement 8f has URL and text swapped for resource
 # 4d and 7f had the trailing periods removed. Since it is the last item in the list, it should still have a period.
 -   requirement: 1
     text: '<b>Safety and Hazards.</b> Do the following:'
@@ -13,20 +14,28 @@
                     type: video
         -   requirement: b
             text: |-
-                Explain what hazards are and how people manage hazards to reduce
-                risks of harm and to improve safety.
+                Explain what hazards are, how they create risks, and how risks
+                cause harm.
             resources:
                 -   href: https://youtu.be/_GwVTdsnN1E
                     text: Hazard and Risk—What's the Difference?
                     type: video
+        -   requirement: c
+            text: |-
+                Give TWO examples of specific hazards that you may encounter in
+                Scouting, risks that they create, and the harm that they could
+                cause.
+        -   requirement: d
+            text: |-
+                Using TWO examples agreed to by your counselor, explain how
+                risks can be eliminated, reduced, or managed.
 -   requirement: 2
     text: '<b>Family and Home Safety.</b> Do the following:'
     children:
         -   requirement: a
-            text: Explain common causes of and prevention of home injuries.
+            text: Explain common causes and prevention of home injuries.
             resources:
-                -   href: >-
-                        https://healthtalk.unchealthcare.org/7-common-injuries-that-happen-at-home/
+                -   href: https://healthtalk.unchealthcare.org/7-common-injuries-that-happen-at-home/
                     text: Seven Common Home Injuries
                     type: website
                 -   href: https://www.rubyhome.com/blog/home-accident-stats/
@@ -38,26 +47,23 @@
                 -   href: https://youtu.be/8HxuUMoJyGA
                     text: Fireworks Safety
                     type: video
-                -   href: >-
-                        https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/use-caution-with-fireworks
+                -   href: https://www.mayoclinichealthsystem.org/hometown-health/speaking-of-health/use-caution-with-fireworks
                     text: Dangers of Fireworks
                     type: website
         -   requirement: c
-            text: Explain common causes of and prevention of home fires.
+            text: Explain common causes and prevention of home fires.
             resources:
-                -   href: >-
-                        https://www.injurylawyers.com/blog/5-leading-causes-of-house-fires/
+                -   href: https://www.injurylawyers.com/blog/5-leading-causes-of-house-fires/
                     text: 5 Most Common Causes of House Fires
                     type: website
         -   requirement: d
             text: |-
-                Using the Home Safety Checklist in the <i>Safety</i> merit badge
-                pamphlet, or one approved by your counselor, inspect your home
-                or a similar building for hazards with an adult. Review your
+                Using the Home Safety Checklist linked in the Safety merit badge
+                or one approved by your counselor, inspect your home or a
+                similar building for hazards with an adult. Review your
                 checklist and findings with your counselor.
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Emergency%20Preparedness/Home%20Safety%20Checklists%20%231%20%23%202%2001%202026.pdf
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multiple/Home%20Safety%20Checklists%20%231%20%23%202_OCT2026.pdf
                     text: Home Safety Checklist
                     type: pdf
         -   requirement: e
@@ -67,8 +73,7 @@
                 and a meeting place outside. Conduct a fire-escape drill. Review
                 your plan and your drill with your counselor.
             resources:
-                -   href: >-
-                        https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning#safety-tips
+                -   href: https://www.nfpa.org/education-and-research/home-fire-safety/escape-planning#safety-tips
                     text: Home Fire Escape Planning
                     type: website
                 -   href: https://www.youtube.com/watch?v=zeiN_A-OSt8&t=2s
@@ -76,51 +81,51 @@
                     type: video
         -   requirement: f
             text: |-
-                Develop a family emergency action plan for evacuation because of
-                weather or other natural disasters that occur in your area.
-                Using a checklist in the <i>Safety</i> merit badge pamphlet or
-                one approved by your counselor, assemble or inspect an emergency
-                supplies kit. Explain to your counselor how a family would use
-                the plan and the kit supplies in an emergency.
+                Discuss emergency situations when a family should shelter in
+                place and when a family should evacuate their home.
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Emergency%20Preparedness/Family%20Emergency%20Kit%20Checklist%2001%202026.pdf
-                    text: Checklist for a Family Emergency Evacuation Kit
-                    type: pdf
                 -   href: https://youtu.be/EOXSpBkH6zE
                     text: Wildfire Evacuation Planning
                     type: video
                 -   href: https://youtu.be/4NbejEMQ6cg
-                    text: How to Shelter in Place
+                    text: How To Shelter in Place
                     type: video
                 -   href: https://www.ready.gov/evacuation
                     text: Evacuation Planning
                     type: website
+        -   requirement: g
+            text: |-
+                Using the Family Disaster Kit Checklist linked in the Safety
+                merit badge or one approved by your counselor, assemble or
+                inspect an emergency supplies kit for evacuation or sheltering
+                in place. Explain to your counselor how a family would use the
+                kit supplies in an emergency.
+            resources:
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multiple/Family%20Disaster%20Kit%20Checklist_Oct2026.pdf
+                    text: Family Disaster Kit Checklist
+                    type: pdf
 -   requirement: 3
     text: '<b>Safety from Crime.</b> Do the following:'
     children:
         -   requirement: a
             text: Explain common types of crimes that can affect teens.
             resources:
-                -   href: >-
-                        https://legalclarity.org/what-crimes-do-juveniles-commit-the-most/
+                -   href: https://legalclarity.org/what-crimes-do-juveniles-commit-the-most/
                     text: |-
                         What Crimes Do Juveniles Commit the Most: Types and
                         Trends
                     type: website
-                -   href: >-
-                        https://www.cdc.gov/youth-violence/risk-factors/index.html
+                -   href: https://www.cdc.gov/youth-violence/risk-factors/index.html
                     text: Risk Factors for Youth Violence and Victims
                     type: website
         -   requirement: b
             text: |-
-                Using a Home Security Checklist in the <i>Safety</i> merit badge
+                Using a Home Security Checklist in the Safety merit badge
                 pamphlet or one approved by your counselor, inspect your home or
                 a similar building for crime security measures with an adult.
                 Review your checklist and findings with your counselor.
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Crime%20Prevention/Home%20Security%20Checklists%20%231%20%232.pdf
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Crime%20Prevention/Home%20Security%20Checklists%20%231%20%232.pdf
                     text: Home Security Checklist
                     type: pdf
 -   requirement: 4
@@ -167,12 +172,11 @@
     children:
         -   requirement: a
             text: |-
-                Discuss Scouting America's Safeguarding Youth guidelines that
-                adults and Scouts must follow so that everyone is safe at
-                Scouting activities.
+                Scouting America's Youth Protection and Barriers to Abuse
+                policies that adults and Scouts must follow so that everyone is
+                safe at Scouting activities.
             resources:
-                -   href: >-
-                        https://filestore.scouting.org/filestore/YPSAT/YT%20Mod4%20Final%20Master%20Small.mp4
+                -   href: https://filestore.scouting.org/filestore/YPSAT/YT%20Mod4%20Final%20Master%20Small.mp4
                     text: Youth Protection Policies
                     type: video
         -   requirement: b
@@ -187,38 +191,38 @@
         -   requirement: c
             text: |-
                 Discuss how you, other Scouts, leaders, and anyone can report
-                situations suspicious for abuse through the Scouts First
+                situations that seem suspicious through the Scouts First
                 Helpline and other means.
             resources:
-                -   href: >-
-                        https://blog.scoutingmagazine.org/2017/10/18/bullying-what-to-do-when-you-spot-it/
+                -   href: https://blog.scoutingmagazine.org/2017/10/18/bullying-what-to-do-when-you-spot-it/
                     text: When Bullying Becomes Serious
                     type: website
-                -   href: >-
-                        https://blog.scoutingmagazine.org/2025/04/14/when-it-comes-to-child-protection-we-are-all-mandatory-reporters/
+                -   href: https://blog.scoutingmagazine.org/2025/04/14/when-it-comes-to-child-protection-we-are-all-mandatory-reporters/
                     text: We Are All Mandatory Reporters
                     type: website
 -   requirement: 6
-    text: '<b>Safety from Assault.</b> Explain how to avoid or prevent:'
+    text: |-
+        <b>Safety from Assault.</b> Discuss with your parent or guardian how
+        being aware of your surroundings and other practices can help you avoid
+        or prevent assault:
     children:
         -   requirement: a
-            text: Assault on a street
+            text: On a street
             resources:
                 -   href: https://youtu.be/aQdCVTon3HQ
                     text: Muggers Reveal How They Target Their Victims
                     type: video
         -   requirement: b
-            text: Assault at a restaurant event
+            text: At a party or on a date
         -   requirement: c
-            text: Sexual assault at a party or on a date
+            text: At school or at work
 -   requirement: 7
     text: '<b>Online Safety.</b> Discuss the following with your counselor:'
     children:
         -   requirement: a
             text: How to avoid being the victim of online crimes
             resources:
-                -   href: >-
-                        https://consumer.ftc.gov/protect-your-personal-information-hackers-scammers#keep
+                -   href: https://consumer.ftc.gov/protect-your-personal-information-hackers-scammers#keep
                     text: |-
                         Protect Your Personal Information From Hackers and
                         Scammers
@@ -259,14 +263,19 @@
         -   requirement: f
             text: How bullying, texting, and sharing photos can become crimes
             resources:
-                -   href: https://youtu.be/d9qpM85HhuM
-                    text: When Bullying Becomes a Crime
+                -   href: https://youtu.be/ldO7B98zi14
+                    text: It's About Respect—Photo Permission
                     type: video
-                -   href: https://youtu.be/0Xo8N9qlJtk
-                    text: Cyber-Bullying Facts—Top 10 Forms of Cyber Bullying
+                -   href: https://youtu.be/YOl-6hijjKg
+                    text: It's About Respect—Body Shaming
                     type: video
+                -   href: https://doh.wa.gov/sites/default/files/legacy/Documents/2900/971-NonDOH-TheirName11x17.pdf
+                    text: Their Name
+                    type: pdf
 -   requirement: 8
-    text: '<b>Travel Safety.</b> Explain guidelines for traveling safely:'
+    text: |-
+        <b>Travel Safety.</b> Explain how being aware of your surroundings and
+        other practices can help you travel safely:
     children:
         -   requirement: a
             text: As a pedestrian in a city
@@ -275,44 +284,133 @@
                     text: Pedestrian Safety
                     type: video
         -   requirement: b
-            text: In a friend's car or truck
+            text: As a hiker on a wilderness trail
+            resources:
+                -   href: https://home.nps.gov/media/video/view.htm?id=1BB33C00-022F-3F79-DEBC4FBE51956CEA
+                    text: Backcountry Safety
+                    type: video
+        -   requirement: c
+            text: As a bicycle rider
+            resources:
+                -   href: https://www.nhtsa.gov/bicycle-safety/learn-bike-safely
+                    text: Biking Safely
+                    type: website w/ video
+        -   requirement: d
+            text: As a car or truck driver, including avoiding
+            resources:
+                -   href: https://www.nhtsa.gov/road-safety/teen-driving
+                    text: Teen Driving
+                    type: website w/ video
+            children:
+                -   text: (d)(1) Road rage
+                    resources:
+                        -   href: https://www.nhtsa.gov/risky-driving/speeding
+                            text: Speeding and Agressive Drivers
+                            type: website w/ video
+                -   text: |-
+                        (d)(2) Driving while fatigued, distracted, or under the
+                        influence of alcohol, drugs, or herbal supplements
+                    resources:
+                        -   href: https://www.nhtsa.gov/risky-driving/drowsy-driving
+                            text: Drowsy Driving
+                            type: website w/ video
+                        -   href: https://www.nhtsa.gov/campaign/distracted-driving
+                            text: Put the Phone Away or Pay
+                            type: website w/ video
+                        -   href: https://www.nhtsa.gov/campaign/drive-sober-or-get-pulled-over
+                            text: Drive Sober or Get Pulled Ove
+                            type: website w/ video
+                        -   href: https://www.nhtsa.gov/campaign/drive-high-dui
+                            text: Drive High, Get a DUI
+                            type: website w/ video
+        -   requirement: e
+            text: As a passenger in a friend's car or truck
             resources:
                 -   href: https://www.fmins.com/blog/how-to-be-a-better-passenger/
-                    text: Passenger Responsibilities for Safety
+                    text: Passenger Responsibilites for Safety
                     type: website
-        -   requirement: c
-            text: In a rideshare vehicle
+        -   requirement: f
+            text: As a passenger in a rideshare vehicle
             resources:
-                -   href: >-
-                        https://riskadvisory.ucsf.edu/tips-stay-safe-while-ridesharing
-                    text: Rideshare Safety Tips
-                    type: website
-                -   href: https://youtu.be/3ElQynt6rV4
-                    text: Ride-Sharing Safety
-                    type: video
-        -   requirement: d
-            text: On a bus
+                -   href: https://www.nhtsa.gov/ways-get-home-safely
+                    text: Ways To Get Home Safely
+                    type: website w/ video
+        -   requirement: g
+            text: As a passenger on a bus, subway, or train
             resources:
                 -   href: https://youtu.be/fbsDdX7auRo
                     text: Riding a Bus Safely
                     type: video
                 -   href: https://youtu.be/YiI8bnDwkcE
-                    text: How to Ride a Bus Safely
+                    text: How To Ride a Bus Safely
                     type: video
-        -   requirement: e
-            text: On a subway or train
-            resources:
                 -   href: https://youtu.be/5w2X_16tuK4
-                    text: How to Ride a Train Safely
+                    text: How To Ride a Train Safely
                     type: video
-        -   requirement: f
-            text: On a commercial airplane
+        -   requirement: h
+            text: As a passenger on a commercial airplane
             resources:
                 -   href: https://youtu.be/vsfudxcksHI
                     text: Air Travel Do Not Do's
                     type: video
 -   requirement: 9
-    text: '<b>Careers.</b> Do ONE of the following:'
+    text: '<b>Aquatics Safety.</b> Explain the following to your counselor:'
+    children:
+        -   requirement: a
+            text: |-
+                How Scouting America's Safe Swim Defense helps keep Scouts safe
+                during swimming activities and how they eliminate, reduce, or
+                manage risk
+            resources:
+                -   href: https://www.scouting.org/health-and-safety/gss/gss02
+                    text: Safe Swim Defense
+                    type: website
+        -   requirement: b
+            text: |-
+                How Scouting America's Safety Afloat helps keep Scouts safe
+                during boating activities and how they eliminate, reduce, or
+                manage risk
+            resources:
+                -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
+                    text: Safety Afloat
+                    type: website
+-   requirement: 10
+    text: |-
+        <b>Weather Safety.</b> Explain how to eliminate, reduce, or manage risks
+        associated with the following hazardous weather conditions:
+    children:
+        -   requirement: a
+            text: Extreme cold
+            resources:
+                -   href: https://www.weather.gov/safety/cold
+                    text: Extreme Cold
+                    type: website
+        -   requirement: b
+            text: Extreme heat
+            resources:
+                -   href: https://www.weather.gov/safety/heat
+                    text: Heat Safety
+                    type: website
+        -   requirement: c
+            text: Flooding
+            resources:
+                -   href: https://www.weather.gov/safety/flood-turn-around-dont-drown
+                    text: Turn Around Don't Drown®
+                    type: website w/ video
+        -   requirement: d
+            text: Lightning storms
+            resources:
+                -   href: https://www.weather.gov/safety/lightning-safety
+                    text: When Thunder Roars, Go Indoors
+                    type: website
+        -   requirement: e
+            text: Tornadoes
+            resources:
+                -   href: https://www.weather.gov/safety/tornado
+                    text: Tornado Safety
+                    type: website
+-   requirement: 11
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
@@ -334,12 +432,12 @@
                     type: video
         -   requirement: b
             text: |-
-                Explore how you could use knowledge and skills related to safety
-                to pursue a hobby, lifestyle, or service as a volunteer.
-                Research any training needed, expenses, and organizations that
-                promote or support it. Discuss with your counselor what
-                short-term and long-term goals you might have if you pursue
-                this.
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://youtu.be/SfFb2D-3H2s
                     text: Volunteers in Mountain Rescue
@@ -347,7 +445,6 @@
                 -   href: https://youtu.be/ZlgAJHEWmeg
                     text: Safety Tips for Serving as Park Volunteer
                     type: video
-                -   href: >-
-                        https://www.iloveit.net/passion/safety-as-a-passion-and-hobby/
+                -   href: https://www.iloveit.net/passion/safety-as-a-passion-and-hobby/
                     text: Safety as a Passion
                     type: website

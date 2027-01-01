@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 457, hash b31547cd5df6
+# AUTO: Generated from Scouting America API version 457, hash c7baf8d9ca78
 -   text: |-
         <i><b>NOTE:</b> You will need access to a car or truck and its owner's
         manual to meet some requirements for this merit badge. If you do not
@@ -77,10 +77,10 @@
             text: |-
                 Find out the requirements for your state's emissions and safety
                 inspections (as applicable), including how often a vehicle needs
-                to be inspected.
+                to be inspected. Discuss these requirements with your counselor.
             resources:
                 -   href: https://youtu.be/Ek-WN2dgjLQ
-                    text: Tips on How to Pass State Inspection
+                    text: Tips on How To Pass State Inspection
                     type: video
         -   requirement: h
             text: |-
@@ -468,17 +468,20 @@
                 Determine the value of three different vehicles you are
                 interested in purchasing. One must be new and one must be used;
                 the third vehicle can be new or used. For each vehicle, find out
-                the requirements and cost of automobile insurance to include
+                the requirements and cost of automobile insurance including
                 basic liability and options for collision, comprehensive,
-                towing, and rental car. Using the three vehicles you chose and
-                with your counselor's assistance, complete the
-                operation/maintenance chart provided in the <em>Automotive
-                Maintenance</em> merit badge pamphlet. Use this information to
-                determine the operating cost per mile for each vehicle, and
-                discuss what you learn with your counselor.
+                towing, and rental car coverage. Using the three vehicles you
+                chose and with your counselor's assistance, complete the
+                operation/maintenance chart linked in the Automotive Maintenance
+                merit badge. Use this information to determine the operating
+                cost per mile for each vehicle, and discuss what you learn with
+                your counselor.
             resources:
                 -   href: https://youtu.be/DW6CbYMz2uM
-                    text: How to Negotiate and Buy a Used Car
+                    text: How To Negotiate and Buy a Used Car
+                    type: video
+                -   href: https://youtu.be/8vavYQiSWcI
+                    text: Buying a New Car From a Dealer
                     type: video
         -   requirement: b
             text: |-
@@ -510,18 +513,40 @@
                     text: How to Change Your Oil
                     type: website
 -   requirement: 12
-    text: |-
-        Find out about three career opportunities in the automotive industry.
-        Pick one and find out the education, training, and experience required
-        for this profession. Discuss this with your counselor, and explain why
-        this profession might interest you.
-    resources:
-        -   href: https://www.wyotech.edu/automotive/jobs-in-the-automotive-industry/
-            text: 10 Exciting &amp; Rewarding Jobs in the Automotive Industry
-            type: website
-        -   href: https://youtu.be/BgN-1cQzbRM
-            text: 'Automotive Jobs: The Highest Paying Ones'
-            type: video
-        -   href: https://youtu.be/XUmrIRsa3AE
-            text: Best Careers in the Automotive Industry
-            type: video
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://www.wyotech.edu/automotive/jobs-in-the-automotive-industry/
+                    text: |-
+                        10 Exciting &amp; Rewarding Jobs in the Automotive
+                        Industry
+                    type: website
+                -   href: https://youtu.be/BgN-1cQzbRM
+                    text: 'Automotive Jobs: The Highest Paying Ones'
+                    type: video
+                -   href: https://youtu.be/XUmrIRsa3AE
+                    text: Best Careers in the Automotive Industry
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/qBEbYoS9AH8
+                    text: How You Can Learn To Build Your Own Project Car
+                    type: video

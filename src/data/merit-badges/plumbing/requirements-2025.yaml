@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 449, hash b1d8160306b5
+# AUTO: Generated from Scouting America API version 449, hash 9aa46170031d
 -   requirement: 1
     text: 'Do the following:'
     children:
@@ -134,3 +134,41 @@
         -   href: https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm
             text: Plumbers, Pipefitters, and Steamfitters
             type: website
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/vIr4tUV9YNk
+                    text: |-
+                        Plumbing Jobs Explained: From Odd Jobs to Owning a Small
+                        Business
+                    type: video
+                -   href: https://www.bls.gov/ooh/construction-and-extraction/plumbers-pipefitters-and-steamfitters.htm
+                    text: Plumbers, Pipefitters, and Steamfitters
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://betterhousekeeper.com/2026/02/03/diy-plumbing-vs-hiring-a-local-plumber-pros-cons-and-when-to-pick-up-the-wrench-or-the-phone/
+                    text: |-
+                        DIY Plumbing vs Hiring a Local Plumber: Pros &amp; Cons
+                        and When To Pick Up the Wrench or the Phone
+                    type: website
+                -   href: https://youtu.be/Zly3oXmHldU
+                    text: Volunteer Plumbers Helping Farmers in Need
+                    type: video

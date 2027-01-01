@@ -1,4 +1,3 @@
-# Requirement 5b's list items have inconsistent trailing punctuation.
 -   text: |-
         <i><b>NOTE:</b> Scouts must remember to follow the Leave No Trace Seven
         Principles and the Outdoor Code while on field trips and when collecting
@@ -73,8 +72,7 @@
                 -   href: https://youtu.be/81edC7KdOCc
                     text: Why You Should Stomp Every Spotted Lanternfly
                     type: video
-                -   href: >-
-                        https://www.bhg.com/gardening/pests/insects-diseases-weeds/tree-disease-photos/
+                -   href: https://www.bhg.com/gardening/pests/insects-diseases-weeds/tree-disease-photos/
                     text: |-
                         10 Pictures of Tree Diseases and Pests to Help You Spot
                         Problems
@@ -166,7 +164,8 @@
                 Visit a managed public or private forest area with the manager
                 or a forester who is familiar with it. Write a brief report
                 describing the type of forest, the management objectives, and
-                the forestry techniques used to achieve the objectives.
+                the forestry techniques used to achieve the objectives. Share
+                and discuss your report with your counselor.
             resources:
                 -   href: https://youtu.be/1iTvc_8AFVc
                     text: International Paper Managed Forest Tour
@@ -175,7 +174,8 @@
             text: |-
                 With a knowledgeable individual, visit a current or past logging
                 operation or wood-using manufacturing plant. Write a brief
-                report describing the following:
+                report describing the following, and share and discuss it with
+                your counselor:
             resources:
                 -   href: https://youtu.be/OBlcDZxHKXY
                     text: 'A Possible Virtual Tour: Big Logging Equipment in Action'
@@ -209,9 +209,10 @@
                 Take part in a forest-fire prevention campaign in cooperation
                 with your local fire warden, state wildfire agency, forester, or
                 counselor. Write a brief report describing the campaign, how it
-                will help prevent wildfires, and your part in it.
+                will help prevent wildfires, and your part in it. Share and
+                discuss your report with your counselor.
             resources:
-                -   href: https://youtu.be/vL_syp1ZScM
+                -   href: https://youtu.be/vL_syp1ZScM?
                     text: Your Home Can Survive a Wildfire
                     type: video
 -   requirement: 6
@@ -252,8 +253,7 @@
                 -   href: https://youtu.be/0o6ezu_h6iE
                     text: How Decades of Stopping Forest Fires Made Them Worse
                     type: video
-                -   href: >-
-                        https://news.maryland.gov/dnr/2025/08/12/how-too-many-deer-are-harming-marylands-forests/
+                -   href: https://news.maryland.gov/dnr/2025/08/12/how-too-many-deer-are-harming-marylands-forests/
                     text: How too Many Deer are Affecting Maryland's Forests
                     type: website
                 -   href: https://youtu.be/vR30qlK0-Cw
@@ -286,17 +286,37 @@
                     text: 'Fire: Be Safe by Doing the Following'
                     type: website
 -   requirement: 8
-    text: |-
-        Visit one or more local foresters and write a brief report about the
-        person (or persons) OR write about a forester's occupation including the
-        education, qualifications, career opportunities, and duties related to
-        forestry.
-    resources:
-        -   href: https://www.environmentalscience.org/degree/forestry#
-            text: Forestry Degree Requirements
-            type: website
-        -   href: https://youtu.be/NRloBRkwinc
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
             text: |-
-                How to Become a Forester - Forestry Jobs, Forest Ecology, and
-                Other Environmental Jobs!
-            type: video
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://www.environmentalscience.org/degree/forestry
+                    text: Forestry Degree Requirements
+                    type: website
+                -   href: https://youtu.be/NRloBRkwinc
+                    text: |-
+                        How To Become a Forester—Forestry Jobs, Forest Ecology,
+                        and Other Environmental Jobs!
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/-msT9zua9w0
+                    text: National Forest Association—Volunteer
+                    type: video

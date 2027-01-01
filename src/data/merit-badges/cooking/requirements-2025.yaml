@@ -1,9 +1,5 @@
-# AUTO: Generated from Scouting America API version 426, hash bae96ca3b082
-# AUTO: WARNING: Resources section is not wrapped in italics near "Using the MyPlate food guide or the current USDA n..."
-# AUTO: WARNING: Resources section is not on a new line near "Using the MyPlate food guide or the current USDA n..."
+# AUTO: Generated from Scouting America API version 426, hash 2234a66bf76e
 # AUTO: WARNING: Found "xls" resource type that probably should be xlsx
-# AUTO: WARNING: Resources section is not wrapped in italics near "Using the MyPlate food guide or the current USDA n..."
-# AUTO: WARNING: Resources section is not on a new line near "Using the MyPlate food guide or the current USDA n..."
 -   text: |-
         <i><b>NOTE:</b> Repeating Meals or Menus: The meals prepared for Cooking
         merit badge requirements 4, 5, and 6 will count only toward this merit
@@ -19,7 +15,7 @@
         summer camp should take into consideration foods that can be obtained at
         the camp commissary.</i>
 -   requirement: 1
-    text: '<strong>Health and safety.</strong> Do the following:'
+    text: '<strong>Health and Safety.</strong> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -72,8 +68,9 @@
         -   requirement: e
             text: |-
                 Discuss with your counselor why reading food labels is
-                important. Explain how to identify common allergens such as
-                peanuts, tree nuts, milk, eggs, wheat, soy, and shellfish.
+                important. Explain how to identify major allergen groups such as
+                milk, egg, fish, Crustacean shellfish, tree nuts, wheat,
+                peanuts, soybeans and sesame.
             resources:
                 -   href: https://youtu.be/R-o-83k8dP0
                     text: 10 Rules for Reading a Food Label
@@ -83,50 +80,74 @@
     children:
         -   requirement: a
             text: |-
-                Using the MyPlate food guide or the current USDA nutrition
-                model, give five examples for EACH of the following food groups,
-                the recommended number of daily servings, and the recommended
-                serving size:
+                Using the current USDA nutrition guidelines and accompanying
+                Daily Servings Guide, give five examples of foods in EACH of the
+                following groups. Identify recommended daily amounts appropriate
+                for your estimated caloric needs and give examples of serving
+                sizes for each group:
                 <div class="gap"></div>
                 (1) Fruits
                 <div class="gap"></div>
                 (2) Vegetables
                 <div class="gap"></div>
-                (3) Grains
+                (3) Whole Grains
                 <div class="gap"></div>
-                (4) Proteins
+                (4) Protein foods
                 <div class="gap"></div>
-                (5) Dairy
-        -   requirement: b
-            text: Explain why you should limit your intake of oils and sugars.
+                (5) Dairy, including appropriate fortified dairy alternatives
             resources:
+                -   href: https://www.realfood.gov/documents/DGA.pdf
+                    text: USDA Dietary Guidelines
+                    type: pdf
+                -   href: https://www.realfood.gov/documents/Daily%20Serving%20Sizes.pdf
+                    text: USDA Daily Servings Guide
+                    type: pdf
+                -   href: https://youtu.be/T77h5ddGIUY
+                    text: Healthy Eating Habits For Kids
+                    type: video
+        -   requirement: b
+            text: |-
+                Explain the role of dietary fats in a healthy eating pattern and
+                why you should limit saturated fat and added sugars. Explain the
+                difference between naturally occurring sugars and added sugars.
+            resources:
+                -   href: https://youtu.be/zIjziPo9OB0
+                    text: Which Fats Are Actually Good For You
+                    type: video
                 -   href: https://youtu.be/rvEVY6SCEUg
                     text: Tips for Limiting Sugar in Your Diet
                     type: video
         -   requirement: c
             text: |-
-                Track your daily level of activity and your daily caloric need
-                based on your activity for five days. Then, based on the MyPlate
-                food guide, discuss with your counselor an appropriate meal plan
-                for yourself for one day.
+                Record your daily physical activity for five days. Estimate your
+                daily caloric needs, taking into account your age, growth, and
+                activity level. Using the current USDA nutrition guidelines,
+                plan one day of meals and snacks for yourself. Discuss with your
+                counselor how your plan meets your nutritional needs.
+            resources:
+                -   href: https://www.nal.usda.gov/human-nutrition-and-food-safety/dri-calculator
+                    text: Dietary Reference Intakes (An Estimator)
+                    type: website
+                -   href: https://nutriadmin.com/blog/how-to-make-a-meal-plan/
+                    text: How To Make a Meal Plan
+                    type: website
         -   requirement: d
             text: |-
-                Discuss your current eating habits with your counselor and what
-                you can do to eat healthier, based on the MyPlate food guide.
-            resources:
-                -   href: https://www.myplate.gov/myplate-tip-sheets
-                    text: Healthy Eating Tip Sheets
-                    type: website
+                Discuss your current eating habits with your counselor. Identify
+                changes you could make to better follow the current USDA
+                nutrition guidelines, taking into account any special dietary
+                needs, such as food allergies.
         -   requirement: e
             text: |-
-                Discuss the following food label terms: calorie, fat, saturated
-                fat, trans fat, cholesterol, sodium, carbohydrate, dietary
-                fiber, sugar, and protein. Explain how to calculate total
-                carbohydrates and nutritional values for two servings, based on
-                the serving size specified on the label.
+                Discuss the following food label terms with your counselor:
+                calorie, total fat, saturated fat, trans fat, cholesterol,
+                sodium, total carbohydrate, dietary fiber, total sugars, added
+                sugars, and protein. Using a food label, explain how to
+                calculate the calories and amounts of these nutrients in two
+                servings based on the serving size listed.
             resources:
                 -   href: https://youtu.be/76g2wabvA-w
-                    text: How to Read Food Labels
+                    text: How To Read Food Labels
                     type: video
 -   requirement: 3
     text: '<strong>Cooking Basics.</strong> Do the following:'
@@ -189,20 +210,27 @@
     children:
         -   requirement: a
             text: |-
-                Using the MyPlate food guide or the current USDA nutrition
-                model, plan menus for three full days of meals (three
-                breakfasts, three lunches, and three dinners) plus one dessert.
-                Your menus should include enough to feed yourself and at least
-                one adult, keeping in mind any special needs (such as food
-                allergies) and how you keep your foods safe and free from
-                cross-contamination. List the equipment and utensils needed to
-                prepare and serve these meals.
+                Using the current USDA nutrition guidelines, plan menus for
+                three full days of meals (three breakfasts, three lunches, and
+                three dinners) plus one dessert. Your menus should include
+                enough to feed yourself and at least one adult, keeping in mind
+                any special needs (such as food allergies) and how you keep your
+                foods safe and free from cross-contamination. List the equipment
+                and utensils needed to prepare and serve these meals.
+            resources:
+                -   href: https://doh.wa.gov/you-and-your-family/food-safety/food-safety-videos-clean-separate-cook-chill
+                    text: 'Food Safety Videos: Clean, Separate, Cook, Chill'
+                    type: website w/ video
         -   requirement: b
             text: |-
                 Find recipes for each meal. Create a shopping list for your
                 meals showing the amount of food needed to prepare for the
                 number of people you will serve. Determine the cost for each
                 meal.
+            resources:
+                -   href: https://youtu.be/XQXzgPfvUcg
+                    text: How To Make a Shopping List
+                    type: video
         -   requirement: c
             text: |-
                 Share and discuss your meal plan and shopping list with your
@@ -235,16 +263,15 @@
     children:
         -   requirement: a
             text: |-
-                Using the MyPlate food guide or the current USDA nutrition
-                model, plan a menu that includes four meals, one snack, and one
-                dessert for your patrol (or a similar size group of up to eight
-                youth, including you) on a camping trip. These four meals must
-                include two breakfasts, one lunch, and one dinner. Additionally,
-                you must plan one snack and one dessert. Your menus should
-                include enough food for each person, keeping in mind any special
-                needs (such as food allergies) and how you keep your foods safe
-                and free from cross-contamination. List the equipment and
-                utensils needed to prepare and serve these meals.
+                Using the current USDA nutrition guidelines, plan a menu for a
+                camping trip that includes two breakfasts, one lunch, one
+                dinner, one snack, and one dessert for your patrol or a similar
+                group of up to eight youth, including you. Explain how your menu
+                meets the group's nutritional needs for the planned activities.
+                Include enough food for each person, taking into account any
+                special dietary needs, such as food allergies. Explain how you
+                will keep food safe and prevent cross-contamination. List the
+                equipment and utensils needed to prepare and serve these meals.
             resources:
                 -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Cooking/Blank_Menu_Template.xlsx
                     text: Meal Planner
@@ -317,13 +344,14 @@
     children:
         -   requirement: a
             text: |-
-                Using the MyPlate food guide or the current USDA nutrition
-                model, plan a day of meals for trail hiking or backpacking that
-                includes one breakfast, one lunch, one dinner, and one snack.
-                These meals must consider weight, not require refrigeration and
-                are to be consumed by three to five people (including you). List
-                the equipment and utensils needed to prepare and serve these
-                meals.
+                Using the current USDA nutrition guidelines, plan one breakfast,
+                one lunch, one dinner, and one snack for three to five people,
+                including you, for a day of trail hiking or backpacking. Explain
+                how your menu meets the group's nutritional needs for the
+                planned activity. Select foods that do not require
+                refrigeration, considering their weight and any special dietary
+                needs, such as food allergies. List the equipment and utensils
+                needed to prepare and serve these meals.
             resources:
                 -   href: https://youtu.be/r7hQE1zp0uk
                     text: Repackaging Food for Backpacking
@@ -376,43 +404,37 @@
     children:
         -   requirement: a
             text: |-
-                Identify three career opportunities that would use skills and
-                knowledge in cooking. Pick one and research the training,
-                education, certification requirements, experience, and expenses
-                associated with entering the field. Research the prospects for
-                employment, starting salary, advancement opportunities and
-                career goals associated with this career. Discuss what you
-                learned with your counselor and whether you might be interested
-                in this career.
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permissionan internet —or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
                 -   href: https://www.escoffier.edu/blog/culinary-pastry-careers/13-great-careers-in-the-food-industry/
                     text: 13 Careers in the Food Industry
                     type: website
                 -   href: https://youtu.be/yZ966pNSB0w
-                    text: |-
-                        Exploring Culinary Career Paths: Popular Specializations
-                        and Opportunities
+                    text: Exploring Culinary Career Paths
                     type: video
                 -   href: https://youtu.be/wIfmCuKRIk8
-                    text: How to Become a Chocolatier
+                    text: How To Become a Chocolatier
                     type: video
         -   requirement: b
             text: |-
-                Identify how you might use the skills and knowledge in cooking
-                to pursue a personal hobby or healthy lifestyle. Research the
-                additional training required, expenses, and affiliation with
-                organizations that would help you maximize the enjoyment and
-                benefit you might gain from it. Discuss what you learned with
-                your counselor and share what short-term and long-term goals you
-                might have if you pursued this.
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://www.health.harvard.edu/blog/sharpen-cooking-skills-improve-diet-even-social-life-2017030311204
-                    text: |-
-                        Sharpen Your Cooking Skills and Improve Your Diet (and
-                        Even Your Social Life)
+                    text: Sharpen Your Cooking Skills and Improve Your Diet
                     type: website
                 -   href: https://sometimes-homemade.com/cooking-hobbies/
-                    text: |-
-                        70 Cooking Hobbies: Discover Delicious Culinary
-                        Adventures
+                    text: 70 Cooking Hobbies
                     type: website

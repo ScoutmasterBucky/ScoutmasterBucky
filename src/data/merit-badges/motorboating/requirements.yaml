@@ -1,11 +1,12 @@
+# AUTO: WARNING: Resources section is not on a new line near "Discuss the common types of anchors used in motorb..."
 -   requirement: 1
     text: 'Do the following:'
     children:
         -   requirement: a
             text: |-
                 Discuss with your counselor the following hazards you might
-                encounter while motorboating: flammable fuel; carbon monoxide;
-                propellers; collisions; falls overboard; capsize; or running
+                encounter while motorboating: flammable fuel, carbon monoxide,
+                propellers, collisions, falls overboard, capsizing, or running
                 aground. Explain what you should do to anticipate, prevent,
                 mitigate, and respond to these hazards.
             resources:
@@ -13,7 +14,7 @@
                     text: Running Aground Prevention and Response
                     type: video
                 -   href: https://youtu.be/gaZQc_trnCs
-                    text: 'Towsport Tips #4 Carbon Monoxide'
+                    text: Carbon Monoxide
                     type: video
                 -   href: https://youtu.be/TVD0LxihhR8
                     text: Collision Avoidance Rules
@@ -43,8 +44,9 @@
                     type: website
         -   requirement: c
             text: |-
-                Discuss the Scouting America Safety Afloat policy. Tell how it
-                applies to motorboating activities.
+                Discuss the Scouting America Safety Afloat policy with your
+                counselor, explaining the meaning of each point and how it
+                applies to motorboating activities, and promise to follow it.
             resources:
                 -   href: https://www.scouting.org/health-and-safety/safety-moments/safety-afloat/
                     text: Safety Afloat
@@ -123,25 +125,22 @@
     children:
         -   requirement: a
             text: |-
-                Review how each item of the Scouting America Safety Afloat
-                policy applies, including checking the weather prior to and
-                during time on the water, confirming all required equipment is
-                present and functional, and following a float plan.
-        -   requirement: b
-            text: |-
                 Explain the rules or laws that apply to recreational boating in
                 your area or state. Have a permit to operate a motorboat, if
                 required by the laws of your state. Discuss how you would find
                 information regarding the boating laws in different states.
             resources:
-                -   href: https://www.discoverboating.com/ownership/safety/boating-rules-and-regulations-by-state
-                    text: Boating Rules and Regulations by State
+                -   href: https://www.mycg.uscg.mil/News/Article/4487038/make-sure-youre-safe-on-the-water/
+                    text: Make Sure You're Safe On The Water
                     type: website
-        -   requirement: c
+        -   requirement: b
             text: |-
                 Discuss how hazards of weather and heavy water conditions can
                 affect safety and performance in motorboating.
             resources:
+                -   href: https://www.discoverboating.com/ownership/safety/boating-rules-and-regulations-by-state
+                    text: Boating Rules and Regulations by State
+                    type: website
                 -   href: https://youtu.be/pigz13CeesU
                     text: Foul Weather Boating
                     type: video
@@ -151,11 +150,7 @@
                 -   href: https://youtu.be/6_Q_1_jyHuY
                     text: Operation in Restricted Visibility
                     type: video
-        -   requirement: d
-            text: |-
-                Promise that you will follow Scouting America Safety Afloat
-                guidelines. Explain the meaning of each point.
-        -   requirement: e
+        -   requirement: c
             text: |-
                 Explain and show the correct use of equipment required by both
                 state and federal regulations to be carried aboard a motorboat.
@@ -165,7 +160,7 @@
                         Coast Guard Requirements: What Items You Must Have in
                         Your Boat (ID, Tools, etc)
                     type: video
-        -   requirement: f
+        -   requirement: d
             text: |-
                 Explain federal and state rules for a ventilation system, and
                 tell why these rules are required.
@@ -173,23 +168,16 @@
                 -   href: https://youtu.be/XlhfoJt_m0U
                     text: Ventilation Systems
                     type: video
-        -   requirement: g
+        -   requirement: e
             text: |-
                 Explain the use of lights (sight signals) and sound signals on
                 motorboats.
-            resources:
-                -   href: https://youtu.be/fbyeg5y_qPE
-                    text: Navigation Light Equipment
-                    type: video
-        -   requirement: h
+        -   requirement: f
             text: |-
                 Discuss the common types of anchors used in motorboating and
                 under what conditions each would be preferred. Explain proper
                 anchoring techniques.
             resources:
-                -   href: https://youtu.be/Iv3_8a7N_aE
-                    text: Anchoring
-                    type: video
                 -   href: https://youtu.be/tK_d6wYEsP4
                     text: Anchoring Tips
                     type: video
@@ -271,3 +259,36 @@
                 -   href: https://youtu.be/pEWcxx8998U
                     text: How To Tie the Anchor Bend Knot | Boating Knots
                     type: video
+-   requirement: 6
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://www.usmma.edu
+                    text: Merchant Marine Academy
+                    type: website
+                -   href: https://www.bls.gov/OOH/transportation-and-material-moving/water-transportation-occupations.htm
+                    text: Water Transportation Occupations
+                    type: website w/ video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://boatersknowledge.com/why-boating-is-more-than-a-hobby-its-a-lifestyle/
+                    text: Why Boating Is More Than a Hobby—It's a Lifestyle
+                    type: website

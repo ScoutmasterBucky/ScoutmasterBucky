@@ -1,5 +1,14 @@
+# AUTO: WARNING: Resources section is not wrapped in italics near "<b>Overnight Trek.</b> Make a written plan for an ..."
+# AUTO: WARNING: Resources section is not on a new line near "<b>Overnight Trek.</b> Make a written plan for an ..."
+# AUTO: WARNING: Found URL ending with ".pdf" near "Patrol Duty Roster..." with resource type "website". This should be "pdf".
+# AUTO: WARNING: Resources section is not wrapped in italics near "Prepare a list of clothing you would need for over..."
+# AUTO: WARNING: Resources section is not on a new line near "Prepare a list of clothing you would need for over..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "Camp for at least 20 nights at designated Scouting..."
+# AUTO: WARNING: Resources section is not on a new line near "Camp for at least 20 nights at designated Scouting..."
+# AUTO: WARNING: Resources section is not wrapped in italics near "Take a nonmotorized bike trip of at least 15 miles..."
+# AUTO: WARNING: Resources section is not on a new line near "Take a nonmotorized bike trip of at least 15 miles..."
 -   requirement: 1
-    text: 'Do the following:'
+    text: '<b>Camping Hazards.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -44,11 +53,15 @@
                 -   href: https://www.weather.gov/safety/heat-illness
                     text: Types of Heat Reactions
                     type: website
+                -   href: https://www.webmd.com/allergies/ss/slideshow-bad-bugs
+                    text: Bad Bugs and Their Bites
+                    type: website
 -   requirement: 2
     text: |-
-        Learn the Leave No Trace Seven Principles and the Outdoor Code, and
-        explain what they mean. Write a personal and group plan for implementing
-        these principles on your next outing.
+        <b>LNT and Outdoor Code Planning.</b> Learn the Leave No Trace Seven
+        Principles and the Outdoor Code, and explain what they mean. Write a
+        personal and group plan for implementing these principles on your next
+        outing.
     resources:
         -   href: https://youtu.be/Rpq01rO9ZR0
             text: Principles of LNT
@@ -61,11 +74,12 @@
             type: pdf
 -   requirement: 3
     text: |-
-        Make a written plan for an overnight trek and show how to get to your
-        camping spot by using a topographical map and one of the following:
+        <b>Overnight Trek.</b> Make a written plan for an overnight trek and
+        show how to get to your camping spot by using a topographical map and
+        one of the following:
     resources:
-        -   href: https://www.youtube.com/watch?v=CoVcRxza8nI&t=45s
-            text: How to Read a Topographic Map
+        -   href: https://youtu.be/CoVcRxza8nI
+            text: How To Read a Topographic Map
             type: video
         -   href: https://filestore.scouting.org/filestore/boyscouts/pdf/512-505-2016-Scout-Planning-Worksheet.pdf
             text: Scouting America Planning Worksheet
@@ -90,25 +104,33 @@
                     text: How to Use a Smartphone as a GPS
                     type: website
 -   requirement: 4
-    text: 'Do the following:'
+    text: '<b>Duty Roster and Preparation Support.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
                 Make a duty roster showing how your patrol is organized for an
                 actual overnight campout. List assignments for each member.
+            resources:
+                -   href: https://troopleader.scouting.org/wp-content/uploads/sites/5/2018/03/Fillable-Duty-Roster.pdf
+                    text: Patrol Duty Roster
+                    type: pdf
         -   requirement: b
             text: |-
                 Help a Scout patrol or a Webelos Scout unit in your area prepare
                 for an actual campout, including creating the duty roster, menu
                 planning, equipment needs, general planning, and setting up
                 camp.
+            resources:
+                -   href: https://troopleader.scouting.org/general-troop-information/camping-equipment/
+                    text: Camping Trip Planning
+                    type: website
 -   requirement: 5
-    text: 'Do the following:'
+    text: '<b>Camping Clothing &amp; Equipment.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
                 Prepare a list of clothing you would need for overnight campouts
-                in both warm and cold weather. Explain the term "layering."
+                in both warm and cold weather. Explain the term "layering".
             resources:
                 -   href: https://scoutlife.org/outdoors/outdoorarticles/6981/checklist-for-a-basic-cold-weather-outing/
                     text: Cold Weather Gear
@@ -116,6 +138,9 @@
                 -   href: https://scoutlife.org/outdoors/outdoorarticles/6992/checklist-for-a-basic-warm-weather-outing/
                     text: Warm Weather Gear
                     type: website
+                -   href: https://youtu.be/W8AjrLz_I4o
+                    text: Basics of Layering
+                    type: video
         -   requirement: b
             text: |-
                 Discuss footwear for different kinds of weather and how the
@@ -151,7 +176,9 @@
                 inspection. Be correctly clothed and equipped for an overnight
                 campout.
 -   requirement: 6
-    text: 'Do the following:'
+    text: |-
+        <b>Tents, Sanitation, Backpacks &amp; Sleeping Bags.</b> Do the
+        following:
     children:
         -   requirement: a
             text: |-
@@ -194,7 +221,7 @@
                 Discuss the advantages and disadvantages of each.
             resources:
                 -   href: https://youtu.be/LI1va-97f4w
-                    text: How to Choose a Backpack
+                    text: How To Choose a Backpack
                     type: video
         -   requirement: e
             text: |-
@@ -217,8 +244,8 @@
                     type: video
 -   requirement: 7
     text: |-
-        Prepare for an overnight campout with your patrol by doing the
-        following:
+        <b>Overnight Campout Preparation.</b> Prepare for an overnight campout
+        with your patrol by doing the following:
     children:
         -   requirement: a
             text: |-
@@ -236,7 +263,7 @@
                     text: How to Pack a Backpack for Easy Access and Comfort
                     type: video
 -   requirement: 8
-    text: 'Do the following:'
+    text: '<b>Camp Cooking.</b> Do the following:'
     children:
         -   requirement: a
             text: 'Explain the safety procedures for:'
@@ -283,7 +310,9 @@
                 planned for requirement 8(c). At least one of those meals must
                 be a trail meal requiring the use of a lightweight stove.
 -   requirement: 9
-    text: 'Show experience in camping by doing the following:'
+    text: |-
+        <b>Camp Experience.</b> Show experience in camping by doing the
+        following:
     children:
         -   requirement: a
             text: |-
@@ -292,12 +321,61 @@
                 consecutive nights may be applied toward this requirement. Two
                 nights may be counted toward the total for each additional
                 long-term camping trip. Each night must be spent either under
-                the sky, in a tent you have pitched yourself (if a tent is
-                provided and already set up, you do not need to pitch your own),
-                in a hammock that is safely strung outdoors, in a lean-to, or
-                other three-sided shelter with an open front. Nights spent in
-                indoor lock-in events, cabin camping, hotel stays, or other
-                covered accommodations do not count toward the 20 nights.
+                the sky, in a natural wilderness survival shelter, in a tent you
+                have pitched yourself (if a tent is provided and already set up,
+                you do not need to pitch your own), in a hammock that is safely
+                strung outdoors, in a lean-to, or other three-sided shelter with
+                an open front. Nights spent in indoor lock-in events, cabin
+                camping, hotel stays, other covered accommodations, vehicles, or
+                trailers of any type do not count toward the 20 nights.
+                <div class="gap"></div>
+                <i><b>NOTE:</b> In your Scouts BSA Handbook or Scoutbook, add
+                date and any details for each camping event.</i>
+            resources:
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Camping/Camping%20Log.pdf
+                    text: Camping Log
+                    type: pdf
+            children:
+                -   requirement: 1
+                    text: Night 1
+                -   requirement: 2
+                    text: Night 2
+                -   requirement: 3
+                    text: Night 3
+                -   requirement: 4
+                    text: Night 4
+                -   requirement: 5
+                    text: Night 5
+                -   requirement: 6
+                    text: Night 6
+                -   requirement: 7
+                    text: Night 7
+                -   requirement: 8
+                    text: Night 8
+                -   requirement: 9
+                    text: Night 9
+                -   requirement: 10
+                    text: Night 10
+                -   requirement: 11
+                    text: Night 11
+                -   requirement: 12
+                    text: Night 12
+                -   requirement: 13
+                    text: Night 13
+                -   requirement: 14
+                    text: Night 14
+                -   requirement: 15
+                    text: Night 15
+                -   requirement: 16
+                    text: Night 16
+                -   requirement: 17
+                    text: Night 17
+                -   requirement: 18
+                    text: Night 18
+                -   requirement: 19
+                    text: Night 19
+                -   requirement: 20
+                    text: Night 20
         -   requirement: b
             text: |-
                 On any of these camping experiences, you must do TWO of the
@@ -314,16 +392,16 @@
                             type: video
                 -   requirement: 2
                     text: |-
-                        Backpack, snowshoe, or cross-country ski for at least 4
-                        miles.
+                        Backpack, snowshoe, or cross-country ski for at least
+                        four miles.
                     resources:
                         -   href: https://youtu.be/bIylS8VFGcg
                             text: Learn to Snowshoe
                             type: video
                 -   requirement: 3
                     text: |-
-                        Take a bike trip of at least 15 miles or at least four
-                        hours.
+                        Take a nonmotorized bike trip of at least 15 miles or at
+                        least four hours.
                     resources:
                         -   href: https://youtu.be/eC-XDuniSco
                             text: What I Wish I Knew Before Bikepacking
@@ -331,7 +409,7 @@
                 -   requirement: 4
                     text: |-
                         Take a nonmotorized trip on the water of at least four
-                        hours or 5 miles.
+                        hours or five miles.
                     resources:
                         -   href: https://youtu.be/F8vjVVCf9YI
                             text: Canoeing With LNT
@@ -351,7 +429,7 @@
         -   requirement: c
             text: |-
                 On any of these camping experiences, perform a conservation
-                project approved by the landowner or land managing agency. This
+                project approved by the landowner or land-managing agency. This
                 can be done alone or with others.
             resources:
                 -   href: https://www.scouting.org/wp-content/uploads/2019/01/Conservation-Project-Planning-Checklist.pdf
@@ -359,7 +437,8 @@
                     type: pdf
 -   requirement: 10
     text: |-
-        Discuss how the things you did to earn this badge have taught you about
-        personal health and safety, survival, public health, conservation, and
-        good citizenship. In your discussion, tell how Scout spirit and the
-        Scout Oath and Scout Law apply to camping and outdoor ethics.
+        <b>Discussion of Learning.</b> Discuss how the things you did to earn
+        this badge have taught you about personal health and safety, survival,
+        public health, conservation, and good citizenship. In your discussion,
+        tell how Scout spirit and the Scout Oath and Scout Law apply to camping
+        and outdoor ethics.

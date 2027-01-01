@@ -5,6 +5,7 @@ import { parseArgs } from 'node:util';
 import { parseHTML } from 'linkedom';
 import { join, dirname } from 'path';
 import { dump } from 'js-yaml';
+import { sortSiblings } from './src/utils/requirement-order.ts';
 
 const textReplacements: { match: RegExp; updated: string }[] = [
     {
@@ -114,6 +115,12 @@ async function main() {
     }
 }
 
+// A requirement already added to the result, so its children can find it.
+interface PlacedRequirement {
+    requirement: any;
+    depth: number;
+}
+
 export class ProcessingFile {
     comments: string[] = [];
 
@@ -128,7 +135,7 @@ export class ProcessingFile {
     }
 
     warn(message: string) {
-        message = message.replace('\n', ' ');
+        message = message.replace(/[\r\n]+/g, ' ');
         console.warn(`${this.filePath}: ${message}`);
         this.addAutoComment(`WARNING: ${message}`);
     }
@@ -160,7 +167,7 @@ export function removeEmptyLinks(root: ParentNode) {
     }
 }
 
-async function processHtmlFile(filePath: string) {
+export async function processHtmlFile(filePath: string) {
     const processingFile = new ProcessingFile(filePath);
     const result: any[] = [];
     await readFile(join(dirname(filePath), 'requirements.yaml'), 'utf-8')
@@ -170,10 +177,17 @@ async function processHtmlFile(filePath: string) {
     const htmlContent = await readFile(filePath, 'utf-8');
     const { document } = parseHTML(htmlContent);
     removeEmptyLinks(document);
+    const placedById = new Map<string, PlacedRequirement>();
 
-    for (const child of document.documentElement.children) {
+    // An empty or plain text file has no root element
+    for (const child of document.documentElement?.children ?? []) {
         // Depth of 1 indicates the inside of the array
-        processRequirement(processingFile, result, 1, child);
+        processRequirement(processingFile, result, 1, child, placedById);
+    }
+
+    // A page without requirements must not replace good ones
+    if (!result.length) {
+        throw new Error(`No requirements found in ${filePath}`);
     }
 
     return processingFile.getComments() + requirementsYamlBody(result);
@@ -184,7 +198,8 @@ function processRequirement(
     processingFile: ProcessingFile,
     dest: any[],
     depth: number,
-    requirement: Element
+    requirement: Element,
+    placedById: Map<string, PlacedRequirement>
 ) {
     if (!requirement.classList.contains('mb-requirement-item')) {
         console.error(requirement.outerHTML);
@@ -195,7 +210,20 @@ function processRequirement(
         const parent = requirement.children[0];
 
         // There's only one element, so it is a simpler requirement.
-        processSingleRequirement(processingFile, dest, depth, parent);
+        const placed = processSingleRequirement(
+            processingFile,
+            dest,
+            depth,
+            parent
+        );
+
+        // The ID only matters if a misplaced child needs it
+        if (parent.matches('[class*="mb-requirement-id-"]')) {
+            placedById.set(getId('mb-requirement-id-', parent), {
+                requirement: placed,
+                depth,
+            });
+        }
     } else if (
         requirement.children[0].classList.contains('mb-requirement-parent') &&
         requirement.children[1].tagName === 'UL'
@@ -207,37 +235,47 @@ function processRequirement(
             depth,
             requirement.children[0]
         );
-        const parentId = getId('mb-requirement-id-', requirement.children[0]);
-        const requirementIdToDest = new Map<string, any>();
-        const requirementIdToDepth = new Map<string, number>();
-        requirementIdToDest.set(parentId, resultParent);
-        requirementIdToDepth.set(parentId, depth);
+        const topId = getId('mb-requirement-id-', requirement.children[0]);
+        const idsInThisItem = new Set([topId]);
+        placedById.set(topId, { requirement: resultParent, depth });
 
         for (const li of requirement.children[1].children) {
             if (li.tagName === 'LI') {
                 const parentId = getId('mb-parent-', li);
-                const dest = requirementIdToDest.get(parentId);
-                const destDepth = requirementIdToDepth.get(parentId)!;
+                const placedParent = placedById.get(parentId);
 
-                if (!dest) {
+                if (!placedParent?.requirement) {
                     throw new Error(
                         `Could not find parent requirement for ID ${parentId}`
                     );
                 }
 
-                if (!dest.children) {
-                    dest.children = [];
-                }
+                const parent = placedParent.requirement;
+                const childDepth = placedParent.depth + 2;
+                parent.children ??= [];
 
                 const child = processSingleRequirement(
                     processingFile,
-                    dest.children,
-                    destDepth + 2,
+                    parent.children,
+                    childDepth,
                     li
                 );
                 const childId = getId('mb-requirement-id-', li);
-                requirementIdToDest.set(childId, child);
-                requirementIdToDepth.set(childId, destDepth + 2);
+                placedById.set(childId, {
+                    requirement: child,
+                    depth: childDepth,
+                });
+                idsInThisItem.add(childId);
+
+                // Plant Science lists a Field Botany step under requirement 8.
+                // Its siblings are already placed, so put it in order. It stays
+                // last when it has no number or the numbers repeat.
+                if (child && !idsInThisItem.has(parentId)) {
+                    processingFile.warn(
+                        `Requirement "${child.requirement ?? 'note'}" was listed under the wrong top-level requirement and was moved to its parent. Check its position near "${child.text.substring(0, 50)}..."`
+                    );
+                    parent.children = sortByNumber(parent.children);
+                }
             } else {
                 console.error(li.outerHTML);
                 throw new Error('Expected LI element in UL');
@@ -247,6 +285,16 @@ function processRequirement(
         console.error(requirement.outerHTML);
         throw new Error('Element does not match expected structure');
     }
+}
+
+function sortByNumber(requirements: any[]): any[] {
+    const rows = requirements.map(item => ({
+        item,
+        listNumber: String(item.requirement ?? ''),
+        sortOrder: '',
+    }));
+
+    return sortSiblings(rows).map(row => row.item);
 }
 
 // Process an element for a single requirement's text.

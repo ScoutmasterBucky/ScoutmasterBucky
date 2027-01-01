@@ -1,5 +1,3 @@
-# AUTO: WARNING: Found resource type with extra whitespace or capitalization near "Anaphylactic Shock: Symptoms, Triggers, and Life-S...". This should be cleaned up from " video" to "video".
-# AUTO: WARNING: Found resource type with extra whitespace or capitalization near "First Aid for a Bee Sting...". This should be cleaned up from " video" to "video".
 # AUTO: WARNING: Found resource type with extra whitespace or capitalization near "Insect Anatomy...". This should be cleaned up from " video" to "video".
 # AUTO: WARNING: Found resource type with extra whitespace or capitalization near "Insects vs Arachnids...". This should be cleaned up from " video" to "video".
 # AUTO: WARNING: Found resource type with extra whitespace or capitalization near "Leave No Trace Basics...". This should be cleaned up from " video" to "video".
@@ -17,8 +15,6 @@
 # AUTO: WARNING: Found resource type with extra whitespace or capitalization near "Hundreds of Millions of Bees Mysteriously Dying...". This should be cleaned up from " video" to "video".
 # AUTO: WARNING: Resources section is not wrapped in italics near "Describe three alternatives to insecticides as a w..."
 # AUTO: WARNING: Resources section is not on a new line near "Describe three alternatives to insecticides as a w..."
-# AUTO: WARNING: Resources section is not wrapped in italics near "Identify three career opportunities that would use..."
-# AUTO: WARNING: Resources section is not on a new line near "Identify three career opportunities that would use..."
 -   text: |-
         <i><b>NOTE:</b> If collecting is permitted, do so ethically and
         sustainably. Collect sparingly, only taking what you need, and ensure
@@ -37,26 +33,24 @@
                 -   href: https://www.youtube.com/watch?v=-_c7225EkbA
                     text: Insects, Bites, and Stings
                     type: video
-                -   href: >-
-                        https://my.clevelandclinic.org/health/diseases/23362-fire-ant-bites
+                -   href: https://my.clevelandclinic.org/health/diseases/23362-fire-ant-bites
                     text: Fire Ant Bites
                     type: website
-                -   href: >-
-                        https://peskylittlecritters.com/are-there-risks-associated-with-keeping-honey-bees/
+                -   href: https://peskylittlecritters.com/are-there-risks-associated-with-keeping-honey-bees/
                     text: Are There Risks Associated With Keeping Honey Bees?
                     type: website
         -   requirement: b
             text: |-
                 Discuss the prevention of and treatment for health concerns that
                 could occur while working with ants and bees, including insect
-                bites and anaphylactic shock.
+                stings, bites, and anaphylactic shock.
             resources:
                 -   href: https://youtu.be/tIQGcVpAFvM
                     text: |-
-                        Anaphylactic Shock: Symptoms, Triggers, and Life-Saving
+                        Anaphylactic Shock: Symptoms, Triggers, and Lifesaving
                         First Aid Tips
                     type: video
-                -   href: https://www.youtube.com/watch?v=Adx9mKSoBNU
+                -   href: https://youtu.be/Adx9mKSoBNU
                     text: First Aid for a Bee Sting
                     type: video
 -   requirement: 2
@@ -191,8 +185,7 @@
                 -   href: https://genent.cals.ncsu.edu/bug-bytes/social-insects/
                     text: Social Insects
                     type: website
-                -   href: >-
-                        https://www.thoughtco.com/what-are-social-insects-1968157
+                -   href: https://www.thoughtco.com/what-are-social-insects-1968157
                     text: What Are Social Insects?
                     type: website
         -   requirement: b
@@ -250,8 +243,7 @@
                 -   href: https://youtu.be/Eelf07i3ESA
                     text: Why Are the Bees Dying?
                     type: video
-                -   href: >-
-                        https://www.epa.gov/pollinator-protection/colony-collapse-disorder
+                -   href: https://www.epa.gov/pollinator-protection/colony-collapse-disorder
                     text: Colony Collapse Disorder
                     type: website
         -   requirement: b
@@ -265,6 +257,25 @@
                     type: video
                 -   href: https://youtu.be/2ef83qy2R6I
                     text: 4 Ways Nuclear Techniques Help Feed the World
+                    type: video
+        -   requirement: c
+            text: |-
+                Discuss diseases transmitted by insects such as malaria, West
+                Nile, and Eastern equine encephalitis.
+            resources:
+                -   href: https://youtu.be/z7wdGy89T-E
+                    text: |-
+                        Rising Threat of Mosquito-Borne Illnesses—West Nile
+                        Virus &amp; Eastern Equine Encephalitis
+                    type: video
+                -   href: https://youtu.be/JnvIsbm-gIg
+                    text: Bitten! Mosquito-Borne Disease &amp; You
+                    type: video
+                -   href: https://youtu.be/6ZysQWpkHiY
+                    text: 5 Things You Need To Know About West Nile Virus
+                    type: video
+                -   href: https://youtu.be/vB1mf9UvZtc
+                    text: West Nile Virus, Eastern Equine Encephalitis
                     type: video
 -   requirement: 8
     text: '<b>Conservation.</b> Do the following:'
@@ -292,14 +303,15 @@
     children:
         -   requirement: a
             text: |-
-                Identify three career opportunities that would use skills and
-                knowledge in Insect Study. Pick one and research the training,
-                education, certification requirements, experience, and expenses
-                associated with entering the field. Research the prospects for
-                employment, starting salary, advancement opportunities and
-                career goals associated with this career. Discuss what you
-                learned with your counselor and whether you might be interested
-                in this career.
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
                 -   href: https://youtu.be/bz1QM5Y9aqk
                     text: Meet an Entomologist
@@ -309,13 +321,12 @@
                     type: video
         -   requirement: b
             text: |-
-                Identify how you might use the skills and knowledge in Insect
-                Study to pursue a personal hobby. Research the additional
-                training required, expenses, and affiliation with organizations
-                that would help you maximize the enjoyment and benefit you might
-                gain from it. Discuss what you learned with your counselor and
-                share what short-term and long-term goals you might have if you
-                pursued this.
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://youtube.com/shorts/WagGi28NJzY
                     text: Beekeeping 101—Quick Guide for Beginners

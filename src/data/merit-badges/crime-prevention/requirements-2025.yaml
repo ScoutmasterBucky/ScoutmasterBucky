@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 427, hash 69bc4e2905da
+# AUTO: Generated from Scouting America API version 427, hash 685b92e0d323
 -   requirement: 1
     text: '<b>Laws and Society.</b> Discuss the following with your counselor:'
     children:
@@ -167,17 +167,16 @@
                             type: video
         -   requirement: b
             text: |-
-                Conduct a security survey of a home, a neighborhood, a park, or
-                a camp building with adult supervision and following youth
-                protection guidelines using a security checklist in the
-                <em>Crime Prevention</em> merit badge pamphlet or one approved
-                by your counselor.
+                Using the security checklist linked in the Crime Prevention
+                merit badge or one approved by your counselor and with adult
+                supervision, conduct a security survey of a home or similar
+                building or a camp.
             resources:
                 -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Crime%20Prevention/Home%20Security%20Checklists%20%231%20%232.pdf
-                    text: 'Home Security Checklists # 1 and # 2'
+                    text: Home Security Checklists
                     type: pdf
-                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Crime%20Prevention/Camp%20Security%20Checklists%20%231%20%232%2001%202026.pdf
-                    text: 'Camp Security Checklists # 1 and # 2'
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Crime%20Prevention/Camp%20Security%20Checklists%20%23%201%20%232_Oct2026.pdf
+                    text: Camp Security Checklists
                     type: pdf
                 -   href: https://youtu.be/OJ3evO5eXEM
                     text: 12 Ways to Protect Your Home While You're Away
@@ -188,10 +187,10 @@
         -   requirement: c
             text: |-
                 Use information from your survey for requirement 4(b) and the
-                EDGE method to develop a lesson about how a family or Scouts can
-                protect themselves from crime. Review your teaching plan with
-                your counselor, then present your lesson to your family or to
-                Scouts.
+                Scouting EDGE method to develop a lesson about how a family or
+                Scouts can protect themselves from crime. Review your teaching
+                plan with your counselor, then present your lesson to your
+                family or to Scouts.
             resources:
                 -   href: https://www.scouting.org/wp-content/uploads/2019/01/Teaching-Edge-Method.pdf
                     text: The EDGE Method of Teaching
@@ -220,7 +219,7 @@
                     text: Retail Loss Prevention Techniques
                     type: video
 -   requirement: 6
-    text: '<b>Reporting Crime.</b> Discuss the following with your counselor:'
+    text: '<b>Reporting Crimes.</b> Discuss the following with your counselor:'
     children:
         -   requirement: a
             text: When and how to report a crime or an impending crime
@@ -288,9 +287,7 @@
                     text: How Gangs Affect Communities
                     type: website
 -   requirement: 8
-    text: |-
-        <b>Substance Use and Crime.</b> Discuss the following with your
-        counselor:
+    text: '<b>Drugs and Crime.</b> Discuss the following with your counselor:'
     children:
         -   requirement: a
             text: |-
@@ -404,20 +401,21 @@
                     type: video
 -   requirement: 10
     text: |-
-        <b>Interview.</b> With your parent or guardian's permission and your
-        counselor's approval, interview a law enforcement officer or a civil
-        servant about their work in crime prevention. Learn about how they chose
-        this career and about their duties. Discuss what you learned with your
-        counselor.
+        <b>Getting to Know Your Local Law Enforcement Team.</b> With your parent
+        or guardian's permission and your counselor's approval, interview a law
+        enforcement officer or a civil servant about their work in crime
+        prevention. Learn about how they chose this career and about their
+        duties. Discuss what you learned with your counselor.
 -   requirement: 11
     text: |-
-        <b>Careers.</b> Identify three career opportunities that would use
-        skills and knowledge in the field of crime prevention. Pick one and
-        research the training, education, certification requirements,
-        experience, and expenses associated with entering the field. Research
-        the prospects for employment, starting salary, advancement opportunities
-        and career goals associated with this career. Discuss what you learned
-        with your counselor and whether you might be interested in this career.
+        <b>Careers.</b> Explore careers related to crime prevention. Research
+        one career to learn about the training and education needed, costs, job
+        prospects, salary, job duties, and career advancement. Your research
+        methods may include—with your parent or guardian's
+        permission&amp;mddash;an internet or library search, an interview with a
+        professional in the field, or a visit to a location where people in this
+        career work. Discuss with your counselor both your findings and what
+        about this profession might make it an interesting career.
     resources:
         -   href: https://youtu.be/eqTjWF4GRm0
             text: 8 Careers in Criminal Justice
@@ -425,3 +423,6 @@
         -   href: https://youtu.be/kR-yLbFoR9A
             text: How Law Enforcement Agencies Serve the Public
             type: video
+        -   href: https://www.bls.gov/ooh/protective-service/police-and-detectives.htm
+            text: Police and Detectives
+            type: website

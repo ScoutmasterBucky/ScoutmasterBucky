@@ -1,4 +1,3 @@
-# AUTO: WARNING: Resources section is not wrapped in italics near "Explain how you would make an emergency call on vo..."
 -   requirement: 1
     text: |-
         <b>Radio Safety.</b> Explain the safety precautions for working with
@@ -26,81 +25,83 @@
                     type: video
         -   requirement: c
             text: |-
-                Preventing lithium-ion battery fires in cell phones and other
+                Preventing lithium-ion battery fires in cellphones and other
                 devices
             resources:
                 -   href: https://youtu.be/7OiHAPmv75A
                     text: Preventing Lithium Ion Battery Fires
                     type: video
 -   requirement: 2
+    text: |-
+        <b>Communicating by Radio.</b> Discuss the following topics with your
+        counselor:
+    children:
+        -   requirement: a
+            text: The definition of radio
+            resources:
+                -   href: https://youtu.be/bdAxVp5HWis
+                    text: Communication and Radio
+                    type: video
+                -   href: https://youtu.be/mp6St2hgv8A
+                    text: What Is a Radio Wave?
+                    type: video
+        -   requirement: b
+            text: |-
+                The differences between broadcast radio and hobby radio
+                services, such as Citizens Band (CB), Family Radio Service
+                (FRS), General Mobile Radio Service (GMRS), and ham radio
+            resources:
+                -   href: https://youtu.be/CU8cVH8YYuo
+                    text: How Broadcast Radio Works
+                    type: video
+                -   href: https://youtu.be/iEKrp8at6i8
+                    text: 'Two-Way Radios Explained:'
+                    type: video
+                -   href: https://youtu.be/Xt3RVtfnbPA
+                    text: What Is Ham Radio? How Amateur Radio Works
+                    type: video
+                -   href: https://youtu.be/Lf0JQAaIlYY
+                    text: Walkies Basics (FRS &amp; GMRS)
+                    type: video
+        -   requirement: c
+            text: How NOAA Weather Radio (NWR) can alert you to danger
+            resources:
+                -   href: https://youtu.be/bWcU_IPnXgY
+                    text: 'National Weather Service: Weather Warning Process'
+                    type: video
+                -   href: https://youtu.be/ZqmguEWojYw
+                    text: Ways To Get Warnings
+                    type: video
+-   requirement: 3
     text: '<b>Radio Fundamentals.</b> Do the following:'
     children:
         -   requirement: a
-            text: 'Do the following:'
-            children:
-                -   requirement: 1
-                    text: |-
-                        Draw a chart of the electromagnetic spectrum covering
-                        300 kilohertz (kHz) to 3,000 megahertz (MHz).
-                    resources:
-                        -   href: https://youtu.be/JatvwodZZRY
-                            text: Frequency Bands
-                            type: video
-                -   requirement: 2
-                    text: |-
-                        Label the MF, HF, VHF, UHF, and microwave portions of
-                        the spectrum on your diagram.
-                    resources:
-                        -   href: https://terasense.com/terahertz-technology/radio-frequency-bands/
-                            text: Radio Frequency Bands
-                            type: video
-                -   requirement: 3
-                    text: |-
-                        Locate on your chart at least eight radio services, such
-                        as AM and FM commercial broadcast, citizens band (CB),
-                        television, amateur radio (at least four amateur radio
-                        bands), public service (police and fire), cellular,
-                        Wi-Fi, and Bluetooth.
-                    resources:
-                        -   href: https://strykerradios.com/ham-radios/ham-radio-frequencies-common-uses-you-should-know/
-                            text: Common Uses of Ham Radio Frequencies
-                            type: video
+            text: |-
+                Draw a chart of the electromagnetic spectrum covering 300
+                kilohertz (kHz) to 3,000 megahertz (MHz).
+            resources:
+                -   href: https://youtu.be/JatvwodZZRY
+                    text: Frequency Bands
+                    type: video
         -   requirement: b
-            text: 'Discuss the following topics with your counselor:'
-            children:
-                -   requirement: 1
-                    text: The definition of radio
-                    resources:
-                        -   href: https://youtu.be/bdAxVp5HWis
-                            text: Communication and Radio
-                            type: video
-                        -   href: https://youtu.be/mp6St2hgv8A
-                            text: What Is a Radio Wave?
-                            type: video
-                -   requirement: 2
-                    text: |-
-                        The differences between broadcast radio and two-way
-                        radio
-                    resources:
-                        -   href: https://youtu.be/CU8cVH8YYuo
-                            text: How Broadcast Radio Works
-                            type: video
-                        -   href: https://youtu.be/iEKrp8at6i8
-                            text: |-
-                                Two-Way Radios Explained: VHF vs UHF, FCC
-                                Licenses, and More FAQs
-                            type: video
-                -   requirement: 3
-                    text: |-
-                        The differences between commercial broadcast radio and
-                        hobby radio
-                    resources:
-                        -   href: https://youtu.be/Xt3RVtfnbPA
-                            text: |-
-                                What Is Ham Radio? How Amateur Radio Works (No
-                                Internet Required)
-                            type: video
--   requirement: 3
+            text: |-
+                Label the MF, HF, VHF, UHF, and microwave portions of the
+                spectrum on your chart.
+            resources:
+                -   href: https://terasense.com/terahertz-technology/radio-frequency-bands/
+                    text: Radio Frequency Bands
+                    type: video
+        -   requirement: c
+            text: |-
+                Locate on your chart at least eight radio services, such as AM
+                and FM commercial broadcast, citizens band (CB), television,
+                amateur radio (at least four amateur radio bands), public
+                service (police and fire), cellular, Wi-Fi, and Bluetooth.
+            resources:
+                -   href: https://strykerradios.com/ham-radios/ham-radio-frequencies-common-uses-you-should-know/
+                    text: Common Uses of Ham Radio Frequencies
+                    type: video
+-   requirement: 4
     text: '<b>How Radio Waves Travel.</b> Do the following:'
     children:
         -   requirement: a
@@ -134,15 +135,15 @@
                 -   href: https://youtu.be/KZrhjfKY-9g
                     text: Ham Radio DX Fun
                     type: video
--   requirement: 4
+-   requirement: 5
     text: '<b>Information by Radio.</b> Discuss the following with your counselor:'
     children:
         -   requirement: a
             text: |-
                 How radio waves carry information using continuous wave (CW)
-                Morse Code transmission, amplitude modulation (AM), frequency
+                Morse code transmission, amplitude modulation (AM), frequency
                 modulation (FM), single sideband (SSB) transmission, and
-                frequency hopping.
+                frequency hopping
             resources:
                 -   href: https://youtu.be/drLxfjqZHVo
                     text: Radio Wave Modulation
@@ -155,9 +156,9 @@
                     type: video
         -   requirement: b
             text: |-
-                How digitized radio standards including Bluetooth, Wi-Fi, and 5G
-                can offer more reliable data transmission and reception than
-                analog standards.
+                How digitized radio standards, including Bluetooth, Wi-Fi, and
+                5G can offer more reliable data transmission and reception than
+                analog standards
             resources:
                 -   href: https://youtu.be/btgAUdbj85E
                     text: Analog vs Digital Data
@@ -175,7 +176,7 @@
         -   requirement: c
             text: |-
                 How the effective range varies for different methods of
-                information encoding.
+                information encoding
             resources:
                 -   href: https://youtu.be/8XC2hv1Tfpc
                     text: Relationship Between Frequency, Data Rate, and Distance
@@ -186,7 +187,7 @@
         -   requirement: d
             text: |-
                 How the maximum data rate from a Wi-Fi radio system compares to
-                a hard-wired or fiber-optic system.
+                a hard-wired or fiber-optic system
             resources:
                 -   href: https://youtu.be/mLS9XXiPNcE
                     text: Ethernet vs WiFi, Which One Is Faster？
@@ -194,8 +195,27 @@
                 -   href: https://youtube.com/shorts/hlLYg2FUFq8
                     text: 'Shattering Limits: 402 Terabits per Second'
                     type: video
--   requirement: 5
-    text: '<b>Radio Hardware and Services.</b> Do the following:'
+        -   requirement: e
+            text: |-
+                List consumer devices and services that use analog or digital
+                radio communications
+            resources:
+                -   href: https://youtu.be/Yl5ezrw7T1c
+                    text: |-
+                        Analog vs Digital Radio: A Beginner's Guide to Radio
+                        Modes
+                    type: video
+        -   requirement: f
+            text: How RFID works and what are some of its uses in everyday life
+            resources:
+                -   href: https://youtu.be/qRimFDF7FR0
+                    text: What Is RFID Technology? And How It Works?
+                    type: video
+                -   href: https://youtu.be/ziDlycAZb9I
+                    text: What is RFID (Radio Frequency Identification)?
+                    type: video
+-   requirement: 6
+    text: '<b>Radio Hardware.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -209,39 +229,15 @@
             text: |-
                 Draw a block diagram for a radio station that shows a
                 microphone, speaker, transceiver, transmitter, receiver,
-                amplifier, feedline, and antenna and discuss the function of
+                amplifier, feedline, and antenna, and discuss the function of
                 these components.
         -   requirement: c
-            text: |-
-                List consumer devices and services that use analog or digital
-                radio communications.
+            text: Draw block diagrams of a passive and of an active RFID system.
             resources:
-                -   href: https://youtu.be/Yl5ezrw7T1c
-                    text: |-
-                        Analog vs Digital Radio: A Beginner's Guide to Radio
-                        Modes
+                -   href: https://youtu.be/Ukfpq71BoMo
+                    text: What Is RFID? How RFID Works?
                     type: video
-        -   requirement: d
-            text: Explain how NOAA Weather Radio (NWR) can alert you to danger.
-            resources:
-                -   href: https://youtu.be/bWcU_IPnXgY
-                    text: 'National Weather Service: Weather Warning Process'
-                    type: video
-                -   href: https://youtu.be/ZqmguEWojYw
-                    text: Ways To Get Warnings
-                    type: video
-        -   requirement: e
-            text: |-
-                Explain how RFID works and what are some of its uses in everyday
-                life.
-            resources:
-                -   href: https://youtu.be/qRimFDF7FR0
-                    text: What Is RFID Technology? And How It Works?
-                    type: video
-                -   href: https://youtu.be/ziDlycAZb9I
-                    text: What is RFID (Radio Frequency Identification)?
-                    type: video
--   requirement: 6
+-   requirement: 7
     text: '<b>Radio Regulation.</b> Discuss the following with your counselor:'
     children:
         -   requirement: a
@@ -276,8 +272,8 @@
                 -   href: https://youtu.be/cFhZLaLDILQ
                     text: Learn the Phonetic Alphabet
                     type: video
--   requirement: 7
-    text: '<b>Cell Phones.</b> Do the following:'
+-   requirement: 8
+    text: '<b>Cellphones.</b> Do the following:'
     children:
         -   requirement: a
             text: |-
@@ -288,7 +284,7 @@
                     text: How Your Mobile Phone Works
                     type: video
         -   requirement: b
-            text: Explain what Airplane Mode is and why it is important.
+            text: Explain what airplane mode is and why it is important.
             resources:
                 -   href: https://youtu.be/841MdLwynXg
                     text: What Really Happens When You Turn On Airplane Mode
@@ -300,7 +296,7 @@
                     type: video
         -   requirement: c
             text: |-
-                Explain how cell phones keep the correct time and show locations
+                Explain how cellphones keep the correct time and show locations
                 and elevations.
             resources:
                 -   href: https://youtu.be/wCcARVbL_Dk
@@ -311,15 +307,15 @@
                     type: video
         -   requirement: d
             text: |-
-                Explain the benefits and limitations of cell phones in
+                Explain the benefits and limitations of cellphones in
                 emergencies.
             resources:
                 -   href: https://youtu.be/RAa5GHcIki4
-                    text: How Reliable Are Cell Phones in an Emergency?
+                    text: How Reliable Are Cellphones in an Emergency?
                     type: video
                 -   href: https://youtu.be/6-9HUBO2HeY
                     text: |-
-                        When Cell Phones Fail: Staying Connected When It Matters
+                        When Cellphones Fail: Staying Connected When It Matters
                         Most
                     type: video
                 -   href: https://youtu.be/Dx1Wn7JpObM
@@ -329,7 +325,7 @@
                     text: Does Your Phone Have a Crash Detection Feature?
                     type: website
         -   requirement: e
-            text: Explain wireless charging for cell phones and other devices.
+            text: Explain wireless charging for cellphones and other devices.
             resources:
                 -   href: https://youtu.be/CvXJes3BREM
                     text: How Do Wireless Phone Chargers Work?
@@ -337,7 +333,7 @@
                 -   href: https://youtu.be/NjeUxwGblm8
                     text: How Your Phone Charges Through Thin Air
                     type: video
--   requirement: 8
+-   requirement: 9
     text: '<b>Amateur and Professional Radio.</b> Do ONE of the following options:'
     children:
         -   text: '<b>Option A—Amateur Radio.</b> Do ALL of the following:'
@@ -346,15 +342,13 @@
                     text: |-
                         Tell why the FCC has an amateur radio service. Describe
                         activities that amateur radio operators can do on the
-                        air, once they have earned an amateur radio license.
+                        air once they have earned an amateur radio license.
                     resources:
                         -   href: https://youtu.be/zWoZ_mqjInA
                             text: Why Do They Call It Ham Radio?
                             type: video
                         -   href: https://youtu.be/BCSZH7UzOxg
-                            text: |-
-                                Episode 3: How To Get a Ham Radio License | Bcu
-                                Freshman Class
+                            text: 'Episode 3: How To Get a Ham Radio License'
                             type: video
                 -   requirement: 2
                     text: |-
@@ -366,10 +360,12 @@
                             text: Ham Radio License Levels
                             type: video
                 -   requirement: 3
-                    text: Explain at least five Q signals or amateur radio terms.
+                    text: |-
+                        Explain at least five Q signals or amateur radio terms
+                        in your own words.
                     resources:
                         -   href: https://youtu.be/JFdfPSPrwE4
-                            text: Q-Codes, Logs, and QRZ.com
+                            text: Q-Codes, Logs, and QRZ
                             type: video
                         -   href: https://youtu.be/580VdJlXZ_A
                             text: Q-Codes and Calling CQ
@@ -388,9 +384,7 @@
                             text: Ham Radio Disaster Messaging Demo
                             type: video
                         -   href: https://youtu.be/MaRLuoJRwFg
-                            text: |-
-                                Using Ham Radio To Call for Help in an
-                                Emergency—What You Should Do!
+                            text: Using Ham Radio To Call for Help in an Emergency
                             type: video
                 -   requirement: 5
                     text: |-
@@ -412,7 +406,8 @@
                         <i><b>NOTE:</b> Licensed amateur radio operators may
                         substitute five QSL cards as evidence of contacts with
                         five amateur radio operators.</i>
-        -   text: '<b>Option B—Radio Broadcasting.</b> Do ALL of the following:'
+        -   requirement: b
+            text: '<b>Option B—Radio Broadcasting.</b> Do ALL of the following:'
             children:
                 -   requirement: 1
                     text: |-
@@ -424,9 +419,7 @@
                             text: How To Start a FM Radio Station!
                             type: video
                         -   href: https://youtu.be/9_gFYKGMO5Y
-                            text: |-
-                                In Historic Victory for Community Radio, FCC
-                                Puts 1,000 Low-Power FM Frequencies Up for Grabs
+                            text: In Historic Victory for Community Radio
                             type: video
                 -   requirement: 2
                     text: |-
@@ -452,10 +445,11 @@
                             type: video
                 -   requirement: 4
                     text: |-
-                        Explain to your counselor at least eight terms used in
-                        commercial broadcasting, such as segue, cut, fade,
-                        continuity, remote, Emergency Alert System, network,
-                        cue, dead air, PSA, and playlist.
+                        Explain to your counselor, in your own words, at least
+                        eight terms used in commercial broadcasting, such as
+                        segue, cut, fade, continuity, remote, Emergency Alert
+                        System, network, cue, dead air, public service
+                        announcement, and playlist.
                     resources:
                         -   href: https://www.radioconnection.com/glossary/
                             text: Radio Broadcasting Glossary
@@ -471,36 +465,36 @@
                                 Shortwave Radio Top Ten Tips for Beginners
                                 Listen to Online Receivers
                             type: video
-        -   text: |-
+        -   requirement: c
+            text: |-
                 <b>Option C—Shortwave and Medium-Wave Listening.</b> Do ALL of
                 the following:
             children:
-                -   requirement: 1
+                -   requirement: a
                     text: |-
-                        Listen across several shortwave bands for four one-hour
-                        periods-at least one period during daylight hours and at
-                        least one period at night. Log the stations properly and
+                        Listen across three shortwave bands during four separate
+                        one-hour periods—at least one during daylight hours and
+                        at least one at night. Log the stations properly and
                         locate them geographically on a map, globe, or web-based
                         mapping service.
                     resources:
                         -   href: https://youtube.com/shorts/GuGMFXdco_4
-                            text: |-
-                                Unlock Shortwave Listening: Fun With HF Ham
-                                Radios
+                            text: Fun With HF Ham Radios
                             type: video
                         -   href: https://youtu.be/dIeK-3PlL9U
                             text: Incredible Shortwave Radio Stations Listing
                             type: video
                 -   requirement: 2
                     text: |-
-                        Listen to several medium-wave stations for two one-hour
-                        periods, one period during daylight hours and one period
-                        at night. Log the stations properly and locate them on a
-                        map, globe, or web-based mapping service.
+                        Listen to three medium-wave stations for two separate
+                        one-hour periods—one during daylight hours and one at
+                        night. Log the stations properly and locate them
+                        geographically on a map, globe, or web-based mapping
+                        service.
                     resources:
                         -   href: https://youtu.be/KIBRDcNnIk4
                             text: |-
-                                Great Mediumwave AM radio DXers resource for
+                                Great Mediumwave AM Radio DXers Resource for
                                 Finding Stations MWLIST
                             type: video
                 -   requirement: 3
@@ -512,18 +506,14 @@
                     resources:
                         -   href: https://youtu.be/UL4ZrttSNv4
                             text: |-
-                                Shortwave for Beginners Day and Night
-                                Differences in Radio Propagation of Signals
+                                Day and Night Differences in Radio Propagation
+                                of Signals
                             type: video
                         -   href: https://youtu.be/X-Vnpsi46XE
-                            text: |-
-                                Understanding Daytime and Night Time Patterns To
-                                Increase Shortwave Listening Pleasure
+                            text: Understanding Daytime and Night Time Patterns
                             type: video
                         -   href: https://youtu.be/byvMpUt7k58
-                            text: |-
-                                Shortwave Propagation 101 Part 1 Daytime and
-                                Nighttime Propagation
+                            text: Shortwave Propagation 101
                             type: video
                 -   requirement: 4
                     text: |-
@@ -537,12 +527,12 @@
                                 Than During the Day
                             type: video
                         -   href: https://youtu.be/jpbkcakEvWs
-                            text: Ground Wave Propagation / Types of Radio Waves
+                            text: Ground Wave Propagation
                             type: video
                 -   requirement: 5
                     text: |-
                         Demonstrate listening to a radio broadcast using a
-                        smartphone/cell phone. Include international broadcasts
+                        smartphone/cellphone. Include international broadcasts
                         in your demonstration.
                     resources:
                         -   href: https://youtu.be/EUXYo9vS30w
@@ -550,10 +540,11 @@
                             type: video
                         -   href: https://youtu.be/K9LbIu4p1fc
                             text: |-
-                                Unlock the Hidden FM Radio in Your Android Smart
-                                Phone
+                                Unlock the Hidden FM Radio in Your Android
+                                Smartphone
                             type: video
-        -   text: |-
+        -   requirement: d
+            text: |-
                 <b>Option D—Amateur Radio Direction Finding.</b> Do ALL of the
                 following:
             children:
@@ -564,15 +555,10 @@
                         in competition.
                     resources:
                         -   href: https://youtu.be/1Qseg0mWpcI
-                            text: |-
-                                Amateur Radio Foxhunting: Equipment, Techniques,
-                                &amp; Getting Started—Ham Radio Transmitter
-                                Hunting
+                            text: Amateur Radio Fox Hunting
                             type: video
                         -   href: https://youtu.be/bWs6shlc9m0
-                            text: |-
-                                Radio Direction Finding: AKA How "They" Can Find
-                                You
+                            text: Radio Direction Finding
                             type: video
                 -   requirement: 2
                     text: |-
@@ -602,27 +588,28 @@
                             type: video
                 -   requirement: 5
                     text: |-
-                        Show, on a map, how you located the "fox" using your
+                        Show, on a map, how you located the fox using your
                         receiver.
-        -   text: |-
+        -   requirement: e
+            text: |-
                 <b>Option E—Family Radio Service (FRS) and General Mobile Radio
-                Service (GMRS) Walkie Talkies.</b> Do ALL of the following:
+                Service (GMRS) Walkie-Talkies.</b> Do ALL of the following:
             children:
                 -   requirement: 1
                     text: |-
                         Explain what the Family Radio Service (FRS) and General
                         Mobile Radio Service (GMRS) are and how they are
                         different from each other, from other commercial two-way
-                        radios, and from Citizens Band (CB) and amateur radio
+                        radios, and from citizens band (CB) and amateur radio
                         (ham).
                     resources:
                         -   href: https://youtu.be/cuqPawftFhQ
-                            text: 'FRS VS GMRS: A Radio Service Comparison Guide'
+                            text: 'FRS vs GMRS: A Radio Service Comparison Guide'
                             type: video
                 -   requirement: 2
                     text: |-
                         Explain each of the following for using a FRS radio or
-                        GMRS walkie talkie:
+                        GMRS walkie-talkie:
                     children:
                         -   requirement: a
                             text: |-
@@ -630,21 +617,26 @@
                                 radios? If so: what kind?
                             resources:
                                 -   href: https://youtube.com/shorts/8HUTrWX_A_k
-                                    text: Walkie Talkies—FRS vs GMRS vs Ham
+                                    text: Walkie-Talkies—FRS vs GMRS vs Ham
                                     type: video
                         -   requirement: b
                             text: |-
                                 What radio frequencies are used and how is
                                 information encoded?
                             resources:
-                                -   href: https://www.tiktok.com/@onthetrailradio/video/7319691451955154222
-                                    text: Troubleshooting Radio Connections
-                                    type: video
+                                -   href: https://www.retevis.com/blog/what-are-the-frs-gmrs-frequencies-
+                                    text: What Are the FRS/GMRS Frequencies?
+                                    type: website
+                                -   href: https://www.k0tfu.org/deep-dives/frs-gmrs-privacy-codes-demystified
+                                    text: FRS/GMRS Privacy Codes Demystified
+                                    type: website
                         -   requirement: c
                             text: How much power can be used when transmitting?
                             resources:
-                                -   href: https://www.tiktok.com/@onthetrailradio/video/7490642330546916638
-                                    text: FRS vs. GMRS
+                                -   href: https://youtu.be/EzTINR4moik
+                                    text: |-
+                                        What Are the Power Limits of GMRS
+                                        Radios?
                                     type: video
                         -   requirement: d
                             text: What type of antenna can be used?
@@ -654,15 +646,27 @@
                                     type: video
                         -   requirement: e
                             text: What is the effective range and what limits it?
+                            resources:
+                                -   href: https://youtu.be/vnhbDRCGrWc
+                                    text: |-
+                                        FRS vs GMRS Walkie-Talkie Range
+                                        Comparison
+                                    type: video
                         -   requirement: f
                             text: What are common everyday uses for these radios?
+                            resources:
+                                -   href: https://www.retevis.com/blog/16th-frs-vs-gmrs-walkie-talkie-family-outdoor-communication-guide
+                                    text: |-
+                                        FRS vs GMRS Radios Explained: A Simple
+                                        Guide for Families and Outdoor Groups
+                                    type: website
                         -   requirement: g
                             text: How can these radios be useful in an emergency?
                             resources:
-                                -   href: https://www.youtube.com/watch?v=zy5lNBGoORw
+                                -   href: https://youtu.be/zy5lNBGoORw
                                     text: HAM and GMRS Radios for Emergencies
                                     type: video
-                                -   href: https://www.youtube.com/watch?v=xT-2IVItSZY
+                                -   href: https://youtu.be/xT-2IVItSZY
                                     text: |-
                                         FRS and GMRS Radio for Emergency
                                         Communications
@@ -674,23 +678,109 @@
                                     type: video
                 -   requirement: 3
                     text: |-
-                        Use the FRS radios or GMRS walkie talkies with family,
+                        Use an FRS radio or GMRS walkie-talkie with family,
                         friends, or Scouts on a hike, at an event, or in a team
                         game. Discuss what you learned with your counselor.
--   requirement: 9
-    text: '<b>Careers.</b> Do ONE of the following:'
+        -   requirement: f
+            text: |-
+                <b>Option F—Public Safety Radio Systems.</b> Do ALL of the
+                following:
+            children:
+                -   requirement: 1
+                    text: |-
+                        Describe the difference between analog and digital radio
+                        systems.
+                    resources:
+                        -   href: https://youtu.be/EvTm4L8VihE
+                            text: |-
+                                Analog vs Digital Radio: What Ham Radio
+                                Operators Need To Know
+                            type: video
+                -   requirement: 2
+                    text: |-
+                        Explain the difference between portable, mobile, and
+                        base station radios and their uses.
+                    resources:
+                        -   href: https://www.survivalskillspro.com/handheld-mobile-and-base-station-radio/
+                            text: |-
+                                What's the Difference Between a Handheld,
+                                Mobile, and Base Station Radio?
+                            type: website
+                -   requirement: 3
+                    text: |-
+                        Describe the difference between simplex, half-duplex,
+                        duplex, repeater, and trunked systems.
+                    resources:
+                        -   href: https://www.hamradioschool.com/articles/simplex-duplex-offset-and-split.html
+                            text: Simplex, Duplex, Offset and Split
+                            type: website
+                -   requirement: 4
+                    text: |-
+                        Describe the similarities and differences in public
+                        safety radio services and hobby radio services.
+                    resources:
+                        -   href: https://www.arrl.org/what-is-ham-radio
+                            text: What Is Ham Radio?
+                            type: website w/ video
+                        -   href: https://youtu.be/-vSLf8GXOW8
+                            text: What Are Emergency Communications?
+                            type: video
+                -   requirement: 5
+                    text: |-
+                        Draw diagrams of how GMRS, trunked, and cellphone
+                        systems connect users.
+                    resources:
+                        -   href: https://youtu.be/XFvJcJD4-Is&t=8
+                            text: |-
+                                How GMRS Repeaters Work &amp; How To Connect to
+                                One
+                            type: video
+                        -   href: https://youtu.be/bQ6D77QeMMg
+                            text: What Is Trunking in Networking?
+                            type: video
+                        -   href: https://askdruniverse.wsu.edu/podcasts/
+                            text: How Do Cellphones Work?
+                            type: podcast
+                -   requirement: 6
+                    text: |-
+                        Explain why the FCC requires licenses for public safety
+                        radio systems. Describe the process for obtaining and
+                        maintaining an FCC license.
+                    resources:
+                        -   href: https://www.fcc.gov/public-safety-licensing
+                            text: Public Safety Licensing (FCC)
+                            type: website
+                -   requirement: 7
+                    text: |-
+                        Visit a public safety dispatch station or a 911 call
+                        center where you can observe how public safety services
+                        are dispatched and coordinated by radio. Discuss what
+                        you learned with your counselor.
+                    resources:
+                        -   href: https://www.911.gov/projects/tour-a-911-call-center-or-psap/
+                            text: Tour a 911 Call Center or PSAP
+                            type: website
+                        -   href: https://www.sanjoseca.gov/your-government/departments-offices/fire-department/fire-communications/calling-911
+                            text: What Happens When You Call 9-1-1?
+                            type: website w/ video
+-   requirement: 10
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
     children:
         -   requirement: a
             text: |-
-                Explore careers related to radio. Research one career to learn
-                about the training and education needed, costs, job prospects,
-                salary, job duties, and advancement. With permission of your
-                parent or guardian, your research methods may include an
-                internet or library search, an interview with a professional in
-                the field, or a visit to a location where people in this career
-                work or train. Discuss your findings and career interest with
-                your counselor.
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
             resources:
+                -   href: https://www.bls.gov/ooh/office-and-administrative-support/police-fire-and-ambulance-dispatchers.htm
+                    text: Public Safety Telecommunicators
+                    type: website
                 -   href: https://youtu.be/0M-WdfQlk3Q
                     text: 'How I Got That Job: Public Radio'
                     type: video
@@ -699,17 +789,16 @@
                     type: video
         -   requirement: b
             text: |-
-                Explore how you could use radio knowledge and skills to develop
-                a hobby or to serve as a volunteer. If possible, with permission
-                of your parent or guardian, interview a radio hobbyist or
-                volunteer. Research training and licensing needed, expenses, and
-                organizations that promote or support your objectives. Discuss
-                with your counselor what short-term and long-term goals you
-                might have if you pursue this.
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://youtu.be/sULPHxTkDnk
                     text: (Hobbies) Ham Radio
                     type: video
                 -   href: https://youtu.be/sEDg7HycNU0
-                    text: 5 MOST POPULAR Ham Radio Hobbies
+                    text: 5 Most Popular Ham Radio Hobbies
                     type: video

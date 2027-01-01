@@ -113,22 +113,18 @@
     children:
         -   requirement: a
             text: |-
-                Define the terms vulnerability, threat, and exploit, and give an
-                example of each that might apply to a website or software
+                Define these terms—vulnerability, threat, and exploit—and give
+                an example of each that might apply to a website or software
                 product you use.
             resources:
-                -   href: https://www.youtube.com/watch?v=AuYNXgO_f3Y
+                -   href: https://youtu.be/AuYNXgO_f3Y
                     text: 'The Internet: Cybersecurity &amp; Crime'
                     type: video
-                -   href: https://www.youtube.com/watch?v=_GzE99AmAQU&list=PL8dPuuaLjXtNlUrzyH5r6jN9ulIgZBpdo&index=33
-                    text: |-
-                        Hackers &amp; Cyber Attacks: Crash Course Computer
-                        Science #32
+                -   href: https://youtu.be/_GzE99AmAQU
+                    text: Hackers &amp; Cyber Attacks
                     type: video
-                -   href: https://cyber.org/find-curricula/protecting-your-digital-footprint-keys-cybersecurity
-                    text: |-
-                        Protecting Your Digital Footprint - Keys to
-                        Cybersecurity
+                -   href: https://cyber.org/find-curricula/key-5
+                    text: Protecting Your Digital Footprint
                     type: website
         -   requirement: b
             text: |-
@@ -163,24 +159,22 @@
                     type: video
         -   requirement: d
             text: |-
-                Describe what spoofing and phishing are, and how to recognize a
+                Describe what spoofing and phishing are and how to recognize a
                 message or website that might be trying to trick you. Explain
                 what steps you should take to protect yourself and others if you
                 come across one.
             resources:
                 -   href: https://cyber.org/find-curricula/online-threats-and-vulnerabilities-keys-cybersecurity
-                    text: |-
-                        Online Threats and Vulnerabilities - Keys to
-                        Cybersecurity
+                    text: Online Threats and Vulnerabilities—Keys to Cybersecurity
                     type: website
                 -   href: https://youtu.be/YfiM8rXg3ug
-                    text: 'How Not to Get Hacked: Phishing'
+                    text: 'How Not To Get Hacked: Phishing'
                     type: video
-                -   href: https://beinternetawesome.withgoogle.com/
-                    text: Be Internet Alert
+                -   href: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+                    text: Recognize and Report Phishing | CISA
                     type: website
         -   requirement: e
-            text: '<b>Current Events.</b> Do ONE of the following:'
+            text: 'Do ONE of the following:'
             children:
                 -   requirement: 1
                     text: |-
@@ -218,15 +212,13 @@
                         depicted and how realistic you think it was.
         -   requirement: f
             text: |-
-                Create a list of what is part of your cyber attack surface
+                Create a list of what is part of your cyberattack surface
                 including all the ways someone could try to access your personal
                 information or devices—such as online accounts, apps, or home
                 networks.
             resources:
                 -   href: https://youtu.be/70gFQXARYzA
-                    text: |-
-                        What Is an Attack Surface? | Cybersecurity Explained in
-                        60 Seconds
+                    text: What Is an Attack Surface?
                     type: video
 -   requirement: 5
     text: '<b>Cyber Defenses.</b> Do the following:'
@@ -640,32 +632,25 @@
                 choice. Your presentation must include at least one
                 demonstration and/or hands-on activity.
 -   requirement: 9
-    text: '<b>Careers.</b> Do ONE of the following:'
-    children:
-        -   requirement: a
-            text: |-
-                Identify three career opportunities that would use skills and
-                knowledge in cybersecurity. Pick one and research the training,
-                education, certification requirements, experience, and expenses
-                associated with entering the field. Research the prospects for
-                employment, starting salary, advancement opportunities and
-                career goals associated with this career. Discuss what you
-                learned with your counselor and whether you might be interested
-                in this career.
-            resources:
-                -   href: https://www.cybermission.tech/game
-                    text: Career Exploration Cards | Cyber.org
-                    type: pdf
-                -   href: https://cyber.org/career-exploration/degrees-certifications
-                    text: Degrees &amp; Certifications | Cyber.org
-                    type: website
-                -   href: https://youtu.be/f_69UzSfBsA
-                    text: Information Security and Forensics Analyst | What I Do
-                    type: video
-        -   requirement: b
-            text: |-
-                Visit a business or organization that does work in
-                cybersecurity. Find out about different work roles, what they
-                do, and how they acquired their knowledge through college
-                degrees or certifications. Share what you learned with your
-                counselor.
+    text: |-
+        <b>Careers.</b> Explore careers related to this merit badge. Research
+        one career to learn about the training and education needed, costs, job
+        prospects, salary, job duties, and career advancement. Your research
+        methods may include—with your parent or guardian's permission—an
+        internet or library search, an interview with a professional in the
+        field, or a visit to a location where people in this career work.
+        Discuss with your counselor both your findings and what about this
+        profession might make it an interesting career.
+    resources:
+        -   href: https://cyber.org/career-exploration/cyber-career-profiles
+            text: Cyber Career Profiles
+            type: website
+        -   href: https://cyber.org/career-exploration/degrees-certifications
+            text: Degrees &amp; Certifications | Cyber.org
+            type: website
+        -   href: https://youtu.be/f_69UzSfBsA
+            text: Information Security and Forensics Analyst | What I Do
+            type: video
+        -   href: https://www.airforce.com/careers/intelligence
+            text: Air Force Cyber and Intelligence Careers
+            type: website

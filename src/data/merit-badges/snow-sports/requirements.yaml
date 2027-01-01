@@ -114,14 +114,14 @@
                 -   requirement: 1
                     text: |-
                         Show how to wax and maintain your skis and use/maintain
-                        your release bindings. Explain the international DIN
-                        standard and what it means to skiers.
+                        your release bindings. Explain the DIN setting and what
+                        it means to skiers.
                     resources:
                         -   href: https://youtu.be/1Xt1gZfZ2Rw
-                            text: How to Wax Skis
+                            text: How To Wax Skis
                             type: video
                         -   href: https://youtu.be/Ix27SNEsRYM
-                            text: How to Test Ski Bindings
+                            text: How To Test Ski Bindings
                             type: video
                         -   href: https://youtu.be/DkNAXgc2-rk
                             text: Ski Binding DIN Settings
@@ -179,10 +179,12 @@
                             text: The Wedge Turn
                             type: video
                 -   requirement: 7
-                    text: On a moderate slope, demonstrate five to 10 christies.
+                    text: |-
+                        On a moderate slope, demonstrate five to 10 wedge
+                        christies.
                     resources:
                         -   href: https://youtu.be/x5q0yV14sas
-                            text: How to Do Christies
+                            text: How To Do Christies
                             type: video
                 -   requirement: 8
                     text: Make a controlled run down an intermediate slope.
@@ -257,7 +259,9 @@
                             text: What is Telemark Skiing?
                             type: video
                 -   requirement: 6
-                    text: List the items you would take on a one-day ski tour.
+                    text: |-
+                        List and discuss with your counselor the items you would
+                        take on a one-day ski tour.
                     resources:
                         -   href: https://youtu.be/3rHuEqZgUMc
                             text: Gear Checklist for a Day Tour
@@ -396,26 +400,12 @@
                                         Slope
                                     type: video
                 -   requirement: 8
-                    text: |-
-                        On a moderate slope, demonstrate an ollie, a nose-end
-                        grab, and a wheelie.
-                    resources:
-                        -   href: https://youtu.be/N4hCpTt30GE
-                            text: How to Do an Ollie
-                            type: video
-                        -   href: https://youtu.be/gZFWW4Vus-Q
-                            text: How to Do a Nose-End Grab
-                            type: video
-                        -   href: https://youtu.be/ZDUHDwxqNuE
-                            text: How to Do a Wheelie
-                            type: video
-                -   requirement: 9
                     text: Make a controlled run down an intermediate slope.
                     resources:
                         -   href: https://youtu.be/77rXSf7-CWY
                             text: Making a Controlled Run
                             type: video
-                -   requirement: 10
+                -   requirement: 9
                     text: |-
                         Demonstrate your ability to ride in varied conditions,
                         including changes in pitch, snow conditions, and moguls.
@@ -424,7 +414,7 @@
                         -   href: https://youtu.be/96SaQtglKHE
                             text: Types of Snow Conditions
                             type: video
-                -   requirement: 11
+                -   requirement: 10
                     text: |-
                         Name the major snowboarding organizations in the United
                         States and explain their functions.
@@ -439,14 +429,24 @@
                     type: video
             children:
                 -   requirement: 1
-                    text: Name the parts of a snowshoe.
+                    text: |-
+                        Name and explain to your counselor the parts of a
+                        snowshoe.
                 -   requirement: 2
                     text: Explain how to choose the correct size of snowshoe.
+                    resources:
+                        -   href: https://youtu.be/vsco4SkXSTc
+                            text: Snowshoe Size Selection
+                            type: video
                 -   requirement: 3
                     text: |-
                         Describe the different types of snowshoes and their
                         specialized uses. Discuss factors to consider when
                         choosing a snowshoe.
+                    resources:
+                        -   href: https://youtu.be/vsco4SkXSTc
+                            text: Types of Snowshoes
+                            type: video
                 -   requirement: 4
                     text: Explain how to properly care for and maintain snowshoes.
                     resources:
@@ -458,14 +458,14 @@
                             type: video
                 -   requirement: 5
                     text: |-
-                        List the items you would take on a one-day snowshoe
-                        hike.
+                        List and discuss with your counselor the items you would
+                        take on a one-day snowshoe hike.
                     resources:
                         -   href: https://youtu.be/_gA5VlgKnOI
-                            text: What to Bring Snowshoeing
+                            text: What To Bring Snowshoeing
                             type: video
                         -   href: https://youtu.be/p-7UMYNP6s0
-                            text: What to Wear Snowshoeing
+                            text: What To Wear Snowshoeing
                             type: video
                 -   requirement: 6
                     text: |-
@@ -521,3 +521,36 @@
                         -   href: https://youtu.be/P1LL2FXK6o0
                             text: How to Use a Topographic Map and Compass
                             type: video
+-   requirement: 8
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/3km0taDRCtQ
+                    text: Pursuing a Career Through Certification
+                    type: video
+                -   href: https://youtu.be/Ep8Bi8y-z2w
+                    text: Ski Resort Jobs
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/lnfssvr0kWM
+                    text: Volunteering to Help Adaptive Skiers Enjoy the Sport
+                    type: video

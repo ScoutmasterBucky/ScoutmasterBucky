@@ -32,8 +32,7 @@
                 Draw a plan showing a well-equipped farm shop. Point out the
                 shop's mandatory safety devices and features.
             resources:
-                -   href: >-
-                        https://www.youtube.com/playlist?list=PLfmcXlkwVLVWPdGbiJMiCM3jdJF304pTq
+                -   href: https://www.youtube.com/playlist?list=PLfmcXlkwVLVWPdGbiJMiCM3jdJF304pTq
                     text: Playlist of Top Shops
                     type: playlist
                 -   href: https://youtu.be/turaJrzpgcg
@@ -54,8 +53,7 @@
                 -   href: https://youtu.be/x50qcaHzNy8
                     text: Caterpillar Warning Symbols/Icons Detailed Guide
                     type: video
-                -   href: >-
-                        https://www.scribd.com/document/889441066/Graphical-Symbols-for-Operator-Controls-and-Displays-on-Agricultural-Equipment
+                -   href: https://www.scribd.com/document/889441066/Graphical-Symbols-for-Operator-Controls-and-Displays-on-Agricultural-Equipment
                     text: Agricultural Equipment Symbol Standards
                     type: website
         -   requirement: d
@@ -141,9 +139,8 @@
         -   requirement: d
             text: Using a hand file, correctly dress a screwdriver tip.
             resources:
-                -   href: >-
-                        https://www.tiktok.com/@paul.a.j.sellers/video/6854554012323171590
-                    text: Sharpening and Reshaping Your Screwdriver With a File
+                -   href: https://youtu.be/MsizLic9BRI
+                    text: How to Sharpen Your Screwdriver Blades
                     type: video
 -   requirement: 4
     text: 'Do ONE of the following:'
@@ -167,8 +164,7 @@
                 a voltmeter). Using your checklist, conduct a preoperational
                 check of that machinery or equipment.
             resources:
-                -   href: >-
-                        https://www.worksafebc.com/en/resources/health-safety/checklist/equipment-and-machine-safety-checklist
+                -   href: https://www.worksafebc.com/en/resources/health-safety/checklist/equipment-and-machine-safety-checklist
                     text: Download Equipment and Machine Safety Checklist
                     type: pdf
         -   requirement: c
@@ -178,10 +174,6 @@
                     text: |-
                         Winterizing Your Tractor and Equipment: 10 Essential
                         Steps
-                    type: video
-                -   href: >-
-                        https://www.tiktok.com/@michiganmarinefarmer/video/7596082158477921566
-                    text: Preparing the Combine for Winter Storage
                     type: video
 -   requirement: 5
     text: |-
@@ -195,8 +187,7 @@
         -   requirement: a
             text: Tightening hydraulic fittings
             resources:
-                -   href: >-
-                        https://cntopa.com/avoid-leaks-how-to-tighten-hydraulic-fittings-the-right-way.html
+                -   href: https://cntopa.com/avoid-leaks-how-to-tighten-hydraulic-fittings-the-right-way.html
                     text: |-
                         Avoid Leaks! How To Tighten Hydraulic Fittings the Right
                         Way
@@ -214,24 +205,44 @@
                     text: Cleaning Up Rusted Metal Finds
                     type: video
 -   requirement: 7
-    text: |-
-        Find out about three career opportunities in farm mechanics. Pick one
-        and find out the education, training, and experience required for this
-        profession. Discuss this with your counselor, and explain why this
-        profession might interest you.
-    resources:
-        -   href: https://youtu.be/J7s3lBNr6VI
-            text: Agricultural Engineering
-            type: video
-        -   href: https://youtu.be/lYkXBAc6Elk
-            text: 'Agriculture Careers: Agriculture Equipment Technician'
-            type: video
-        -   href: https://youtu.be/KEuPYD1gcXw
-            text: Careers in Agriculture—Management
-            type: video
-        -   href: https://youtu.be/o3mov6oKoUI
-            text: Careers in Agriculture—Technology
-            type: video
-        -   href: https://youtu.be/7B9V96I5Rxs
-            text: Agricultural Equipment Technician
-            type: video
+    text: 'Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/J7s3lBNr6VI
+                    text: Agricultural Engineering
+                    type: video
+                -   href: https://youtu.be/lYkXBAc6Elk
+                    text: 'Agriculture Careers: Agriculture Equipment Technician'
+                    type: video
+                -   href: https://youtu.be/KEuPYD1gcXw
+                    text: Careers in Agriculture—Management
+                    type: video
+                -   href: https://youtu.be/o3mov6oKoUI
+                    text: Careers in Agriculture—Technology
+                    type: video
+                -   href: https://youtu.be/7B9V96I5Rxs
+                    text: Agricultural Equipment Technician
+                    type: video
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/xak-ZNpEHaY
+                    text: Farm Rescue Volunteer
+                    type: video

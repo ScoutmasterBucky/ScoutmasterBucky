@@ -1,11 +1,10 @@
-# AUTO: WARNING: Found URL ending with ".docx" near "Tracking Planner..." with resource type "pdf". This should be "docx".
 -   requirement: 1
     text: |-
-        What is the Constitution of the United States? What does the
-        Constitution do? What principles does it reflect? Why is it important to
-        have a Constitution?
+        <b>The Constitution of the United States.</b> What is the Constitution
+        of the United States? What does the Constitution do? What principles
+        does it reflect? Why is it important to have a Constitution?
     resources:
-        -   href: https://vimeo.com/1157341979/58d0d206c3?fl=pl&fe=vl
+        -   href: https://vimeo.com/1157341979/58d0d206c3
             text: Creating the Constitution
             type: video
         -   href: https://youtu.be/vHm_b7QOc7U
@@ -19,9 +18,9 @@
             type: video
 -   requirement: 2
     text: |-
-        List the six purposes for creating the United States Constitution set
-        forth in the Preamble to the Constitution. How do these purposes affect
-        your family and community?
+        <b>What is the Preamble?</b> List the six purposes for creating the
+        United States Constitution set forth in the Preamble to the
+        Constitution. How do these purposes affect your family and community?
     resources:
         -   href: https://youtu.be/eLQ3ZEnchB4
             text: What Does the Preamble Actually Mean?
@@ -30,7 +29,9 @@
             text: What Is Ratification?
             type: video
 -   requirement: 3
-    text: 'List the three branches of the United States government. Explain:'
+    text: |-
+        <b>Three Branches of Government.</b> List the three branches of the
+        United States government. Explain:
     children:
         -   requirement: a
             text: The function of each branch of government
@@ -90,7 +91,7 @@
                     text: National Youth Rights Association
                     type: website
 -   requirement: 4
-    text: 'Discuss the importance of:'
+    text: '<b>Declaration of Independence.</b> Discuss the importance of:'
     children:
         -   requirement: a
             text: <i>Declaration of Independence</i>
@@ -117,16 +118,15 @@
                     type: video
 -   requirement: 5
     text: |-
-        Watch the national evening news for five days in a row or read the main
-        stories in a national media organization (e.g., a newspaper or news
-        website) for five days in a row. Discuss the national issues that you
-        learned about with your counselor. Choose one issue and explain how it
-        affects you, your family, and community.
+        <b>Discuss National Issues.</b> Watch the national evening news for five
+        days in a row or read the main stories in a national media organization
+        (e.g., a newspaper or news website) for five days in a row. Discuss the
+        national issues that you learned about with your counselor. Choose one
+        issue and explain how it affects you, your family, and community.
     resources:
-        -   href: >-
-                https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Citizenship%20in%20the%20Nation/Media%20Tracking%20Planner.docx
+        -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Citizenship%20in%20the%20Nation/Media%20Tracking%20Planner.pdf
             text: Tracking Planner
-            type: docx
+            type: pdf
         -   href: https://www.snopes.com/factbot/
             text: Factbot
             type: website
@@ -141,8 +141,8 @@
             type: website
 -   requirement: 6
     text: |-
-        With your counselor's approval, choose a speech of national historical
-        importance. Explain:
+        <b>National Historic Speech.</b> With your counselor's approval, choose
+        a speech of national historical importance. Explain:
     resources:
         -   href: https://youtu.be/vP4iY1TtS3s
             text: I Have a Dream Speech by Martin Luther King Jr.
@@ -180,7 +180,7 @@
                 Choose a sentence or two from the speech that has significant
                 meaning to you, and tell your counselor why.
 -   requirement: 7
-    text: 'Do TWO of the following:'
+    text: '<b>Discuss a National Landmark.</b> Do TWO of the following:'
     children:
         -   requirement: a
             text: |-
@@ -189,8 +189,7 @@
                 counselor what you learned about the landmark or site and what
                 you found interesting about it.
             resources:
-                -   href: >-
-                        https://americasnationalparks.org/passport-to-your-national-parks/
+                -   href: https://americasnationalparks.org/passport-to-your-national-parks/
                     text: America's National Parks National Passport Program
                     type: website
                 -   href: https://www.nps.gov/index.htm
@@ -216,8 +215,7 @@
                         Capital Curiosities: Exploring Why State Capitals Aren't
                         Always the Biggest Cities
                     type: video
-                -   href: >-
-                        https://www.visitthecapitol.gov/live-virtual-capitol-tour
+                -   href: https://www.visitthecapitol.gov/live-virtual-capitol-tour
                     text: Live, Virtual US Capital Tour
                     type: website
         -   requirement: c
@@ -233,25 +231,31 @@
                 the monument. Tell your counselor what you learned, and explain
                 why the monument is important to this country's citizens.
             resources:
-                -   href: https://www.senate.gov/senators/senators-contact.htm
-                    text: US Senate
-                    type: website
-                -   href: https://www.govtrack.us/
-                    text: GovTrack
-                    type: website
-                -   href: https://www.usa.gov/elected-officials
-                    text: USA.gov
-                    type: website
-                -   href: https://www.commoncause.org/find-your-representative/
-                    text: Common Cause
-                    type: website
-                -   href: >-
-                        https://www.house.gov/representatives/find-your-representative
-                    text: US House of Representatives
+                -   href: https://youtu.be/HGHCSkb4hTg
+                    text: What Is a National Monument, and Why You Should Care?
+                    type: video
+                -   href: https://www.nps.gov/subjects/monuments/index.htm
+                    text: National Park Service Monuments &amp; Memorials
                     type: website
 -   requirement: 8
     text: |-
-        Name your representatives in the United States Congress. Write to your
-        representative in Congress explaining your views on a national issue.
-        Show your correspondence, along with any response you receive, to your
-        counselor.
+        <b>Letter to Government.</b> Name your representatives in the United
+        States Congress. Write to your representative in Congress explaining
+        your views on a national issue. Show your correspondence, along with any
+        response you receive, to your counselor.
+    resources:
+        -   href: https://www.senate.gov/senators/senators-contact.htm
+            text: US Senate
+            type: website
+        -   href: https://www.govtrack.us/
+            text: GovTrack
+            type: website
+        -   href: https://www.usa.gov/elected-officials
+            text: USA.gov
+            type: website
+        -   href: https://www.commoncause.org/find-your-representative/
+            text: Common Cause
+            type: website
+        -   href: https://www.house.gov/representatives/find-your-representative
+            text: US House of Representatives
+            type: website

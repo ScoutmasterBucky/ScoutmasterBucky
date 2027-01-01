@@ -1,4 +1,4 @@
-# AUTO: Generated from Scouting America API version 470, hash 311d336fa1a0
+# AUTO: Generated from Scouting America API version 470, hash 667ab8f3e4e5
 # AUTO: WARNING: Found URL ending with ".jpg" near "Parts of a Horse (filled)..." with resource type "pdf". This should be "image".
 -   requirement: 1
     text: 'Do the following:'
@@ -212,14 +212,18 @@
         -   requirement: b
             text: |-
                 Explore how you could use knowledge and skills from this merit
-                badge to pursue a hobby or healthy lifestyle. Research any
-                training needed, expenses, and organizations that promote or
-                support it. Discuss with your counselor what short-term and
-                long-term goals you might have if you pursued this.
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
             resources:
                 -   href: https://youtu.be/L6TQRrzyK8c
                     text: United States Pony Club
                     type: video
                 -   href: https://youtu.be/3Y0t0spC5Hg
                     text: Competitive Hobbyhorse Riding
+                    type: video
+                -   href: https://youtu.be/Gmy5J8bULdo
+                    text: Finding a Place to Volunteer
                     type: video

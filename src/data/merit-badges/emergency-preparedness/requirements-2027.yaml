@@ -1,0 +1,441 @@
+# AUTO: Generated from Scouting America API version 545, hash eb7ab6f0a82a
+# AUTO: WARNING: Found URL ending with ".pdf" near "Talk With the Hand..." with resource type "website". This should be "pdf".
+-   requirement: 1
+    text: '<b>Emergency Situations.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Discuss with your counselor the five aspects of emergency
+                preparedness and include in your discussion the kinds of
+                questions that are important to ask yourself as you consider
+                each of these: prevention, protection, mitigation, response, and
+                recovery.
+            resources:
+                -   href: https://youtu.be/xjlPmSXj24Y
+                    text: 5 Steps of Disaster Risk Management
+                    type: video
+        -   requirement: b
+            text: |-
+                Using a chart, spreadsheet, or another method approved by your
+                counselor, show how families and communities work to apply the
+                five phases of emergency management listed in requirement 1(a)
+                to one emergency situation from each of the following six
+                categories:
+            children:
+                -   requirement: 1
+                    text: |-
+                        Home emergencies, such as food poisoning, gas leak in or
+                        near a home or with outside cooking, home flammable
+                        liquid fire, home stovetop or oven fire
+                    resources:
+                        -   href: https://youtu.be/U7yq-GwbcgE
+                            text: How To Know if You Have Food Poisoning
+                            type: video
+                        -   href: https://youtu.be/RPJGdDOeGx0
+                            text: What To Do if You Smell Gas
+                            type: video
+                        -   href: https://youtu.be/W8OKKu0dVUA
+                            text: How To Turn Off Main Gas Valve
+                            type: video
+                        -   href: https://youtu.be/AFwkGTEles8
+                            text: How To Put Out a Stovetop Fire
+                            type: video
+                        -   href: https://youtu.be/ofH8KxvtfZw
+                            text: Flammable Liquids
+                            type: video
+                -   requirement: 2
+                    text: |-
+                        Vehicle emergencies, such as a vehicle crash, a vehicle
+                        stalled in the desert, a vehicle trapped in a blizzard
+                    resources:
+                        -   href: https://youtu.be/uMAgxMFjz6A
+                            text: Responding to a Car Crash
+                            type: video
+                        -   href: https://youtu.be/Do2DSJwMpVw
+                            text: A Desert Survival Experience
+                            type: video
+                        -   href: https://readynutrition.com/resources/6-critical-tips-you-need-to-know-in-order-to-survive-being-stranded-in-your-car-in-freezing-temperatures_06012018/
+                            text: |-
+                                6 Critical Tips You Need To Know in Order To
+                                Survive Being Stranded in Your Car in Freezing
+                                Temperatures
+                            type: website w/ video
+                -   requirement: 3
+                    text: |-
+                        Outdoor emergencies, such as a backcountry injury, a
+                        boating accident
+                    resources:
+                        -   href: https://www.nps.gov/articles/gtgemergencyplan.htm
+                            text: Outdoor Emergency Plan
+                            type: website
+                        -   href: https://youtu.be/hXQAmx2AYIk
+                            text: Patient Assessment
+                            type: video
+                        -   href: https://youtu.be/QK8rf9Q9zKQ
+                            text: |-
+                                Review of Traumatic Injuries with Wilderness
+                                First Aid
+                            type: video
+                        -   href: https://www.boat-ed.com/indiana/studyGuide/If-You-Capsize-Swamp-or-Fall-Overboard/10101602_35419/
+                            text: Preventing and Managing Boating Accidents
+                            type: website
+                -   requirement: 4
+                    text: |-
+                        Community emergencies, such as a fire or explosion in a
+                        public place, a nuclear power plant emergency, a toxic
+                        chemical spill or release, violence in a public place, a
+                        wildland fire
+                    resources:
+                        -   href: https://youtu.be/GAiw8PexsOU
+                            text: How To Survive a Fire, According to Science
+                            type: video
+                        -   href: https://youtu.be/P8Naa4pzDdo
+                            text: How To Survive a Burning High-Rise
+                            type: video
+                        -   href: https://youtu.be/tqDna6z4F9c
+                            text: How To Stay Safe in a Nuclear Emergency
+                            type: video
+                        -   href: https://youtu.be/K30BBRgt7BM
+                            text: Chemical Spill Preparedness
+                            type: video
+                        -   href: https://www.ready.gov/household-chemical-emergencies
+                            text: Household Chemical Emergencies
+                            type: website
+                        -   href: https://youtu.be/sshDd_AgRAA?&t=6s
+                            text: How To Respond to an Active Shooter
+                            type: video
+                        -   href: https://youtu.be/fhiaP01lfhk
+                            text: If You Are Trapped by a Wildfire
+                            type: video
+                        -   href: https://www.homedepot.com/c/ai/how-to-prepare-for-wildfires/9ba683603be9fa5395fab90e9b6eb4f
+                            text: How To Prepare for Wildfires
+                            type: website
+                -   requirement: 5
+                    text: |-
+                        Landform emergencies, such as an avalanche (snowslide),
+                        earthquake, landslide (mudslide or rockslide), major
+                        flooding or a flash flood with water outage, a tsunami
+                    resources:
+                        -   href: https://youtu.be/levLNlIEViI
+                            text: Survive an Avalanche
+                            type: video
+                        -   href: https://youtu.be/hWSu4l1RxLg
+                            text: 10 Ways To Survive an Earthquake
+                            type: video
+                        -   href: https://www.homedepot.com/c/ah/how-to-prepare-for-an-earthquake-/9ba683603be9fa5395fab90137077c1a
+                            text: How To Prepare for an Earthquake
+                            type: website
+                        -   href: https://youtu.be/9j_StYqR_Pg
+                            text: How To Survive a Landslide
+                            type: video
+                        -   href: https://youtu.be/rV1iqRD9EKY
+                            text: How To Survive a Flood
+                            type: video
+                        -   href: https://www.homedepot.com/c/ah/how-to-prepare-for-a-flood/9ba683603be9fa5395fab90e40527b3
+                            text: How To Prepare for a Flood
+                            type: website w/ video
+                        -   href: https://youtu.be/PSMXZPjJwAw
+                            text: How To Survive a Tsunami
+                            type: video
+                -   requirement: 6
+                    text: |-
+                        Weather emergencies, such as a hurricane with power
+                        outage, lightning storm, tornado
+                    resources:
+                        -   href: https://youtu.be/TqZ3M7xh8jM
+                            text: How To Survive a Hurricane
+                            type: video
+                        -   href: https://www.homedepot.com/c/ab/how-to-prepare-for-a-hurricane/9ba683603be9fa5395fab90b70dffd2
+                            text: How To Prepare for a Hurrricane
+                            type: website w/ video
+                        -   href: https://youtu.be/T3BT-cnHjik
+                            text: What Happens When You Are Struck by Lightning
+                            type: video
+                        -   href: https://www.backpacker.com/survival/natural-hazards/lightning/lightning-safety-facts-for-hikers/
+                            text: Backcountry Lightning Safety
+                            type: website
+                        -   href: https://www.homedepot.com/c/ab/how-to-prepare-for-a-tornado/9ba683603be9fa5395fab901359a067b
+                            text: How To Prepare for a Tornado
+                            type: website
+                        -   href: https://youtu.be/CAjkJ2kSMmE
+                            text: 'TERRIFYING Tornado Scenarios: What You Should Do'
+                            type: video
+-   requirement: 2
+    text: '<b>Family and Home Emergencies.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: Explain common causes and prevention of home injuries.
+            resources:
+                -   href: https://youtu.be/Y-RzEZn_VOg
+                    text: Top 5 Household Accidents and Injuries
+                    type: video
+                -   href: https://hhcwm.org/hazards/accidental-injury
+                    text: |-
+                        What Are the Most Common Accidental Injuries in the
+                        Home?
+                    type: website
+        -   requirement: b
+            text: Discuss the dangers involved with the use of fireworks.
+            resources:
+                -   href: https://youtu.be/_d5EsAw881M
+                    text: The Health Risks of Fireworks
+                    type: video
+                -   href: https://youtu.be/8HxuUMoJyGA
+                    text: Fireworks Safety
+                    type: video
+        -   requirement: c
+            text: Explain common causes and prevention of home fires.
+            resources:
+                -   href: https://youtu.be/IKM1wZ_xyEQ
+                    text: |-
+                        Causes of House Fires Ranked: 16 Hidden Dangers in Your
+                        Home and How To Stop Each One
+                    type: video
+                -   href: https://www.rubyhome.com/blog/home-accident-stats/
+                    text: Home Accident Statistics
+                    type: website
+        -   requirement: d
+            text: |-
+                Using the Home Safety Checklist linked in the Emergency
+                Preparedness merit badge or one approved by your counselor,
+                inspect your home for hazards with your family. Review your
+                checklist and findings with your counselor.
+            resources:
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multiple/Home%20Safety%20Checklists%20%231%20%23%202_OCT2026.pdf
+                    text: Home Safety Checklist
+                    type: pdf
+        -   requirement: e
+            text: |-
+                Develop a fire-escape plan for your home. Include in your
+                drawings exit routes from each room and a meeting place outside.
+                Conduct a fire-escape drill with your family. Review your plan
+                and your drill with your counselor.
+            resources:
+                -   href: https://www.redcross.org/content/dam/redcross/get-help/fire-safety/Home-Fire-Escape-Plan-English-Spanish.pdf
+                    text: Home Fire Escape Plan
+                    type: pdf
+                -   href: https://youtu.be/iOCx5ZQeLLU
+                    text: 'Plan Your Escape: High-Rise Apartment Fire'
+                    type: video
+        -   requirement: f
+            text: |-
+                Discuss emergency situations when a family should shelter in
+                place and when a family should evacuate their home.
+        -   requirement: g
+            text: |-
+                Using the Family Disaster Kit Checklist linked in the Emergency
+                Preparedness merit badge or one approved by your counselor,
+                assemble or inspect an emergency supplies kit. Explain to your
+                counselor how a family would use the kit supplies in an
+                emergency.
+            resources:
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multiple/Family%20Disaster%20Kit%20Checklist_Oct2026.pdf
+                    text: Family Emergency Kit Checklist
+                    type: pdf
+-   requirement: 3
+    text: |-
+        <b>Dangerous Situations.</b> Show how you should respond to the
+        following dangerous situations without putting yourself in danger:
+    children:
+        -   requirement: a
+            text: |-
+                Someone has gripped a live household electric wire and cannot
+                let go.
+            resources:
+                -   href: https://youtu.be/oFLAKfjEjcg
+                    text: |-
+                        Emergency Response to Electrical Shock and Lightning
+                        Strikes
+                    type: video
+        -   requirement: b
+            text: |-
+                A carbon monoxide or smoke alarm in your home or in a hotel
+                sounds at 3 a.m.
+            resources:
+                -   href: https://youtu.be/bnjg17WkxHI
+                    text: Rescue from CO Poisoning
+                    type: video
+        -   requirement: c
+            text: Your or someone else's clothes are on fire.
+            resources:
+                -   href: https://youtu.be/stNSH-wy5nI
+                    text: Stop. Drop. Roll. Get Low and Go
+                    type: video
+        -   requirement: d
+            text: |-
+                Someone may be drowning, using nonswimming rescues (including
+                accidents on ice).
+            resources:
+                -   href: https://youtu.be/WyOkVhEEFQI
+                    text: Reach, Throw, Row, but Don't Go!
+                    type: video
+                -   href: https://youtu.be/plTSz7in_Xk
+                    text: A Patrol Performs An Ice Rescue
+                    type: video
+        -   requirement: e
+            text: You or someone else is caught in a rip current.
+            resources:
+                -   href: https://www.noaa.gov/multimedia/video/video-heading-to-beach-see-our-rip-current-survival-guide-first
+                    text: Rip Current Survival Guide
+                    type: website w/ video
+        -   requirement: f
+            text: |-
+                You learn that someone is planning an underwater swimming
+                contest.
+            resources:
+                -   href: https://www.redcross.org/take-a-class/resources/articles/shallow-water-hypoxic-blackout
+                    text: Shallow Water Blackout vs Hypoxic Blackout
+                    type: website w/ video
+-   requirement: 4
+    text: '<b>Emergency Signaling.</b> Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explain the importance of contrast, such as noise, motion,
+                light, color, and shape, in drawing attention for emergency
+                signaling.
+            resources:
+                -   href: https://youtu.be/Gtp-wVJR348
+                    text: Signaling in Emergencies
+                    type: video
+        -   requirement: b
+            text: |-
+                Discuss and show how lost or stranded Scouts could send signals
+                to, and respond to signals from the following:
+            resources:
+                -   href: https://youtu.be/NUgeL0R_qZU
+                    text: Help Us Find You
+                    type: video
+            children:
+                -   requirement: 1
+                    text: A ground search team
+                    resources:
+                        -   href: https://youtu.be/4BHi5lBYwro
+                            text: Ways To Signal for Help in the Wilderness
+                            type: video
+                -   requirement: 2
+                    text: An aircraft or drone search team
+                    resources:
+                        -   href: https://youtu.be/JgNVuxOMOF8
+                            text: Ground to Air Signals
+                            type: video
+                -   requirement: 3
+                    text: A water search team
+                    resources:
+                        -   href: https://www.youtube.com/shorts/-0euvnZe_OM
+                            text: Signaling Devices for a Water Rescue
+                            type: video
+                        -   href: https://youtu.be/mQUXLU4bQkE
+                            text: Water Rescue Signaling
+                            type: video
+        -   requirement: c
+            text: |-
+                Discuss and show how lost or stranded Scouts could send distress
+                signals using the following:
+            children:
+                -   requirement: 1
+                    text: A cellphone from a remote location
+                    resources:
+                        -   href: https://youtu.be/5ef53RQM1Lg
+                            text: How To Use Emergency SOS on iPhone?
+                            type: video
+                -   requirement: 2
+                    text: A Personal Locator Beacon (PLB)
+                    resources:
+                        -   href: https://youtu.be/xwbgU9envik
+                            text: How Does an EPIRB work?
+                            type: video
+                        -   href: https://youtu.be/CGLDG7n7g5U
+                            text: PLB and EPIRB Emergency Beacons
+                            type: video
+                        -   href: https://www.sarsat.noaa.gov/emergency-406-beacons/
+                            text: Emergency Beacons
+                            type: website
+        -   requirement: d
+            text: |-
+                Show how items from a Scout Essentials kit could be used for
+                signaling.
+            resources:
+                -   href: https://filestore.scouting.org/filestore/Merit_Badge_ReqandRes/Requirement%20Resources/Multiple/Scout%20Essentials%20Oct26.pdf
+                    text: Scout Essentials
+                    type: pdf
+        -   requirement: e
+            text: Explain what SOS means.
+            resources:
+                -   href: https://youtu.be/EaJECQE2zGM
+                    text: SOS Doesn't Mean What You Think It Means
+                    type: video
+                -   href: https://www.arrl.org/files/file/Morse/Talk_With_The_Hand_1.pdf
+                    text: Talk With the Hand
+                    type: pdf
+-   requirement: 5
+    text: '<b>Incident Command System (ICS).</b> Do the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explain how a local ICS is organized and how it compares with
+                Scouting's patrol method.
+            resources:
+                -   href: https://youtu.be/_efZXWV3nNM
+                    text: Incident Command System
+                    type: video
+        -   requirement: b
+            text: |-
+                Explain how Scouts can use the ICS model to manage Scouting
+                events and projects.
+            resources:
+                -   href: https://youtu.be/TJvKmS-tZ5I
+                    text: Scouts Help at a Disaster
+                    type: video
+        -   requirement: c
+            text: |-
+                Explain how local community agencies work together to train for
+                and manage emergencies.
+            resources:
+                -   href: https://youtu.be/P-dPBso2xPM
+                    text: Agency Cooperation in an ICS
+                    type: video
+-   requirement: 6
+    text: |-
+        <b>First Aid Merit Badge.</b> Earn the <a
+        href="/merit-badges/first-aid/"><i>First Aid</i> merit badge</a>.
+    resources:
+        -   href: https://www.scouting.org/merit-badges/first-aid/
+            text: First Aid Merit Badge Requirements and Resources
+            type: website
+-   requirement: 7
+    text: '<b>Careers and Hobbies.</b> Do ONE of the following:'
+    children:
+        -   requirement: a
+            text: |-
+                Explore careers related to this merit badge. Research one career
+                to learn about the training and education needed, costs, job
+                prospects, salary, job duties, and career advancement. Your
+                research methods may include—with your parent or guardian's
+                permission—an internet or library search, an interview with a
+                professional in the field, or a visit to a location where people
+                in this career work. Discuss with your counselor both your
+                findings and what about this profession might make it an
+                interesting career.
+            resources:
+                -   href: https://youtu.be/bmZVwRg-4ps
+                    text: Explore a Career in Disaster and Emergency Management
+                    type: video
+                -   href: https://youtu.be/5c2lmZ4tsGw
+                    text: U.S. Air Force Emergency Managers
+                    type: video
+                -   href: https://www.bls.gov/ooh/management/emergency-management-directors.htm
+                    text: Emergency Management Directors
+                    type: website
+        -   requirement: b
+            text: |-
+                Explore how you could use knowledge and skills from this merit
+                badge to pursue a hobby, volunteer activity, or healthy
+                lifestyle. Research any training needed, expenses, and
+                organizations that promote or support it. Discuss with your
+                counselor what short-term and long-term goals you might have if
+                you pursued this.
+            resources:
+                -   href: https://youtu.be/UidlepnW93k
+                    text: Teen CERT Team Training
+                    type: video
